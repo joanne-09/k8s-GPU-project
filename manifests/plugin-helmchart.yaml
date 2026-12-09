@@ -1,0 +1,24 @@
+apiVersion: helm.cattle.io/v1
+kind: HelmChart
+metadata:
+  name: nvdp
+  namespace: kube-system
+spec:
+  repo: https://nvidia.github.io/k8s-device-plugin
+  chart: nvidia-device-plugin
+  version: "0.17.1"
+  targetNamespace: nvidia-device-plugin
+  createNamespace: true
+  valuesContent: |-
+    fullnameOverride: nvdp
+    runtimeClassName: nvidia
+    nodeSelector:
+      gpu-project: "true"
+    affinity: null
+    gfd:
+      enabled: false
+    nfd:
+      enabled: false
+    config:
+      name: gpu-sharing-config
+      default: exclusive
