@@ -1,0 +1,112 @@
+Name:               victus
+Roles:              control-plane,master
+Labels:             beta.kubernetes.io/arch=amd64
+                    beta.kubernetes.io/instance-type=k3s
+                    beta.kubernetes.io/os=linux
+                    gpu-project=true
+                    kubernetes.io/arch=amd64
+                    kubernetes.io/hostname=victus
+                    kubernetes.io/os=linux
+                    node-role.kubernetes.io/control-plane=true
+                    node-role.kubernetes.io/master=true
+                    node.kubernetes.io/instance-type=k3s
+                    nvidia.com/device-plugin.config=time-slicing
+Annotations:        alpha.kubernetes.io/provided-node-ip: 172.25.32.175
+                    flannel.alpha.coreos.com/backend-data: {"VNI":1,"VtepMAC":"5e:bf:c8:46:d7:de"}
+                    flannel.alpha.coreos.com/backend-type: vxlan
+                    flannel.alpha.coreos.com/kube-subnet-manager: true
+                    flannel.alpha.coreos.com/public-ip: 172.25.32.175
+                    k3s.io/hostname: VICTUS
+                    k3s.io/internal-ip: 172.25.32.175
+                    k3s.io/node-args: ["server","--disable","traefik","--disable","servicelb","--write-kubeconfig-mode","600"]
+                    k3s.io/node-config-hash: RIUBUW3QMJKXSTQNLGERLT7ZDSNGITJR3RCRTURNSDOFAAWNLMYQ====
+                    k3s.io/node-env: {}
+                    node.alpha.kubernetes.io/ttl: 0
+                    volumes.kubernetes.io/controller-managed-attach-detach: true
+CreationTimestamp:  Wed, 09 Dec 2026 00:25:17 +0800
+Taints:             <none>
+Unschedulable:      false
+Lease:
+  HolderIdentity:  victus
+  AcquireTime:     <unset>
+  RenewTime:       Thu, 10 Dec 2026 00:03:32 +0800
+Conditions:
+  Type             Status  LastHeartbeatTime                 LastTransitionTime                Reason                       Message
+  ----             ------  -----------------                 ------------------                ------                       -------
+  MemoryPressure   False   Thu, 10 Dec 2026 00:01:37 +0800   Wed, 09 Dec 2026 00:25:17 +0800   KubeletHasSufficientMemory   kubelet has sufficient memory available
+  DiskPressure     False   Thu, 10 Dec 2026 00:01:37 +0800   Wed, 09 Dec 2026 00:25:17 +0800   KubeletHasNoDiskPressure     kubelet has no disk pressure
+  PIDPressure      False   Thu, 10 Dec 2026 00:01:37 +0800   Wed, 09 Dec 2026 00:25:17 +0800   KubeletHasSufficientPID      kubelet has sufficient PID available
+  Ready            True    Thu, 10 Dec 2026 00:01:37 +0800   Wed, 09 Dec 2026 00:25:17 +0800   KubeletReady                 kubelet is posting ready status
+Addresses:
+  InternalIP:  172.25.32.175
+  Hostname:    VICTUS
+Capacity:
+  cpu:                16
+  ephemeral-storage:  1055762868Ki
+  hugepages-1Gi:      0
+  hugepages-2Mi:      0
+  memory:             7950204Ki
+  nvidia.com/gpu:     4
+  pods:               110
+Allocatable:
+  cpu:                16
+  ephemeral-storage:  1027046117185
+  hugepages-1Gi:      0
+  hugepages-2Mi:      0
+  memory:             7950204Ki
+  nvidia.com/gpu:     4
+  pods:               110
+System Info:
+  Machine ID:                 a503d339d7f64f9da1d8f307bd146b4d
+  System UUID:                a503d339d7f64f9da1d8f307bd146b4d
+  Boot ID:                    09cb8283-6336-4712-85f8-57a77ed68172
+  Kernel Version:             6.18.58.1-microsoft-standard-WSL2
+  OS Image:                   Ubuntu 26.04.1 LTS
+  Operating System:           linux
+  Architecture:               amd64
+  Container Runtime Version:  containerd://2.0.5-k3s1.32
+  Kubelet Version:            v1.32.5+k3s1
+  Kube-Proxy Version:         v1.32.5+k3s1
+PodCIDR:                      10.42.0.0/24
+PodCIDRs:                     10.42.0.0/24
+ProviderID:                   k3s://victus
+Non-terminated Pods:          (4 in total)
+  Namespace                   Name                                       CPU Requests  CPU Limits  Memory Requests  Memory Limits  Age
+  ---------                   ----                                       ------------  ----------  ---------------  -------------  ---
+  kube-system                 coredns-697968c856-scf5g                   100m (0%)     0 (0%)      70Mi (0%)        170Mi (2%)     23h
+  kube-system                 local-path-provisioner-774c6665dc-4vfdr    0 (0%)        0 (0%)      0 (0%)           0 (0%)         23h
+  kube-system                 metrics-server-6f4c6675d5-v29g9            100m (0%)     0 (0%)      70Mi (0%)        0 (0%)         23h
+  nvidia-device-plugin        nvdp-nrt82                                 0 (0%)        0 (0%)      0 (0%)           0 (0%)         38s
+Allocated resources:
+  (Total limits may be over 100 percent, i.e., overcommitted.)
+  Resource           Requests    Limits
+  --------           --------    ------
+  cpu                200m (1%)   0 (0%)
+  memory             140Mi (1%)  170Mi (2%)
+  ephemeral-storage  0 (0%)      0 (0%)
+  hugepages-1Gi      0 (0%)      0 (0%)
+  hugepages-2Mi      0 (0%)      0 (0%)
+  nvidia.com/gpu     0           0
+Events:
+  Type     Reason                          Age   From             Message
+  ----     ------                          ----  ----             -------
+  Normal   Starting                        18m   kube-proxy       
+  Normal   Starting                        10h   kube-proxy       
+  Normal   Starting                        10h   kubelet          Starting kubelet.
+  Warning  InvalidDiskCapacity             10h   kubelet          invalid capacity 0 on image filesystem
+  Normal   NodeAllocatableEnforced         10h   kubelet          Updated Node Allocatable limit across pods
+  Normal   NodeHasSufficientMemory         10h   kubelet          Node victus status is now: NodeHasSufficientMemory
+  Normal   NodeHasNoDiskPressure           10h   kubelet          Node victus status is now: NodeHasNoDiskPressure
+  Normal   NodeHasSufficientPID            10h   kubelet          Node victus status is now: NodeHasSufficientPID
+  Warning  Rebooted                        10h   kubelet          Node victus has been rebooted, boot id: c918f1a8-d214-48e8-a5ed-54f7aecd3a6e
+  Normal   RegisteredNode                  10h   node-controller  Node victus event: Registered Node victus in Controller
+  Normal   NodePasswordValidationComplete  10h   k3s-supervisor   Deferred node password secret validation complete
+  Normal   Starting                        18m   kubelet          Starting kubelet.
+  Warning  InvalidDiskCapacity             18m   kubelet          invalid capacity 0 on image filesystem
+  Normal   NodeAllocatableEnforced         18m   kubelet          Updated Node Allocatable limit across pods
+  Normal   NodeHasSufficientMemory         18m   kubelet          Node victus status is now: NodeHasSufficientMemory
+  Normal   NodeHasNoDiskPressure           18m   kubelet          Node victus status is now: NodeHasNoDiskPressure
+  Normal   NodeHasSufficientPID            18m   kubelet          Node victus status is now: NodeHasSufficientPID
+  Warning  Rebooted                        18m   kubelet          Node victus has been rebooted, boot id: 09cb8283-6336-4712-85f8-57a77ed68172
+  Normal   RegisteredNode                  18m   node-controller  Node victus event: Registered Node victus in Controller
+  Normal   NodePasswordValidationComplete  18m   k3s-supervisor   Deferred node password secret validation complete

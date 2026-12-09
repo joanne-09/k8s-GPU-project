@@ -1,0 +1,40 @@
+apiVersion: v1
+data:
+  exclusive: |-
+    version: v1
+    flags:
+      migStrategy: none
+      failOnInitError: true
+  mps: |-
+    version: v1
+    flags:
+      migStrategy: none
+      failOnInitError: true
+    sharing:
+      mps:
+        renameByDefault: false
+        resources:
+          - name: nvidia.com/gpu
+            replicas: 4
+  time-slicing: |-
+    version: v1
+    flags:
+      migStrategy: none
+      failOnInitError: true
+    sharing:
+      timeSlicing:
+        renameByDefault: false
+        failRequestsGreaterThanOne: true
+        resources:
+          - name: nvidia.com/gpu
+            replicas: 4
+kind: ConfigMap
+metadata:
+  annotations:
+    kubectl.kubernetes.io/last-applied-configuration: |
+      {"apiVersion":"v1","data":{"exclusive":"version: v1\nflags:\n  migStrategy: none\n  failOnInitError: true","mps":"version: v1\nflags:\n  migStrategy: none\n  failOnInitError: true\nsharing:\n  mps:\n    renameByDefault: false\n    resources:\n      - name: nvidia.com/gpu\n        replicas: 4","time-slicing":"version: v1\nflags:\n  migStrategy: none\n  failOnInitError: true\nsharing:\n  timeSlicing:\n    renameByDefault: false\n    failRequestsGreaterThanOne: true\n    resources:\n      - name: nvidia.com/gpu\n        replicas: 4"},"kind":"ConfigMap","metadata":{"annotations":{},"name":"gpu-sharing-config","namespace":"nvidia-device-plugin"}}
+  creationTimestamp: "2026-12-09T03:21:12Z"
+  name: gpu-sharing-config
+  namespace: nvidia-device-plugin
+  resourceVersion: "762"
+  uid: b87b51ea-0fd5-47d2-88b8-df70e01c2d8b

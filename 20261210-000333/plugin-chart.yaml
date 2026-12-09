@@ -1,0 +1,43 @@
+apiVersion: helm.cattle.io/v1
+kind: HelmChart
+metadata:
+  annotations:
+    helmcharts.cattle.io/managed-by: helm-controller
+    kubectl.kubernetes.io/last-applied-configuration: |
+      {"apiVersion":"helm.cattle.io/v1","kind":"HelmChart","metadata":{"annotations":{},"name":"nvdp","namespace":"kube-system"},"spec":{"chart":"nvidia-device-plugin","createNamespace":true,"repo":"https://nvidia.github.io/k8s-device-plugin","targetNamespace":"nvidia-device-plugin","valuesContent":"fullnameOverride: nvdp\nruntimeClassName: nvidia\nnodeSelector:\n  gpu-project: \"true\"\naffinity: null\ngfd:\n  enabled: false\nnfd:\n  enabled: false\nconfig:\n  name: gpu-sharing-config\n  default: exclusive","version":"0.17.1"}}
+  creationTimestamp: "2026-12-09T03:28:33Z"
+  finalizers:
+  - wrangler.cattle.io/on-helm-chart-remove
+  generation: 1
+  name: nvdp
+  namespace: kube-system
+  resourceVersion: "904"
+  uid: dda207f7-9b46-4085-9160-ef60a68370c8
+spec:
+  chart: nvidia-device-plugin
+  createNamespace: true
+  repo: https://nvidia.github.io/k8s-device-plugin
+  targetNamespace: nvidia-device-plugin
+  valuesContent: |-
+    fullnameOverride: nvdp
+    runtimeClassName: nvidia
+    nodeSelector:
+      gpu-project: "true"
+    affinity: null
+    gfd:
+      enabled: false
+    nfd:
+      enabled: false
+    config:
+      name: gpu-sharing-config
+      default: exclusive
+  version: 0.17.1
+status:
+  conditions:
+  - message: Applying HelmChart using Job kube-system/helm-install-nvdp
+    reason: Job created
+    status: "True"
+    type: JobCreated
+  - status: "False"
+    type: Failed
+  jobName: helm-install-nvdp

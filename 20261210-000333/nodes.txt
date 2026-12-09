@@ -1,0 +1,2 @@
+NAME     STATUS   ROLES                  AGE   VERSION        INTERNAL-IP     EXTERNAL-IP   OS-IMAGE             KERNEL-VERSION                      CONTAINER-RUNTIME
+victus   Ready    control-plane,master   23h   v1.32.5+k3s1   172.25.32.175   <none>        Ubuntu 26.04.1 LTS   6.18.58.1-microsoft-standard-WSL2   containerd://2.0.5-k3s1.32

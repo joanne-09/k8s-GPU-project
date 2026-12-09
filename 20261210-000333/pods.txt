@@ -1,0 +1,10 @@
+NAMESPACE              NAME                                      READY   STATUS      RESTARTS      AGE   IP           NODE     NOMINATED NODE   READINESS GATES
+gpu-lab                gpu-smoke-1                               0/1     Completed   0             35s   10.42.0.55   victus   <none>           <none>
+gpu-lab                gpu-smoke-2                               0/1     Completed   0             35s   10.42.0.56   victus   <none>           <none>
+gpu-lab                gpu-smoke-3                               0/1     Completed   0             35s   10.42.0.57   victus   <none>           <none>
+gpu-lab                gpu-smoke-4                               0/1     Completed   0             35s   10.42.0.58   victus   <none>           <none>
+kube-system            coredns-697968c856-scf5g                  1/1     Running     3 (19m ago)   23h   10.42.0.32   victus   <none>           <none>
+kube-system            helm-install-nvdp-nbz7n                   0/1     Completed   0             12h   <none>       victus   <none>           <none>
+kube-system            local-path-provisioner-774c6665dc-4vfdr   1/1     Running     5 (18m ago)   23h   10.42.0.33   victus   <none>           <none>
+kube-system            metrics-server-6f4c6675d5-v29g9           1/1     Running     5 (18m ago)   23h   10.42.0.31   victus   <none>           <none>
+nvidia-device-plugin   nvdp-nrt82                                2/2     Running     0             38s   10.42.0.54   victus   <none>           <none>
