@@ -1,0 +1,267 @@
+/* Minimal print style: white page, serif headings, sans body, hairline rules. */
+:root {
+  --ink: #1c1c1c;
+  --muted: #6b6b6b;
+  --faint: #a3a3a3;
+  --rule: #e4e4e4;
+  --panel: #f8f8f8;
+  --serif: 'EB Garamond', 'Noto Serif TC', serif;
+  --sans: 'Noto Sans TC', sans-serif;
+  --mono: 'IBM Plex Mono', monospace;
+  --slidev-code-background: var(--panel);
+  --slidev-code-font-size: 12.5px;
+  --slidev-code-line-height: 20px;
+  --slidev-code-padding: 14px 16px;
+}
+
+.slidev-layout {
+  font-family: var(--sans);
+  color: var(--ink);
+  background: #fff;
+  padding: 40px 58px 48px 56px;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.slidev-layout h1,
+.slidev-layout h2,
+.slidev-layout h3 {
+  font-family: var(--serif);
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+
+.slidev-layout h1 {
+  font-size: 40px;
+  line-height: 56px;
+  margin: 0 0 20px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.slidev-layout h1 + p {
+  opacity: 1;
+  margin-top: 0;
+}
+
+.slidev-layout p {
+  margin: 12px 0;
+  line-height: 1.7;
+}
+
+/* Lists */
+.slidev-layout ul,
+.slidev-layout ol {
+  font-size: 17px;
+  padding-left: 22px;
+}
+
+.slidev-layout ul {
+  list-style: square;
+}
+
+.slidev-layout li {
+  line-height: 1.75;
+  margin: 4px 0;
+}
+
+.slidev-layout ul > li::marker {
+  color: #555;
+  font-size: 0.75em;
+}
+
+/* Tables: header and rows separated by hairlines only */
+.slidev-layout table {
+  width: 100%;
+  font-size: 14px;
+  border-collapse: collapse;
+}
+
+.slidev-layout tr {
+  border-bottom: 1px solid var(--rule);
+}
+
+.slidev-layout th,
+.slidev-layout td {
+  text-align: left;
+  font-weight: 400;
+  padding: 5px 10px;
+  line-height: 1.3;
+  vertical-align: top;
+}
+
+/* Inline code chip */
+.slidev-layout :not(pre) > code {
+  font-family: var(--mono);
+  font-size: 0.85em;
+  color: var(--muted);
+  background: #f1f2f4;
+  border-radius: 3px;
+  padding: 1px 6px;
+}
+
+.slidev-layout pre.slidev-code {
+  border: 1px solid var(--rule);
+}
+
+/* Larger gray note under a table */
+.slidev-layout .note {
+  font-size: 18px;
+  color: var(--muted);
+  margin-top: 24px;
+}
+
+.slidev-layout .note p {
+  margin: 0;
+}
+
+/* Closing statement separated by a hairline */
+.slidev-layout .takeaway {
+  margin-top: 28px;
+  padding-top: 16px;
+  border-top: 1px solid var(--rule);
+  font-size: 15px;
+}
+
+.slidev-layout .takeaway p {
+  margin: 0;
+}
+
+.slidev-layout .todo {
+  color: var(--faint);
+}
+
+/* Two-column body */
+.slidev-layout .cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.slidev-layout .cols > div > :first-child {
+  margin-top: 0;
+}
+
+/* Gray cards */
+.slidev-layout .cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.slidev-layout .card {
+  background: var(--panel);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  padding: 16px 18px 18px;
+}
+
+.slidev-layout .card h3 {
+  font-size: 18px;
+  line-height: 1.4;
+  margin: 0 0 10px;
+}
+
+.slidev-layout .card p {
+  font-size: 14.5px;
+  color: #555;
+  margin: 0;
+}
+
+/* Page number */
+.page-no {
+  position: absolute;
+  right: 28px;
+  bottom: 14px;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--faint);
+}
+
+.page-no b {
+  font-weight: 400;
+  color: #444;
+  margin-left: 4px;
+}
+
+/* Cover */
+.slidev-layout.cover {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-bottom: 64px;
+}
+
+.slidev-layout.cover h1 {
+  font-size: 64px;
+  line-height: 1.2;
+  margin: 0;
+  padding-bottom: 28px;
+}
+
+.slidev-layout.cover p {
+  font-size: 14px;
+  color: var(--muted);
+  margin: 24px 0 0;
+}
+
+.slidev-layout.cover p + p {
+  margin-top: 6px;
+}
+
+/* Section divider */
+.slidev-layout.section {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.section-body {
+  margin-top: -24px;
+}
+
+.section-part {
+  font-family: var(--mono);
+  font-size: 15px;
+  color: var(--faint);
+  letter-spacing: 0.04em;
+  margin-bottom: 18px;
+}
+
+.slidev-layout.section h1 {
+  font-size: 46px;
+  line-height: 1.3;
+  font-weight: 700;
+  border: none;
+  padding: 0;
+  margin: 0;
+}
+
+/* Table of contents */
+.slidev-layout table.toc {
+  width: 668px;
+  font-size: 19px;
+  margin-top: 8px;
+}
+
+.slidev-layout table.toc td {
+  padding: 16px 0;
+  vertical-align: baseline;
+}
+
+.slidev-layout table.toc .toc-part {
+  width: 92px;
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.slidev-layout table.toc .toc-no {
+  text-align: right;
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--muted);
+}
