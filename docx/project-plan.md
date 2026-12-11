@@ -6,7 +6,7 @@
 
 組員：5 人（A、B、C、D、E）
 
-硬體：至少 1 台 Linux GPU 主機（目前確定有 RTX 5070 Ti，16GB VRAM），實際台數待確認，見 4.1
+硬體：1 台原生 Ubuntu 24.04 主機，RTX 5070 Ti 16GB VRAM，驅動 570（CUDA 12.8），K3s 環境已建好，見 4.1
 
 ## 1. 評分方式（取自 eeclass 公告的表單說明）
 
@@ -14,7 +14,7 @@
 2. 完成度 30%。
 3. 報告清楚程度與時間控制 20%：每組 10 分鐘。
 
-報告排在 12/8、12/15、12/22 這三週，規劃時以最早的 12/8 為準。
+報告排在 12/8、12/15、12/22 這三週，本組確定 12/22 報告。
 
 ## 2. 要做什麼
 
@@ -28,22 +28,44 @@
 | MPS | 多個 process 共用同一個 GPU context，kernel 可以同時執行 |
 | HAMi（能跑才加） | 攔截 CUDA API，限制每個 container 能用的記憶體和算力 |
 
-HAMi 對 5070 Ti 這種新架構的支援還不確定，第一週試裝，不行就只比前兩種。
+HAMi 對 5070 Ti 這種新架構的支援還不確定，限一天試裝，不行就只比前兩種，並在報告說明原因。
+
+device plugin 的 MPS 會依 replicas 自動限制每個 Pod：記憶體約為總量 ÷ replicas，SM 為 100% ÷ replicas。replicas = 4 時每個 Pod 最多約 4GB、25% SM，只跑 1 個 Pod 也一樣（A 實測確認）。所以「MPS 對 time-slicing」實際上是「有上限的 MPS」對「沒有上限的 time-slicing」，實驗與報告都要把這點納入，見 2.2。
+
+背景需補充：為什麼不用 MIG（5070 Ti 不支援）與 vGPU，對應課程的 GPU virtualization 單元。
 
 ### 2.2 實驗
 
-1. Baseline：同一個 workload 分別在 bare metal 和 container 上跑，看容器化有沒有 overhead。
+1. Baseline：同一個 workload 分別在 bare metal、Docker 和 K8s 上跑，看容器化有沒有 overhead。
 2. 擴展性：同一張 GPU 同時跑 1、2、4 個 workload，比較兩種機制的 throughput 和 latency。
+   - **補：小 batch 的 workload**。ResNet-18 batch 32 單獨跑就把 GPU 用滿，time-slicing 跑 4 個時合計 throughput 只有單一 Pod 的 95%，無法證明「GPU 用不滿、共用有好處」這個動機。要加 batch size 1、8 的 inference（接近線上服務），看共用後合計 throughput 能否上升。
+   - **補：MPS 對照組**。除了 replicas = 4，再跑 replicas = Pod 數（2 個 Pod 用 replicas = 2，上限 50% SM），區分「MPS 機制本身」和「上限設定」造成的效能差異。
 3. 隔離性：其中一個 container 故意吃滿 GPU，看其他 container 受多少影響。
+   - 算力版：Pod 1 跑 `hog`（不停做矩陣乘法），其餘跑 inference。
+   - **補：記憶體版**。hog 佔住大量記憶體（`HOG_MEM_MIB`），time-slicing 下其他 Pod 預期會 OOM，MPS 下不會。
 
-Workload 使用小模型，例如 ResNet-18 的 inference 與短時間 training，以免超過 16GB VRAM。
+Workload 使用 ResNet-18 的 inference 與 training（fp32，資料預先放在 GPU 上，只量 GPU 運算），以免超過 16GB VRAM；MPS 下每個 Pod 的記憶體還要低於約 4GB。
+
+**補：統計**。正式數據每種情況跑 3 次，報告平均值與標準差。目前的試跑每格只跑一次、10 秒，只能看趨勢。
 
 ### 2.3 自己實作的部分：eBPF GPU 觀測工具
 
 1. 用 bcc（Python）或 bpftrace 寫 uprobe，掛在 `libcuda.so` 的 `cuLaunchKernel`、`cuMemAlloc` 等函式上。
 2. 依 container（cgroup）統計 kernel launch 次數、GPU 記憶體配置量和呼叫延遲。
-3. 在 2.2 的實驗中一起執行，用數據說明兩種機制的差異來源，例如 time-slicing 下 kernel 延遲的變化。
+3. 在 2.2 的實驗中一起執行，用數據說明兩種機制的差異來源，例如 time-slicing 下等待 GPU 的時間變化。
 4. 附帶量測這個工具本身的 overhead。
+
+**補：要量同步等待時間，不能只量 `cuLaunchKernel`**。kernel launch 是非同步的，`cuLaunchKernel` 把工作排進佇列就回傳，GPU 被其他 Pod 佔用時它的延遲幾乎不變。真正變長的是等 GPU 做完的同步呼叫，所以要加掛：
+
+| 函式 | 用途 |
+|---|---|
+| `cuCtxSynchronize`、`cuStreamSynchronize`、`cuEventSynchronize` | 等待 GPU 的時間；PyTorch 的 `torch.cuda.synchronize()` 會呼叫這類函式 |
+| `cuLaunchKernel`、`cuLaunchKernel_ptsz`、`cuLaunchKernelEx` | kernel launch 次數；不同函式庫走不同變體，要一起掛 |
+| `cuMemAlloc_v2`、`cuMemFree_v2` | 記憶體配置量 |
+
+A 已驗證可行性：主機上的 `libcuda.so` 與容器內是同一個檔案，uprobe 能依 cgroup 區分 Pod，範例在根目錄 README 第 5 節。
+
+報告要說明限制：eBPF 只看得到 CPU 端的 CUDA API 呼叫，看不到 GPU 內部的時間片切換與 kernel 實際執行時間。
 
 ## 3. 對應的課程主題
 
@@ -74,24 +96,57 @@ Workload 使用小模型，例如 ResNet-18 的 inference 與短時間 training�
 
 ### 4.1 依 GPU 主機數量調整
 
-GPU 主機的數量還不確定，上面的分工在不同數量下都能用，只差在實驗怎麼跑：
+目前確定只有 1 台主機，照下表「1 台」的做法排時段。上面的分工在不同數量下都能用，只差在實驗怎麼跑：
 
 | 主機數量 | 做法 |
 |---|---|
 | 1 台 | 其他人用 SSH 遠端連入。跑實驗時同一時間只讓一個人跑，以免數據互相干擾，所以要排時段 |
 | 2 台以上 | 每台照 A 的文件裝好環境。C 可以把實驗拆開，例如一台跑 time-slicing、一台跑 MPS；D 在另一台開發 eBPF，不和實驗搶機器。不同型號的 GPU 也可以當成額外的比較維度 |
 
-## 5. 時程
+## 5. 進度與待補項目（2026-12-11 更新）
 
-| 週次 | 目標 |
+### 5.1 已完成
+
+| 成員 | 狀態 | 交付物 |
+|---|---|---|
+| A | 完成 | 根目錄 `README.md`（安裝文件）、`scripts/01`～`07`、`configs/`、`manifests/`；三種模式實測通過，見 `docx/A_exp.md` |
+| B | 完成 | `workload/`（映像 `gpu-bench:0.1` 與 `bench.py`）、`scripts/08`～`11`；全部實驗試跑一輪，見 `docx/B_exp.md` 與 `results/pilot-20261211.csv` |
+| C | 未開始 | — |
+| D | 未開始，A 已驗證 uprobe 可行 | — |
+| E | 投影片架構已建好（`slides/`，Slidev） | 圖表與結果頁待補 |
+
+### 5.2 試跑已得到的發現
+
+1. 容器化幾乎沒有 overhead：bare metal、Docker、K8s 差距不到 1%。
+2. Time-slicing 是平分：合計 throughput 維持約 95%，每個 Pod 分到 1/n，延遲等比例變長。
+3. MPS 的上限實際生效：1 個 Pod 只有 exclusive 的 36%（inference）～39%（training）。
+4. 隔離性：MPS 的記憶體上限約 4GB；旁邊有 hog 時，被干擾的 Pod 在 time-slicing 下降 9%，MPS 下只降 4%。
+
+### 5.3 待補項目
+
+| 優先 | 項目 | 負責 | 說明 |
+|---|---|---|---|
+| 1 | 小 batch workload | B | batch size 1、8 加進 `11-run-matrix.sh`，證明共用的好處，見 2.2 |
+| 2 | MPS 對照組 | A、B | 新增 replicas = 2 的 MPS 設定，跑 2 個 Pod，見 2.2 |
+| 3 | eBPF 改量同步等待時間 | D | 加掛同步函式，依 Pod 統計等待時間，見 2.3 |
+| 4 | 正式數據 | C | `REPEATS=3 bash scripts/11-run-matrix.sh`，約 1～1.5 小時；排除 `late_start=1` 的列 |
+| 5 | 記憶體版隔離性實驗 | C | 用 `HOG_MEM_MIB` 示範 time-slicing 下的 OOM |
+| 6 | HAMi 試裝 | C | 限一天，不行就在報告說明 |
+| 7 | 圖表與背景頁 | E | 先用試跑 CSV 寫畫圖腳本；補 MIG、vGPU 背景頁 |
+
+## 6. 時程
+
+原本的時程（以 12/8 為準）已過，以下依 12/22 報告重排：
+
+| 日期 | 目標 |
 |---|---|
-| 11/6 – 11/12 | 填報名表單；確認 GPU 主機數量；A 建好環境並寫安裝文件；B 決定 workload，和 E 約定 CSV 欄位；D 熟悉 eBPF 和 uprobe |
-| 11/13 – 11/19 | C 跑 baseline 與擴展性實驗；D 讓 uprobe 在 GPU 主機上成功運作 |
-| 11/20 – 11/26 | C 跑隔離性實驗，D 的工具一起收集數據；E 開始畫圖 |
-| 11/27 – 12/3 | 補實驗、整理結果，開始做投影片 |
-| 12/4 – 12/7 | 投影片完成與彩排 |
+| 12/11 – 12/13 | B 加小 batch workload，A、B 加 MPS 對照組並試跑；D 加掛同步函式；C 試裝 HAMi（限一天）；E 用試跑 CSV 寫畫圖腳本 |
+| 12/14 – 12/16 | C 跑正式數據與記憶體版隔離性實驗，D 的工具一起收集數據 |
+| 12/17 – 12/19 | E 畫圖，結果填入投影片，補背景頁 |
+| 12/20 – 12/21 | 彩排，控制在 10 分鐘內 |
+| 12/22 | 報告 |
 
-## 6. 參考資料
+## 7. 參考資料
 
 1. NVIDIA k8s-device-plugin（GPU time-slicing）：https://github.com/NVIDIA/k8s-device-plugin
 2. NVIDIA Multi-Process Service：https://docs.nvidia.com/deploy/mps/
