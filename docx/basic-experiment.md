@@ -4,7 +4,7 @@
 
 驗證同一個 CUDA 工作在「單一 Pod 使用 GPU」及「兩個 Pod 透過 Time-slicing 共用 GPU」時，是否都能成功完成。
 
-本流程使用原生 Ubuntu、K3s 與 NVIDIA device plugin，WSL2 亦可執行。MPS 驗收見 README 的 `scripts/07-mps-verify.sh`。環境建置及故障排除見 [README](README.md)。
+本流程使用原生 Ubuntu、K3s 與 NVIDIA device plugin，WSL2 亦可執行。MPS 驗收見 README 的 `scripts/07-mps-verify.sh`。環境建置及故障排除見 [README](../README.md)。
 
 現有 smoke 程式包含 CUDA 編譯、少量運算及固定等待時間，只適合功能驗證。不要使用腳本總耗時比較 GPU 效能，也不要將 WSL 結果稱為 bare metal baseline。
 

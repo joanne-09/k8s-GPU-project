@@ -1,0 +1,91 @@
+namespace/nvidia-device-plugin configured
+configmap/gpu-sharing-config unchanged
+node/joanne-ubuntu labeled
+node/joanne-ubuntu unlabeled
+daemonset.apps/nvdp restarted
+Waiting for daemon set "nvdp" rollout to finish: 0 out of 1 new pods have been updated...
+Waiting for daemon set "nvdp" rollout to finish: 0 out of 1 new pods have been updated...
+Waiting for daemon set "nvdp" rollout to finish: 0 of 1 updated pods are available...
+daemon set "nvdp" successfully rolled out
+GPU allocation count PASS: 1. Run CUDA smoke test; this alone does not prove MPS execution.
+=== repeat 1/1
+# torch 2.10.0+cu128, cuda 12.8, cudnn 91002, NVIDIA GeForce RTX 5070 Ti, workload=resnet18-infer
+baremetal,1,resnet18-infer,6264.92,5.102,5.42,1,32,1958,10.001,2026-12-11T09:24:12.387+00:00,2026-12-11T09:24:22.388+00:00,268,0
+# torch 2.10.0+cu128, cuda 12.8, cudnn 91002, NVIDIA GeForce RTX 5070 Ti, workload=resnet18-infer
+docker,1,resnet18-infer,6260.67,5.106,5.422,1,32,1957,10.003,2026-12-11T09:24:24.608+00:00,2026-12-11T09:24:34.611+00:00,268,0
+Started 1 Pod(s): exclusive-resnet18-infer-n1, measuring from 17:25:05 for 10s
+Appended 1 row(s) to results/pilot-20261211.csv; raw logs in /home/joanne09/Documents/Programming/k8s-GPU-project/results/raw/20261211-172435-exclusive-resnet18-infer-n1
+# torch 2.10.0+cu128, cuda 12.8, cudnn 91002, NVIDIA GeForce RTX 5070 Ti, workload=resnet18-train
+baremetal,1,resnet18-train,1807.85,17.701,17.738,1,32,565,10.001,2026-12-11T09:25:19.675+00:00,2026-12-11T09:25:29.676+00:00,852,0
+# torch 2.10.0+cu128, cuda 12.8, cudnn 91002, NVIDIA GeForce RTX 5070 Ti, workload=resnet18-train
+docker,1,resnet18-train,1804.57,17.705,18.506,1,32,564,10.001,2026-12-11T09:25:32.168+00:00,2026-12-11T09:25:42.169+00:00,852,0
+Started 1 Pod(s): exclusive-resnet18-train-n1, measuring from 17:26:13 for 10s
+Appended 1 row(s) to results/pilot-20261211.csv; raw logs in /home/joanne09/Documents/Programming/k8s-GPU-project/results/raw/20261211-172543-exclusive-resnet18-train-n1
+namespace/nvidia-device-plugin configured
+configmap/gpu-sharing-config unchanged
+node/joanne-ubuntu labeled
+label "nvidia.com/mps.capable" not found.
+node/joanne-ubuntu not labeled
+daemonset.apps/nvdp restarted
+Waiting for daemon set "nvdp" rollout to finish: 0 out of 1 new pods have been updated...
+Waiting for daemon set "nvdp" rollout to finish: 0 out of 1 new pods have been updated...
+Waiting for daemon set "nvdp" rollout to finish: 0 of 1 updated pods are available...
+daemon set "nvdp" successfully rolled out
+GPU allocation count PASS: 4. Run CUDA smoke test; this alone does not prove MPS execution.
+=== time-slicing repeat 1/1
+Started 1 Pod(s): time-slicing-resnet18-infer-n1, measuring from 17:27:04 for 10s
+Appended 1 row(s) to results/pilot-20261211.csv; raw logs in /home/joanne09/Documents/Programming/k8s-GPU-project/results/raw/20261211-172634-time-slicing-resnet18-infer-n1
+Started 2 Pod(s): time-slicing-resnet18-infer-n2, measuring from 17:27:46 for 10s
+Appended 2 row(s) to results/pilot-20261211.csv; raw logs in /home/joanne09/Documents/Programming/k8s-GPU-project/results/raw/20261211-172716-time-slicing-resnet18-infer-n2
+Started 4 Pod(s): time-slicing-resnet18-infer-n4, measuring from 17:28:28 for 10s
+Appended 4 row(s) to results/pilot-20261211.csv; raw logs in /home/joanne09/Documents/Programming/k8s-GPU-project/results/raw/20261211-172758-time-slicing-resnet18-infer-n4
+Started 1 Pod(s): time-slicing-resnet18-train-n1, measuring from 17:29:11 for 10s
+Appended 1 row(s) to results/pilot-20261211.csv; raw logs in /home/joanne09/Documents/Programming/k8s-GPU-project/results/raw/20261211-172841-time-slicing-resnet18-train-n1
+Started 2 Pod(s): time-slicing-resnet18-train-n2, measuring from 17:29:53 for 10s
+Appended 2 row(s) to results/pilot-20261211.csv; raw logs in /home/joanne09/Documents/Programming/k8s-GPU-project/results/raw/20261211-172923-time-slicing-resnet18-train-n2
+Started 4 Pod(s): time-slicing-resnet18-train-n4, measuring from 17:30:36 for 10s
+Appended 4 row(s) to results/pilot-20261211.csv; raw logs in /home/joanne09/Documents/Programming/k8s-GPU-project/results/raw/20261211-173006-time-slicing-resnet18-train-n4
+Started 2 Pod(s): time-slicing-resnet18-infer-n2-hog, measuring from 17:31:19 for 10s
+Appended 2 row(s) to results/pilot-20261211.csv; raw logs in /home/joanne09/Documents/Programming/k8s-GPU-project/results/raw/20261211-173049-time-slicing-resnet18-infer-n2-hog
+Started 4 Pod(s): time-slicing-resnet18-infer-n4-hog, measuring from 17:32:06 for 10s
+Appended 4 row(s) to results/pilot-20261211.csv; raw logs in /home/joanne09/Documents/Programming/k8s-GPU-project/results/raw/20261211-173136-time-slicing-resnet18-infer-n4-hog
+namespace/nvidia-device-plugin configured
+configmap/gpu-sharing-config unchanged
+node/joanne-ubuntu labeled
+node/joanne-ubuntu labeled
+daemonset.apps/nvdp restarted
+Waiting for daemon set "nvdp" rollout to finish: 0 out of 1 new pods have been updated...
+Waiting for daemon set "nvdp" rollout to finish: 0 out of 1 new pods have been updated...
+Waiting for daemon set "nvdp" rollout to finish: 0 of 1 updated pods are available...
+daemon set "nvdp" successfully rolled out
+Waiting for daemon set "nvdp-mps-control-daemon" rollout to finish: 0 of 1 updated pods are available...
+daemon set "nvdp-mps-control-daemon" successfully rolled out
+GPU allocation count PASS: 4. Run CUDA smoke test; this alone does not prove MPS execution.
+=== mps repeat 1/1
+Started 1 Pod(s): mps-resnet18-infer-n1, measuring from 17:33:29 for 10s
+Appended 1 row(s) to results/pilot-20261211.csv; raw logs in /home/joanne09/Documents/Programming/k8s-GPU-project/results/raw/20261211-173259-mps-resnet18-infer-n1
+Started 2 Pod(s): mps-resnet18-infer-n2, measuring from 17:34:11 for 10s
+Appended 2 row(s) to results/pilot-20261211.csv; raw logs in /home/joanne09/Documents/Programming/k8s-GPU-project/results/raw/20261211-173341-mps-resnet18-infer-n2
+Started 4 Pod(s): mps-resnet18-infer-n4, measuring from 17:34:53 for 10s
+Appended 4 row(s) to results/pilot-20261211.csv; raw logs in /home/joanne09/Documents/Programming/k8s-GPU-project/results/raw/20261211-173423-mps-resnet18-infer-n4
+Started 1 Pod(s): mps-resnet18-train-n1, measuring from 17:35:36 for 10s
+Appended 1 row(s) to results/pilot-20261211.csv; raw logs in /home/joanne09/Documents/Programming/k8s-GPU-project/results/raw/20261211-173506-mps-resnet18-train-n1
+Started 2 Pod(s): mps-resnet18-train-n2, measuring from 17:36:18 for 10s
+Appended 2 row(s) to results/pilot-20261211.csv; raw logs in /home/joanne09/Documents/Programming/k8s-GPU-project/results/raw/20261211-173548-mps-resnet18-train-n2
+Started 4 Pod(s): mps-resnet18-train-n4, measuring from 17:37:01 for 10s
+Appended 4 row(s) to results/pilot-20261211.csv; raw logs in /home/joanne09/Documents/Programming/k8s-GPU-project/results/raw/20261211-173631-mps-resnet18-train-n4
+Started 2 Pod(s): mps-resnet18-infer-n2-hog, measuring from 17:37:44 for 10s
+Appended 2 row(s) to results/pilot-20261211.csv; raw logs in /home/joanne09/Documents/Programming/k8s-GPU-project/results/raw/20261211-173714-mps-resnet18-infer-n2-hog
+Started 4 Pod(s): mps-resnet18-infer-n4-hog, measuring from 17:38:31 for 10s
+Appended 4 row(s) to results/pilot-20261211.csv; raw logs in /home/joanne09/Documents/Programming/k8s-GPU-project/results/raw/20261211-173801-mps-resnet18-infer-n4-hog
+namespace/nvidia-device-plugin configured
+configmap/gpu-sharing-config unchanged
+node/joanne-ubuntu labeled
+node/joanne-ubuntu unlabeled
+daemonset.apps/nvdp restarted
+Waiting for daemon set "nvdp" rollout to finish: 0 out of 1 new pods have been updated...
+Waiting for daemon set "nvdp" rollout to finish: 0 out of 1 new pods have been updated...
+Waiting for daemon set "nvdp" rollout to finish: 0 of 1 updated pods are available...
+daemon set "nvdp" successfully rolled out
+GPU allocation count PASS: 1. Run CUDA smoke test; this alone does not prove MPS execution.
+Matrix done: results/pilot-20261211.csv

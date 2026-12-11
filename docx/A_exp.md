@@ -2,7 +2,7 @@
 
 實驗日期：2026-12-11
 執行者：A
-操作步驟與完整版本資訊見 [README](../README.md) 與 [basic-experiment.md](../basic-experiment.md)。
+操作步驟與完整版本資訊見 [README](../README.md) 與 [basic-experiment.md](basic-experiment.md)。
 
 ## 1. 實驗環境
 

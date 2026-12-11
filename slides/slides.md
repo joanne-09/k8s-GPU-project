@@ -90,9 +90,9 @@ HAMi：TODO（C 試裝結果，能跑才加入比較）
 | 擴展性 | 同一張 GPU 同時跑 1、2、4 個 workload | throughput、p50、p99 latency |
 | 隔離性 | 一個 container 故意吃滿 GPU | 其他 container 受多少影響 |
 
-<div class="note todo">
+<div class="note">
 
-Workload：TODO（B：模型、batch size、量測方式）
+Workload：ResNet-18 inference 與 training，batch 32，資料預先放在 GPU 上；暖機後所有 Pod 在同一時刻開始，各量 30 秒。
 
 </div>
 

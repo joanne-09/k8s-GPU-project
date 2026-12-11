@@ -41,6 +41,7 @@
 | `scripts/05-collect.sh` | 收集版本、節點、Pod、設定與 K3s 日誌到 `validation/<時間>/` |
 | `scripts/06-basic-experiment.sh [1 2 4]` | 一鍵跑 time-slicing 各 Pod 數與 exclusive，含每秒 GPU 取樣 |
 | `scripts/07-mps-verify.sh <1\|2\|4>` | 跑 MPS 模式並證明 Pod 真的是 MPS client |
+| `scripts/08-build-workload.sh`～`11-run-matrix.sh` | B 的 workload 映像與量測腳本，見 [workload/README.md](workload/README.md) |
 | `cuda/smoke.cu` | 300 次小 kernel，保留 context 約 30 秒 |
 | `cuda/memlimit.cu` | 每次 256 MiB 配置到失敗，量出單一 Pod 可用的 GPU 記憶體 |
 | `configs/sharing-configmap.yaml` | 三種模式的 device plugin 設定，replicas = 4 |
