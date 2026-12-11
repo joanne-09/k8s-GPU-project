@@ -1,3 +1,0 @@
-# torch 2.10.0+cu128, cuda 12.8, cudnn 91002, NVIDIA GeForce RTX 5070 Ti, workload=hog
-RESULT_HEADER,mechanism,n_workloads,workload,throughput,p50_ms,p99_ms,pod_index,batch_size,iterations,measured_s,started_at,finished_at,peak_mem_mib,late_start
-RESULT_CSV,time-slicing,2,hog,182.62,4.199,8.653,1,0,3653,20.003,2026-12-11T09:31:14.000+00:00,2026-12-11T09:31:34.003+00:00,200,0

@@ -32,3 +32,14 @@ data:
         resources:
           - name: nvidia.com/gpu
             replicas: 4
+  mps-r2: |-
+    version: v1
+    flags:
+      migStrategy: none
+      failOnInitError: true
+    sharing:
+      mps:
+        renameByDefault: false
+        resources:
+          - name: nvidia.com/gpu
+            replicas: 2

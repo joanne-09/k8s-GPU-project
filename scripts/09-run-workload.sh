@@ -31,7 +31,7 @@ sudo k3s ctr images ls -q | grep -qFx "$WORKLOAD_IMAGE" || die 'Workload image m
 k create namespace gpu-lab --dry-run=client -o yaml | k apply -f - >/dev/null
 [[ -z $(k get pods -n gpu-lab -l app=gpu-bench -o name) ]] || die 'Previous bench Pods exist: sudo k3s kubectl delete pods -n gpu-lab -l app=gpu-bench'
 
-label="$mechanism-$workload-n$n"
+label="$mechanism-$workload-b$BATCH_SIZE-n$n"
 (( hog )) && label+='-hog'
 run="$ROOT/results/raw/$(date +%Y%m%d-%H%M%S)-$label"
 mkdir -p "$run"

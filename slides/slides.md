@@ -71,8 +71,8 @@ Kubernetes 預設以整張卡為單位分配 GPU。ResNet-18 這類小模型的 
 |---|---|---|
 | 原理 | 多個 container 輪流使用 GPU | 多個 process 共用一個 GPU context，kernel 可同時執行 |
 | K8s 設定 | device plugin `replicas: 4` | device plugin `replicas: 4`，另跑 MPS daemon |
-| 記憶體隔離 | 無 | 每個 Pod 上限約 4GB |
-| 算力限制 | 不保證比例 | 每個 Pod 最多 25% SM |
+| 記憶體隔離 | 無 | 每個 Pod 上限 = 總量 ÷ replicas（4 → 約 4GB） |
+| 算力限制 | 不保證比例 | 每個 Pod 最多 100% ÷ replicas 的 SM（4 → 25%） |
 
 <div class="note todo">
 

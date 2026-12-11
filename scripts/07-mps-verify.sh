@@ -3,7 +3,7 @@
 source "$(dirname "$0")/common.sh"
 n=${1:-2}
 [[ $n =~ ^(1|2|4)$ ]] || die 'Choose 1, 2 or 4 Pods.'
-[[ $(k get nodes -o 'jsonpath={.items[0].metadata.labels.nvidia\.com/device-plugin\.config}') == mps ]] || die 'Run: bash scripts/03-mode.sh mps'
+[[ $(k get nodes -o 'jsonpath={.items[0].metadata.labels.nvidia\.com/device-plugin\.config}') == mps* ]] || die 'Run: bash scripts/03-mode.sh mps'
 daemon=$(ds_pod nvdp-mps-control-daemon)
 [[ -n $daemon ]] || die 'MPS control daemon Pod is not running.'
 # Chart default mps.root; the daemon writes the MPS server log here on the host.

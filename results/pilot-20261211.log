@@ -4,23 +4,34 @@ node/joanne-ubuntu labeled
 node/joanne-ubuntu unlabeled
 daemonset.apps/nvdp restarted
 Waiting for daemon set "nvdp" rollout to finish: 0 out of 1 new pods have been updated...
-Waiting for daemon set "nvdp" rollout to finish: 0 out of 1 new pods have been updated...
 Waiting for daemon set "nvdp" rollout to finish: 0 of 1 updated pods are available...
 daemon set "nvdp" successfully rolled out
 GPU allocation count PASS: 1. Run CUDA smoke test; this alone does not prove MPS execution.
-=== repeat 1/1
+=== exclusive repeat 1/1
 # torch 2.10.0+cu128, cuda 12.8, cudnn 91002, NVIDIA GeForce RTX 5070 Ti, workload=resnet18-infer
-baremetal,1,resnet18-infer,6264.92,5.102,5.42,1,32,1958,10.001,2026-12-11T09:24:12.387+00:00,2026-12-11T09:24:22.388+00:00,268,0
+baremetal,1,resnet18-infer,1169.76,0.855,0.873,1,1,11698,10.0,2026-12-11T09:52:07.661+00:00,2026-12-11T09:52:17.661+00:00,67,0
 # torch 2.10.0+cu128, cuda 12.8, cudnn 91002, NVIDIA GeForce RTX 5070 Ti, workload=resnet18-infer
-docker,1,resnet18-infer,6260.67,5.106,5.422,1,32,1957,10.003,2026-12-11T09:24:24.608+00:00,2026-12-11T09:24:34.611+00:00,268,0
-Started 1 Pod(s): exclusive-resnet18-infer-n1, measuring from 17:25:05 for 10s
-Appended 1 row(s) to results/pilot-20261211.csv; raw logs in /home/joanne09/Documents/Programming/k8s-GPU-project/results/raw/20261211-172435-exclusive-resnet18-infer-n1
+docker,1,resnet18-infer,1169.33,0.855,0.874,1,1,11694,10.001,2026-12-11T09:52:19.794+00:00,2026-12-11T09:52:29.795+00:00,67,0
+# torch 2.10.0+cu128, cuda 12.8, cudnn 91002, NVIDIA GeForce RTX 5070 Ti, workload=resnet18-infer
+baremetal,1,resnet18-infer,4672.67,1.711,1.74,1,8,5841,10.0,2026-12-11T09:52:32.727+00:00,2026-12-11T09:52:42.727+00:00,113,0
+# torch 2.10.0+cu128, cuda 12.8, cudnn 91002, NVIDIA GeForce RTX 5070 Ti, workload=resnet18-infer
+docker,1,resnet18-infer,4671.66,1.712,1.74,1,8,5840,10.001,2026-12-11T09:52:44.921+00:00,2026-12-11T09:52:54.922+00:00,113,0
+# torch 2.10.0+cu128, cuda 12.8, cudnn 91002, NVIDIA GeForce RTX 5070 Ti, workload=resnet18-infer
+baremetal,1,resnet18-infer,6256.04,5.108,5.427,1,32,1956,10.005,2026-12-11T09:52:57.920+00:00,2026-12-11T09:53:07.925+00:00,268,0
+# torch 2.10.0+cu128, cuda 12.8, cudnn 91002, NVIDIA GeForce RTX 5070 Ti, workload=resnet18-infer
+docker,1,resnet18-infer,6246.89,5.108,5.426,1,32,1953,10.004,2026-12-11T09:53:10.132+00:00,2026-12-11T09:53:20.136+00:00,268,0
 # torch 2.10.0+cu128, cuda 12.8, cudnn 91002, NVIDIA GeForce RTX 5070 Ti, workload=resnet18-train
-baremetal,1,resnet18-train,1807.85,17.701,17.738,1,32,565,10.001,2026-12-11T09:25:19.675+00:00,2026-12-11T09:25:29.676+00:00,852,0
+baremetal,1,resnet18-train,1804.34,17.71,18.243,1,32,564,10.003,2026-12-11T09:53:23.481+00:00,2026-12-11T09:53:33.483+00:00,852,0
 # torch 2.10.0+cu128, cuda 12.8, cudnn 91002, NVIDIA GeForce RTX 5070 Ti, workload=resnet18-train
-docker,1,resnet18-train,1804.57,17.705,18.506,1,32,564,10.001,2026-12-11T09:25:32.168+00:00,2026-12-11T09:25:42.169+00:00,852,0
-Started 1 Pod(s): exclusive-resnet18-train-n1, measuring from 17:26:13 for 10s
-Appended 1 row(s) to results/pilot-20261211.csv; raw logs in /home/joanne09/Documents/Programming/k8s-GPU-project/results/raw/20261211-172543-exclusive-resnet18-train-n1
+docker,1,resnet18-train,1803.67,17.716,18.345,1,32,564,10.006,2026-12-11T09:53:36.043+00:00,2026-12-11T09:53:46.050+00:00,852,0
+Started 1 Pod(s): exclusive-resnet18-infer-n1, measuring from 17:54:16 for 10s
+Appended 1 row(s) to results/pilot-20261211.csv; raw logs in /home/joanne09/Documents/Programming/k8s-GPU-project/results/raw/20261211-175346-exclusive-resnet18-infer-n1
+Started 1 Pod(s): exclusive-resnet18-infer-n1, measuring from 17:54:58 for 10s
+Appended 1 row(s) to results/pilot-20261211.csv; raw logs in /home/joanne09/Documents/Programming/k8s-GPU-project/results/raw/20261211-175428-exclusive-resnet18-infer-n1
+Started 1 Pod(s): exclusive-resnet18-infer-n1, measuring from 17:55:40 for 10s
+Appended 1 row(s) to results/pilot-20261211.csv; raw logs in /home/joanne09/Documents/Programming/k8s-GPU-project/results/raw/20261211-175510-exclusive-resnet18-infer-n1
+Started 1 Pod(s): exclusive-resnet18-train-n1, measuring from 17:56:22 for 10s
+Appended 1 row(s) to results/pilot-20261211.csv; raw logs in /home/joanne09/Documents/Programming/k8s-GPU-project/results/raw/20261211-175552-exclusive-resnet18-train-n1
 namespace/nvidia-device-plugin configured
 configmap/gpu-sharing-config unchanged
 node/joanne-ubuntu labeled
@@ -33,51 +44,104 @@ Waiting for daemon set "nvdp" rollout to finish: 0 of 1 updated pods are availab
 daemon set "nvdp" successfully rolled out
 GPU allocation count PASS: 4. Run CUDA smoke test; this alone does not prove MPS execution.
 === time-slicing repeat 1/1
-Started 1 Pod(s): time-slicing-resnet18-infer-n1, measuring from 17:27:04 for 10s
-Appended 1 row(s) to results/pilot-20261211.csv; raw logs in /home/joanne09/Documents/Programming/k8s-GPU-project/results/raw/20261211-172634-time-slicing-resnet18-infer-n1
-Started 2 Pod(s): time-slicing-resnet18-infer-n2, measuring from 17:27:46 for 10s
-Appended 2 row(s) to results/pilot-20261211.csv; raw logs in /home/joanne09/Documents/Programming/k8s-GPU-project/results/raw/20261211-172716-time-slicing-resnet18-infer-n2
-Started 4 Pod(s): time-slicing-resnet18-infer-n4, measuring from 17:28:28 for 10s
-Appended 4 row(s) to results/pilot-20261211.csv; raw logs in /home/joanne09/Documents/Programming/k8s-GPU-project/results/raw/20261211-172758-time-slicing-resnet18-infer-n4
-Started 1 Pod(s): time-slicing-resnet18-train-n1, measuring from 17:29:11 for 10s
-Appended 1 row(s) to results/pilot-20261211.csv; raw logs in /home/joanne09/Documents/Programming/k8s-GPU-project/results/raw/20261211-172841-time-slicing-resnet18-train-n1
-Started 2 Pod(s): time-slicing-resnet18-train-n2, measuring from 17:29:53 for 10s
-Appended 2 row(s) to results/pilot-20261211.csv; raw logs in /home/joanne09/Documents/Programming/k8s-GPU-project/results/raw/20261211-172923-time-slicing-resnet18-train-n2
-Started 4 Pod(s): time-slicing-resnet18-train-n4, measuring from 17:30:36 for 10s
-Appended 4 row(s) to results/pilot-20261211.csv; raw logs in /home/joanne09/Documents/Programming/k8s-GPU-project/results/raw/20261211-173006-time-slicing-resnet18-train-n4
-Started 2 Pod(s): time-slicing-resnet18-infer-n2-hog, measuring from 17:31:19 for 10s
-Appended 2 row(s) to results/pilot-20261211.csv; raw logs in /home/joanne09/Documents/Programming/k8s-GPU-project/results/raw/20261211-173049-time-slicing-resnet18-infer-n2-hog
-Started 4 Pod(s): time-slicing-resnet18-infer-n4-hog, measuring from 17:32:06 for 10s
-Appended 4 row(s) to results/pilot-20261211.csv; raw logs in /home/joanne09/Documents/Programming/k8s-GPU-project/results/raw/20261211-173136-time-slicing-resnet18-infer-n4-hog
+Started 1 Pod(s): time-slicing-resnet18-infer-n1, measuring from 17:57:07 for 10s
+Appended 1 row(s) to results/pilot-20261211.csv; raw logs in /home/joanne09/Documents/Programming/k8s-GPU-project/results/raw/20261211-175637-time-slicing-resnet18-infer-n1
+Started 1 Pod(s): time-slicing-resnet18-infer-n1, measuring from 17:57:50 for 10s
+Appended 1 row(s) to results/pilot-20261211.csv; raw logs in /home/joanne09/Documents/Programming/k8s-GPU-project/results/raw/20261211-175720-time-slicing-resnet18-infer-n1
+Started 1 Pod(s): time-slicing-resnet18-infer-n1, measuring from 17:58:32 for 10s
+Appended 1 row(s) to results/pilot-20261211.csv; raw logs in /home/joanne09/Documents/Programming/k8s-GPU-project/results/raw/20261211-175802-time-slicing-resnet18-infer-n1
+Started 1 Pod(s): time-slicing-resnet18-train-n1, measuring from 17:59:14 for 10s
+Appended 1 row(s) to results/pilot-20261211.csv; raw logs in /home/joanne09/Documents/Programming/k8s-GPU-project/results/raw/20261211-175844-time-slicing-resnet18-train-n1
+Started 2 Pod(s): time-slicing-resnet18-infer-n2, measuring from 17:59:56 for 10s
+Appended 2 row(s) to results/pilot-20261211.csv; raw logs in /home/joanne09/Documents/Programming/k8s-GPU-project/results/raw/20261211-175926-time-slicing-resnet18-infer-n2
+Started 2 Pod(s): time-slicing-resnet18-infer-n2, measuring from 18:00:38 for 10s
+Appended 2 row(s) to results/pilot-20261211.csv; raw logs in /home/joanne09/Documents/Programming/k8s-GPU-project/results/raw/20261211-180008-time-slicing-resnet18-infer-n2
+Started 2 Pod(s): time-slicing-resnet18-infer-n2, measuring from 18:01:20 for 10s
+Appended 2 row(s) to results/pilot-20261211.csv; raw logs in /home/joanne09/Documents/Programming/k8s-GPU-project/results/raw/20261211-180050-time-slicing-resnet18-infer-n2
+Started 2 Pod(s): time-slicing-resnet18-train-n2, measuring from 18:02:02 for 10s
+Appended 2 row(s) to results/pilot-20261211.csv; raw logs in /home/joanne09/Documents/Programming/k8s-GPU-project/results/raw/20261211-180132-time-slicing-resnet18-train-n2
+Started 4 Pod(s): time-slicing-resnet18-infer-n4, measuring from 18:02:45 for 10s
+Appended 4 row(s) to results/pilot-20261211.csv; raw logs in /home/joanne09/Documents/Programming/k8s-GPU-project/results/raw/20261211-180215-time-slicing-resnet18-infer-n4
+Started 4 Pod(s): time-slicing-resnet18-infer-n4, measuring from 18:03:28 for 10s
+Appended 4 row(s) to results/pilot-20261211.csv; raw logs in /home/joanne09/Documents/Programming/k8s-GPU-project/results/raw/20261211-180258-time-slicing-resnet18-infer-n4
+Started 4 Pod(s): time-slicing-resnet18-infer-n4, measuring from 18:04:11 for 10s
+Appended 4 row(s) to results/pilot-20261211.csv; raw logs in /home/joanne09/Documents/Programming/k8s-GPU-project/results/raw/20261211-180341-time-slicing-resnet18-infer-n4
+Started 4 Pod(s): time-slicing-resnet18-train-n4, measuring from 18:04:54 for 10s
+Appended 4 row(s) to results/pilot-20261211.csv; raw logs in /home/joanne09/Documents/Programming/k8s-GPU-project/results/raw/20261211-180424-time-slicing-resnet18-train-n4
+Started 2 Pod(s): time-slicing-resnet18-infer-n2-hog, measuring from 18:05:38 for 10s
+Appended 2 row(s) to results/pilot-20261211.csv; raw logs in /home/joanne09/Documents/Programming/k8s-GPU-project/results/raw/20261211-180508-time-slicing-resnet18-infer-n2-hog
+Started 4 Pod(s): time-slicing-resnet18-infer-n4-hog, measuring from 18:06:25 for 10s
+Appended 4 row(s) to results/pilot-20261211.csv; raw logs in /home/joanne09/Documents/Programming/k8s-GPU-project/results/raw/20261211-180555-time-slicing-resnet18-infer-n4-hog
 namespace/nvidia-device-plugin configured
 configmap/gpu-sharing-config unchanged
 node/joanne-ubuntu labeled
 node/joanne-ubuntu labeled
+daemonset.apps/nvdp-mps-control-daemon restarted
+Waiting for daemon set "nvdp-mps-control-daemon" rollout to finish: 0 out of 1 new pods have been updated...
+Waiting for daemon set "nvdp-mps-control-daemon" rollout to finish: 0 out of 1 new pods have been updated...
+Waiting for daemon set "nvdp-mps-control-daemon" rollout to finish: 0 of 1 updated pods are available...
+daemon set "nvdp-mps-control-daemon" successfully rolled out
 daemonset.apps/nvdp restarted
 Waiting for daemon set "nvdp" rollout to finish: 0 out of 1 new pods have been updated...
 Waiting for daemon set "nvdp" rollout to finish: 0 out of 1 new pods have been updated...
 Waiting for daemon set "nvdp" rollout to finish: 0 of 1 updated pods are available...
 daemon set "nvdp" successfully rolled out
-Waiting for daemon set "nvdp-mps-control-daemon" rollout to finish: 0 of 1 updated pods are available...
-daemon set "nvdp-mps-control-daemon" successfully rolled out
+MPS limit PASS: 25% SM per client.
 GPU allocation count PASS: 4. Run CUDA smoke test; this alone does not prove MPS execution.
 === mps repeat 1/1
-Started 1 Pod(s): mps-resnet18-infer-n1, measuring from 17:33:29 for 10s
-Appended 1 row(s) to results/pilot-20261211.csv; raw logs in /home/joanne09/Documents/Programming/k8s-GPU-project/results/raw/20261211-173259-mps-resnet18-infer-n1
-Started 2 Pod(s): mps-resnet18-infer-n2, measuring from 17:34:11 for 10s
-Appended 2 row(s) to results/pilot-20261211.csv; raw logs in /home/joanne09/Documents/Programming/k8s-GPU-project/results/raw/20261211-173341-mps-resnet18-infer-n2
-Started 4 Pod(s): mps-resnet18-infer-n4, measuring from 17:34:53 for 10s
-Appended 4 row(s) to results/pilot-20261211.csv; raw logs in /home/joanne09/Documents/Programming/k8s-GPU-project/results/raw/20261211-173423-mps-resnet18-infer-n4
-Started 1 Pod(s): mps-resnet18-train-n1, measuring from 17:35:36 for 10s
-Appended 1 row(s) to results/pilot-20261211.csv; raw logs in /home/joanne09/Documents/Programming/k8s-GPU-project/results/raw/20261211-173506-mps-resnet18-train-n1
-Started 2 Pod(s): mps-resnet18-train-n2, measuring from 17:36:18 for 10s
-Appended 2 row(s) to results/pilot-20261211.csv; raw logs in /home/joanne09/Documents/Programming/k8s-GPU-project/results/raw/20261211-173548-mps-resnet18-train-n2
-Started 4 Pod(s): mps-resnet18-train-n4, measuring from 17:37:01 for 10s
-Appended 4 row(s) to results/pilot-20261211.csv; raw logs in /home/joanne09/Documents/Programming/k8s-GPU-project/results/raw/20261211-173631-mps-resnet18-train-n4
-Started 2 Pod(s): mps-resnet18-infer-n2-hog, measuring from 17:37:44 for 10s
-Appended 2 row(s) to results/pilot-20261211.csv; raw logs in /home/joanne09/Documents/Programming/k8s-GPU-project/results/raw/20261211-173714-mps-resnet18-infer-n2-hog
-Started 4 Pod(s): mps-resnet18-infer-n4-hog, measuring from 17:38:31 for 10s
-Appended 4 row(s) to results/pilot-20261211.csv; raw logs in /home/joanne09/Documents/Programming/k8s-GPU-project/results/raw/20261211-173801-mps-resnet18-infer-n4-hog
+Started 1 Pod(s): mps-resnet18-infer-n1, measuring from 18:07:29 for 10s
+Appended 1 row(s) to results/pilot-20261211.csv; raw logs in /home/joanne09/Documents/Programming/k8s-GPU-project/results/raw/20261211-180659-mps-resnet18-infer-n1
+Started 1 Pod(s): mps-resnet18-infer-n1, measuring from 18:08:11 for 10s
+Appended 1 row(s) to results/pilot-20261211.csv; raw logs in /home/joanne09/Documents/Programming/k8s-GPU-project/results/raw/20261211-180741-mps-resnet18-infer-n1
+Started 1 Pod(s): mps-resnet18-infer-n1, measuring from 18:08:53 for 10s
+Appended 1 row(s) to results/pilot-20261211.csv; raw logs in /home/joanne09/Documents/Programming/k8s-GPU-project/results/raw/20261211-180823-mps-resnet18-infer-n1
+Started 1 Pod(s): mps-resnet18-train-n1, measuring from 18:09:35 for 10s
+Appended 1 row(s) to results/pilot-20261211.csv; raw logs in /home/joanne09/Documents/Programming/k8s-GPU-project/results/raw/20261211-180905-mps-resnet18-train-n1
+Started 2 Pod(s): mps-resnet18-infer-n2, measuring from 18:10:18 for 10s
+Appended 2 row(s) to results/pilot-20261211.csv; raw logs in /home/joanne09/Documents/Programming/k8s-GPU-project/results/raw/20261211-180948-mps-resnet18-infer-n2
+Started 2 Pod(s): mps-resnet18-infer-n2, measuring from 18:11:00 for 10s
+Appended 2 row(s) to results/pilot-20261211.csv; raw logs in /home/joanne09/Documents/Programming/k8s-GPU-project/results/raw/20261211-181030-mps-resnet18-infer-n2
+Started 2 Pod(s): mps-resnet18-infer-n2, measuring from 18:11:42 for 10s
+Appended 2 row(s) to results/pilot-20261211.csv; raw logs in /home/joanne09/Documents/Programming/k8s-GPU-project/results/raw/20261211-181112-mps-resnet18-infer-n2
+Started 2 Pod(s): mps-resnet18-train-n2, measuring from 18:12:24 for 10s
+Appended 2 row(s) to results/pilot-20261211.csv; raw logs in /home/joanne09/Documents/Programming/k8s-GPU-project/results/raw/20261211-181154-mps-resnet18-train-n2
+Started 4 Pod(s): mps-resnet18-infer-n4, measuring from 18:13:06 for 10s
+Appended 4 row(s) to results/pilot-20261211.csv; raw logs in /home/joanne09/Documents/Programming/k8s-GPU-project/results/raw/20261211-181236-mps-resnet18-infer-n4
+Started 4 Pod(s): mps-resnet18-infer-n4, measuring from 18:13:49 for 10s
+Appended 4 row(s) to results/pilot-20261211.csv; raw logs in /home/joanne09/Documents/Programming/k8s-GPU-project/results/raw/20261211-181319-mps-resnet18-infer-n4
+Started 4 Pod(s): mps-resnet18-infer-n4, measuring from 18:14:32 for 10s
+Appended 4 row(s) to results/pilot-20261211.csv; raw logs in /home/joanne09/Documents/Programming/k8s-GPU-project/results/raw/20261211-181402-mps-resnet18-infer-n4
+Started 4 Pod(s): mps-resnet18-train-n4, measuring from 18:15:15 for 10s
+Appended 4 row(s) to results/pilot-20261211.csv; raw logs in /home/joanne09/Documents/Programming/k8s-GPU-project/results/raw/20261211-181445-mps-resnet18-train-n4
+Started 2 Pod(s): mps-resnet18-infer-n2-hog, measuring from 18:15:58 for 10s
+Appended 2 row(s) to results/pilot-20261211.csv; raw logs in /home/joanne09/Documents/Programming/k8s-GPU-project/results/raw/20261211-181528-mps-resnet18-infer-n2-hog
+Started 4 Pod(s): mps-resnet18-infer-n4-hog, measuring from 18:16:45 for 10s
+Appended 4 row(s) to results/pilot-20261211.csv; raw logs in /home/joanne09/Documents/Programming/k8s-GPU-project/results/raw/20261211-181615-mps-resnet18-infer-n4-hog
+namespace/nvidia-device-plugin configured
+configmap/gpu-sharing-config unchanged
+node/joanne-ubuntu labeled
+node/joanne-ubuntu not labeled
+daemonset.apps/nvdp-mps-control-daemon restarted
+Waiting for daemon set "nvdp-mps-control-daemon" rollout to finish: 0 out of 1 new pods have been updated...
+Waiting for daemon set "nvdp-mps-control-daemon" rollout to finish: 0 of 1 updated pods are available...
+daemon set "nvdp-mps-control-daemon" successfully rolled out
+daemonset.apps/nvdp restarted
+Waiting for daemon set "nvdp" rollout to finish: 0 out of 1 new pods have been updated...
+Waiting for daemon set "nvdp" rollout to finish: 0 of 1 updated pods are available...
+daemon set "nvdp" successfully rolled out
+MPS limit PASS: 50% SM per client.
+GPU allocation count PASS: 2. Run CUDA smoke test; this alone does not prove MPS execution.
+=== mps-r2 repeat 1/1
+Started 2 Pod(s): mps-r2-resnet18-infer-n2, measuring from 18:17:42 for 10s
+Appended 2 row(s) to results/pilot-20261211.csv; raw logs in /home/joanne09/Documents/Programming/k8s-GPU-project/results/raw/20261211-181712-mps-r2-resnet18-infer-n2
+Started 2 Pod(s): mps-r2-resnet18-infer-n2, measuring from 18:18:24 for 10s
+Appended 2 row(s) to results/pilot-20261211.csv; raw logs in /home/joanne09/Documents/Programming/k8s-GPU-project/results/raw/20261211-181754-mps-r2-resnet18-infer-n2
+Started 2 Pod(s): mps-r2-resnet18-infer-n2, measuring from 18:19:06 for 10s
+Appended 2 row(s) to results/pilot-20261211.csv; raw logs in /home/joanne09/Documents/Programming/k8s-GPU-project/results/raw/20261211-181836-mps-r2-resnet18-infer-n2
+Started 2 Pod(s): mps-r2-resnet18-train-n2, measuring from 18:19:48 for 10s
+Appended 2 row(s) to results/pilot-20261211.csv; raw logs in /home/joanne09/Documents/Programming/k8s-GPU-project/results/raw/20261211-181918-mps-r2-resnet18-train-n2
+Started 2 Pod(s): mps-r2-resnet18-infer-n2-hog, measuring from 18:20:30 for 10s
+Appended 2 row(s) to results/pilot-20261211.csv; raw logs in /home/joanne09/Documents/Programming/k8s-GPU-project/results/raw/20261211-182000-mps-r2-resnet18-infer-n2-hog
 namespace/nvidia-device-plugin configured
 configmap/gpu-sharing-config unchanged
 node/joanne-ubuntu labeled

@@ -22,6 +22,7 @@
 | Exclusive | 1 | 通過 | 可分配 `nvidia.com/gpu` = 1 |
 | Time-slicing | 1／2／4 | 通過 | 可分配 4；Pod 執行區間重疊 30–31 秒 |
 | MPS | 2／4 | 通過 | 可分配 4；確認每個 Pod 都是 MPS client |
+| MPS 對照組 `mps-r2`（replicas 2） | 2 | 通過 | 可分配 2；每個 client 50% SM；2 個 Pod 皆為 MPS client（12/11 補做） |
 
 先前在 WSL2（RTX 4050 Laptop 6GB）只驗證了 exclusive 與 time-slicing，MPS 這次是第一次實測。
 
@@ -36,13 +37,14 @@ set_default_device_pinned_mem_limit 0 4075M
 set_default_active_thread_percentage 25
 ```
 
-也就是每個 Pod 最多約 4GB 記憶體（16GB ÷ 4）、25% 的 SM（100% ÷ 4）。這是預設值，只跑 1 個 Pod 也一樣受限。
+也就是每個 Pod 最多約 4GB 記憶體（16GB ÷ 4）、25% 的 SM（100% ÷ 4）。這是預設值，只跑 1 個 Pod 也一樣受限。對照組 `mps-r2`（replicas 2）則設定 `8151M` 與 `50`。
 
 用 `memlimit.cu` 實測單一 Pod 能配置的 GPU 記憶體：
 
 | 模式 | `cudaMemGetInfo` free／total | 實際配置上限 |
 |---|---|---|
-| MPS | 4007／15847 MiB | 3840 MiB |
+| MPS（replicas 4） | 4007／15847 MiB | 3840 MiB |
+| MPS（replicas 2，`mps-r2`） | 8034／15847 MiB | 7936 MiB |
 | Time-slicing | 15537／15847 MiB | 15360 MiB |
 
 意義：
@@ -50,7 +52,7 @@ set_default_active_thread_percentage 25
 - MPS 有記憶體隔離：一個 Pod 吃不到超過自己那份的記憶體，不會讓其他 Pod OOM。
 - Time-slicing 完全沒有記憶體隔離：任一 Pod 都能吃光整張卡。
 - 這是兩種機制在隔離性上最直接的差異，可以當報告的重點之一。
-- 25% SM 上限目前只在 daemon log 看到設定，還沒用運算量實際量測。
+- 25% SM 上限已由 B 的試跑實際量到：replicas 4 只跑 1 個 Pod 時，inference 只有 exclusive 的 36%，hog 的矩陣乘法速度約為單獨執行的 1/4，見 `docx/B_exp.md` 3.3、3.4。
 
 ### 3.2 Time-slicing 的 replicas 只是排程配額
 
@@ -101,7 +103,7 @@ replicas = 4 代表 K8s 讓 4 個 Pod 各申請 1 份 `nvidia.com/gpu`，不是�
 ## 6. 尚未驗證與限制
 
 - `02-install.sh` 的等待修正只做過語法檢查，沒有從頭重裝驗證，因為要先移除 K3s 才能重跑。
-- MPS 25% SM 上限尚未用實際運算量測（見 3.1）。
+- MPS 25% SM 上限已由 B 的試跑間接量到（見 3.1），但尚未用專門的算力測試程式直接量測。
 - smoke 程式只驗證功能，執行時間不能當效能數據；throughput、latency 要等 B 的 workload。
 - HAMi 尚未測試（C 的工作）。
 - WSL2 的結果要另外標示，不能當成 bare metal baseline。

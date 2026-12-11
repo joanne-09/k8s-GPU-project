@@ -11,7 +11,7 @@
 | `scripts/08-build-workload.sh` | 用 Docker 建映像並匯入 K3s |
 | `scripts/09-run-workload.sh` | 在目前的共享模式下同時跑 n 個 Pod，收集 CSV |
 | `scripts/10-baseline.sh` | 同一個 workload 在 bare metal 與 Docker 各跑一次 |
-| `scripts/11-run-matrix.sh` | 一次跑完 baseline、擴展性、隔離性三個實驗 |
+| `scripts/11-run-matrix.sh` | 一次跑完 baseline、擴展性、隔離性三個實驗，含小 batch 與 MPS 對照組 |
 
 映像內的 torch 2.10.0+cu128、torchvision 0.25.0、cuDNN 9.10.2 與主機 conda 環境相同，所以 bare metal 與容器的差異只來自容器化。驅動 570 最高支援 CUDA 12.8，換映像時不能選 cu129 以上。
 
@@ -38,7 +38,7 @@
 
 | 欄位 | 說明 |
 |---|---|
-| `mechanism` | `baremetal`、`docker`、`exclusive`、`time-slicing`、`mps`；K8s 的值取自節點目前的模式 |
+| `mechanism` | `baremetal`、`docker`、`exclusive`、`time-slicing`、`mps`、`mps-r2`；K8s 的值取自節點目前的模式 |
 | `n_workloads` | 同時執行的 Pod 數，含 hog |
 | `workload` | 見上表 |
 | `throughput` | 見上表的單位 |
@@ -67,16 +67,26 @@ bash scripts/09-run-workload.sh resnet18-train 4
 # 隔離性：Pod 1 跑 hog，其餘跑 inference
 bash scripts/09-run-workload.sh resnet18-infer 4 --hog
 
-# 全部一次跑完（每輪約 30 分鐘）
+# 全部一次跑完（每輪約 50 分鐘）
 REPEATS=3 bash scripts/11-run-matrix.sh
 ```
+
+`11-run-matrix.sh` 的內容：
+
+| 模式 | Pod 數 | Workload |
+|---|---|---|
+| bare metal、Docker（`10-baseline.sh`）、exclusive | 1 | inference batch 1、8、32；training batch 32 |
+| time-slicing、`mps` | 1、2、4 | 同上，另加 hog 隔離性實驗（n = 2、4） |
+| `mps-r2`（replicas 2，每個 Pod 50% SM） | 2 | 同上，另加 hog 隔離性實驗（n = 2） |
+
+inference 的 batch size 由 `INFER_BATCHES` 決定（預設 `1 8 32`）。batch 1、8 單獨跑用不滿 GPU，用來看共用後合計 throughput 能否上升；batch 32 單獨跑已接近用滿。CSV 中 inference 的不同 batch size 都記為 `resnet18-infer`，要用 `batch_size` 欄位區分。
 
 可用環境變數調整：`DURATION`、`BATCH_SIZE`、`WARMUP`、`START_DELAY`（建立 Pod 到開始量測的秒數，預設 30）、`HOG_MEM_MIB`、`OUT`（預設 `results/bench.csv`）。bare metal 預設用 `python3`，可用 `PYTHON` 指定。`--` 之後的參數直接傳給 `bench.py`，例如 `bash scripts/09-run-workload.sh resnet18-infer 2 -- --batch-size 64`。
 
 結果：
 
 - CSV 附加到 `OUT`；欄位不一致時腳本會拒絕寫入，要換新檔。
-- 每次執行的 Pod log 與每秒 GPU 取樣（`gpu-samples.csv`，整張卡，無法分 Pod）存在 `results/raw/<時間>-<模式>-<workload>-n<數量>/`。
+- 每次執行的 Pod log 與每秒 GPU 取樣（`gpu-samples.csv`，整張卡，無法分 Pod）存在 `results/raw/<時間>-<模式>-<workload>-b<batch>-n<數量>/`。
 - `09` 成功後會刪除 Pod；失敗時保留 Pod 與 log 以便診斷，要先手動刪除才能換模式：`sudo k3s kubectl delete pods -n gpu-lab -l app=gpu-bench`。
 
 ## 注意

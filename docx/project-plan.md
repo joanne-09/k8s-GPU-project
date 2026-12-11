@@ -38,13 +38,13 @@ device plugin 的 MPS 會依 replicas 自動限制每個 Pod：記憶體約為�
 
 1. Baseline：同一個 workload 分別在 bare metal、Docker 和 K8s 上跑，看容器化有沒有 overhead。
 2. 擴展性：同一張 GPU 同時跑 1、2、4 個 workload，比較兩種機制的 throughput 和 latency。
-   - **補：小 batch 的 workload**。ResNet-18 batch 32 單獨跑就把 GPU 用滿，time-slicing 跑 4 個時合計 throughput 只有單一 Pod 的 95%，無法證明「GPU 用不滿、共用有好處」這個動機。要加 batch size 1、8 的 inference（接近線上服務），看共用後合計 throughput 能否上升。
-   - **補：MPS 對照組**。除了 replicas = 4，再跑 replicas = Pod 數（2 個 Pod 用 replicas = 2，上限 50% SM），區分「MPS 機制本身」和「上限設定」造成的效能差異。
+   - **補：小 batch 的 workload**。ResNet-18 batch 32 單獨跑就把 GPU 用滿，time-slicing 跑 4 個時合計 throughput 只有單一 Pod 的 95%，無法證明「GPU 用不滿、共用有好處」這個動機。要加 batch size 1、8 的 inference（接近線上服務），看共用後合計 throughput 能否上升。（已完成：batch 1 時 MPS 合計最多 +57%，time-slicing 不變，見 `docx/B_exp.md` 3.2）
+   - **補：MPS 對照組**。除了 replicas = 4，再跑 replicas = Pod 數（2 個 Pod 用 replicas = 2，上限 50% SM），區分「MPS 機制本身」和「上限設定」造成的效能差異。（已完成：模式 `mps-r2`，同樣 2 個 Pod 合計比 replicas 4 高約 40%，見 `docx/B_exp.md` 3.3）
 3. 隔離性：其中一個 container 故意吃滿 GPU，看其他 container 受多少影響。
    - 算力版：Pod 1 跑 `hog`（不停做矩陣乘法），其餘跑 inference。
    - **補：記憶體版**。hog 佔住大量記憶體（`HOG_MEM_MIB`），time-slicing 下其他 Pod 預期會 OOM，MPS 下不會。
 
-Workload 使用 ResNet-18 的 inference 與 training（fp32，資料預先放在 GPU 上，只量 GPU 運算），以免超過 16GB VRAM；MPS 下每個 Pod 的記憶體還要低於約 4GB。
+Workload 使用 ResNet-18 的 inference 與 training（fp32，資料預先放在 GPU 上，只量 GPU 運算），以免超過 16GB VRAM；MPS 下每個 Pod 的記憶體還要低於上限（replicas 4 約 4GB、replicas 2 約 8GB）。
 
 **補：統計**。正式數據每種情況跑 3 次，報告平均值與標準差。目前的試跑每格只跑一次、10 秒，只能看趨勢。
 
@@ -109,8 +109,8 @@ A 已驗證可行性：主機上的 `libcuda.so` 與容器內是同一個檔案�
 
 | 成員 | 狀態 | 交付物 |
 |---|---|---|
-| A | 完成 | 根目錄 `README.md`（安裝文件）、`scripts/01`～`07`、`configs/`、`manifests/`；三種模式實測通過，見 `docx/A_exp.md` |
-| B | 完成 | `workload/`（映像 `gpu-bench:0.1` 與 `bench.py`）、`scripts/08`～`11`；全部實驗試跑一輪，見 `docx/B_exp.md` 與 `results/pilot-20261211.csv` |
+| A | 完成 | 根目錄 `README.md`（安裝文件）、`scripts/01`～`07`、`configs/`、`manifests/`；exclusive、time-slicing、`mps`、`mps-r2` 實測通過，見 `docx/A_exp.md` |
+| B | 完成 | `workload/`（映像 `gpu-bench:0.1` 與 `bench.py`）、`scripts/08`～`11`；含小 batch 與 MPS 對照組的全部實驗試跑一輪（90 列），見 `docx/B_exp.md` 與 `results/pilot-20261211.csv` |
 | C | 未開始 | — |
 | D | 未開始，A 已驗證 uprobe 可行 | — |
 | E | 投影片架構已建好（`slides/`，Slidev） | 圖表與結果頁待補 |
@@ -118,18 +118,19 @@ A 已驗證可行性：主機上的 `libcuda.so` 與容器內是同一個檔案�
 ### 5.2 試跑已得到的發現
 
 1. 容器化幾乎沒有 overhead：bare metal、Docker、K8s 差距不到 1%。
-2. Time-slicing 是平分：合計 throughput 維持約 95%，每個 Pod 分到 1/n，延遲等比例變長。
-3. MPS 的上限實際生效：1 個 Pod 只有 exclusive 的 36%（inference）～39%（training）。
-4. 隔離性：MPS 的記憶體上限約 4GB；旁邊有 hog 時，被干擾的 Pod 在 time-slicing 下降 9%，MPS 下只降 4%。
+2. GPU 用不滿時只有 MPS 能提高合計 throughput：batch 1 inference，`mps-r2` 2 個 Pod 合計比單一 Pod 多 57%；time-slicing 不論 batch 大小合計都不變，只是平分。
+3. GPU 已用滿時（batch 32）共用沒有好處，MPS 因上限反而較低。
+4. MPS 的效能主要受上限影響：同樣 2 個 Pod，replicas 2（50% SM）比 replicas 4（25% SM）合計高約 40%；replicas 4 只跑 1 個 Pod 時只有 exclusive 的 36%～53%。
+5. 隔離性：MPS 下 hog 被鎖在自己的 SM 上限內，鄰居不受影響；time-slicing 下鄰居下降約 8%。記憶體上限依 replicas 為約 4GB 或 8GB，time-slicing 無上限。
 
 ### 5.3 待補項目
 
 | 優先 | 項目 | 負責 | 說明 |
 |---|---|---|---|
-| 1 | 小 batch workload | B | batch size 1、8 加進 `11-run-matrix.sh`，證明共用的好處，見 2.2 |
-| 2 | MPS 對照組 | A、B | 新增 replicas = 2 的 MPS 設定，跑 2 個 Pod，見 2.2 |
+| 1 | ~~小 batch workload~~ | B | 已完成（12/11），見 2.2 |
+| 2 | ~~MPS 對照組~~ | A、B | 已完成（12/11），模式 `mps-r2`，見 2.2 |
 | 3 | eBPF 改量同步等待時間 | D | 加掛同步函式，依 Pod 統計等待時間，見 2.3 |
-| 4 | 正式數據 | C | `REPEATS=3 bash scripts/11-run-matrix.sh`，約 1～1.5 小時；排除 `late_start=1` 的列 |
+| 4 | 正式數據 | C | `REPEATS=3 bash scripts/11-run-matrix.sh`，約 2.5 小時；排除 `late_start=1` 的列 |
 | 5 | 記憶體版隔離性實驗 | C | 用 `HOG_MEM_MIB` 示範 time-slicing 下的 OOM |
 | 6 | HAMi 試裝 | C | 限一天，不行就在報告說明 |
 | 7 | 圖表與背景頁 | E | 先用試跑 CSV 寫畫圖腳本；補 MIG、vGPU 背景頁 |
@@ -140,7 +141,7 @@ A 已驗證可行性：主機上的 `libcuda.so` 與容器內是同一個檔案�
 
 | 日期 | 目標 |
 |---|---|
-| 12/11 – 12/13 | B 加小 batch workload，A、B 加 MPS 對照組並試跑；D 加掛同步函式；C 試裝 HAMi（限一天）；E 用試跑 CSV 寫畫圖腳本 |
+| 12/11 – 12/13 | ~~B 加小 batch workload，A、B 加 MPS 對照組並試跑~~（12/11 完成）；D 加掛同步函式；C 試裝 HAMi（限一天）；E 用試跑 CSV 寫畫圖腳本 |
 | 12/14 – 12/16 | C 跑正式數據與記憶體版隔離性實驗，D 的工具一起收集數據 |
 | 12/17 – 12/19 | E 畫圖，結果填入投影片，補背景頁 |
 | 12/20 – 12/21 | 彩排，控制在 10 分鐘內 |

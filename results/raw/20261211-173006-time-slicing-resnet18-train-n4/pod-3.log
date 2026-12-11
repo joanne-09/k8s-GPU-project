@@ -1,3 +1,0 @@
-# torch 2.10.0+cu128, cuda 12.8, cudnn 91002, NVIDIA GeForce RTX 5070 Ti, workload=resnet18-train
-RESULT_HEADER,mechanism,n_workloads,workload,throughput,p50_ms,p99_ms,pod_index,batch_size,iterations,measured_s,started_at,finished_at,peak_mem_mib,late_start
-RESULT_CSV,time-slicing,4,resnet18-train,429.12,74.37,78.648,3,32,135,10.067,2026-12-11T09:30:36.000+00:00,2026-12-11T09:30:46.068+00:00,852,0

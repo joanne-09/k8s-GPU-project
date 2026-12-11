@@ -1,6 +1,6 @@
 # A：GPU 共享環境建置與驗收
 
-單機 K3s 上設定 NVIDIA device plugin，可在 exclusive（不共享）、time-slicing、MPS 三種模式間切換。照本文件即可在任一台原生 Linux GPU 主機重建環境。
+單機 K3s 上設定 NVIDIA device plugin，可在 exclusive（不共享）、time-slicing、MPS（replicas 4）、MPS 對照組 `mps-r2`（replicas 2）間切換。照本文件即可在任一台原生 Linux GPU 主機重建環境。
 
 ## 驗收狀態
 
@@ -12,6 +12,7 @@
 | Exclusive，1 Pod | 通過 | 可分配 `nvidia.com/gpu` = 1 |
 | Time-slicing，1／2／4 Pods | 通過 | 可分配 4，Pod 執行區間重疊 30 秒以上 |
 | MPS，2／4 Pods | 通過 | MPS server log 有 2／4 個 `ACTIVE` client；`nvidia-smi` 顯示各 Pod 程序為 `M+C`（MPS client） |
+| MPS 對照組 `mps-r2`，2 Pods | 通過 | 每個 client 50% SM、約 8GB；2 個 Pod 皆為 `M+C` |
 | MPS 每個 client 的記憶體上限 | 已確認 | 見〈給 C：模式差異〉 |
 | eBPF uprobe 掛 `libcuda.so` 並依 cgroup 區分 | 可行 | 見〈給 D：eBPF 觀測〉 |
 | HAMi | 未測 | 屬 C 的工作 |
@@ -36,7 +37,7 @@
 | `scripts/01-preflight.sh` | 檢查 Ubuntu、systemd、`nvidia-smi`、sudo |
 | `scripts/02-install.sh` | 安裝 Toolkit、K3s，提交 device plugin HelmChart |
 | `scripts/02a-container-smoke.sh` | 不經 K8s 排程，直接用 K3s containerd 跑 CUDA 容器 |
-| `scripts/03-mode.sh <exclusive\|time-slicing\|mps>` | 切換共享模式並確認可分配 GPU 數 |
+| `scripts/03-mode.sh <exclusive\|time-slicing\|mps\|mps-r2>` | 切換共享模式並確認可分配 GPU 數；MPS 模式另確認 daemon 套用的 SM 上限 |
 | `scripts/04-smoke.sh <1\|2\|4> [程式名]` | 同時跑 n 個 GPU Pod，程式取自 `cuda/<程式名>.cu`，預設 `smoke` |
 | `scripts/05-collect.sh` | 收集版本、節點、Pod、設定與 K3s 日誌到 `validation/<時間>/` |
 | `scripts/06-basic-experiment.sh [1 2 4]` | 一鍵跑 time-slicing 各 Pod 數與 exclusive，含每秒 GPU 取樣 |
@@ -44,7 +45,7 @@
 | `scripts/08-build-workload.sh`～`11-run-matrix.sh` | B 的 workload 映像與量測腳本，見 [workload/README.md](workload/README.md) |
 | `cuda/smoke.cu` | 300 次小 kernel，保留 context 約 30 秒 |
 | `cuda/memlimit.cu` | 每次 256 MiB 配置到失敗，量出單一 Pod 可用的 GPU 記憶體 |
-| `configs/sharing-configmap.yaml` | 三種模式的 device plugin 設定，replicas = 4 |
+| `configs/sharing-configmap.yaml` | 各模式的 device plugin 設定：time-slicing 與 `mps` 為 replicas 4，`mps-r2` 為 replicas 2 |
 | `manifests/plugin-helmchart.yaml` | 透過 K3s 內建 Helm controller 安裝 device plugin |
 
 所有結果寫入 `validation/`，該目錄已在 `.gitignore`。
@@ -123,6 +124,15 @@ bash scripts/07-mps-verify.sh 4        # MPS client PASS: 4 ACTIVE clients ...
 
 `nvidia-cuda-mps-control` 的 `get_client_list` 在容器環境會回傳空白，因為 client 在其他 PID namespace，不能用它判斷。
 
+### MPS 對照組（mps-r2）
+
+```bash
+bash scripts/03-mode.sh mps-r2         # MPS limit PASS: 50% SM per client；GPU allocation count PASS: 2
+bash scripts/07-mps-verify.sh 2
+```
+
+`mps` 的 replicas 4 會把每個 Pod 鎖在 25% SM，跑 1、2 個 Pod 時 MPS 的效能主要受這個上限影響。`mps-r2` 把 replicas 設成 2（每個 Pod 50% SM、約 8GB），用來和 `mps` 比較，區分 MPS 機制本身與上限設定的影響。`mps` 與 `mps-r2` 可直接互相切換，`03-mode.sh` 會重啟 MPS daemon 並從 log 確認新的 SM 上限已套用。
+
 ### 一鍵基本實驗
 
 ```bash
@@ -135,18 +145,19 @@ bash scripts/06-basic-experiment.sh 1 2 4
 
 ### 模式差異（2026-12-11 實測）
 
-device plugin 在 MPS 模式（replicas = 4）啟動 daemon 時設定：
+device plugin 在 MPS 模式啟動 daemon 時，依 replicas 設定每個 client 的上限：
 
-```
-set_default_device_pinned_mem_limit 0 4075M
-set_default_active_thread_percentage 25
-```
+| 模式 | replicas | daemon 設定 |
+|---|---:|---|
+| `mps` | 4 | `set_default_device_pinned_mem_limit 0 4075M`、`set_default_active_thread_percentage 25` |
+| `mps-r2` | 2 | `set_default_device_pinned_mem_limit 0 8151M`、`set_default_active_thread_percentage 50` |
 
 `cuda/memlimit.cu` 實測單一 Pod 能配置的 GPU 記憶體：
 
 | 模式 | `cudaMemGetInfo` free／total | 實際配置上限 |
 |---|---|---|
-| MPS | 4007／15847 MiB | 3840 MiB |
+| `mps`（replicas 4） | 4007／15847 MiB | 3840 MiB |
+| `mps-r2`（replicas 2） | 8034／15847 MiB | 7936 MiB |
 | Time-slicing | 15537／15847 MiB | 15360 MiB |
 
 重現：`bash scripts/03-mode.sh mps && bash scripts/04-smoke.sh 2 memlimit`。
