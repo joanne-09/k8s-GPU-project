@@ -14,7 +14,7 @@ source /etc/os-release
 require_systemd
 command -v nvidia-smi >/dev/null || die 'GPU driver not visible; do not install Linux display drivers in WSL.'
 nvidia-smi
-sudo -v
+sudo true
 if is_wsl; then
   echo 'WSL detected: CUDA/time-slicing feasibility only. MPS blocked by these scripts.'
 fi

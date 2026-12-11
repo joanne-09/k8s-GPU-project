@@ -26,6 +26,12 @@ k rollout status ds/nvdp -n nvidia-device-plugin --timeout=300s
 if [[ $mode == mps ]]; then
   k rollout status ds/nvdp-mps-control-daemon -n nvidia-device-plugin --timeout=300s
 fi
+# The old plugin's slot count lingers until the new Pod registers with kubelet.
+for i in {1..60}; do
+  pod=$(ds_pod nvdp)
+  [[ -n $pod ]] && k logs -n nvidia-device-plugin "$pod" -c nvidia-device-plugin-ctr 2>/dev/null | grep -q 'Registered device plugin' && break
+  sleep 3
+done
 expected=4
 [[ $mode == exclusive ]] && expected=1
 for i in {1..60}; do

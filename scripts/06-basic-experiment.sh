@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Run the basic exclusive and time-slicing experiment on one-node WSL/K3s.
+# Run the basic exclusive and time-slicing experiment on one-node K3s.
 source "$(dirname "$0")/common.sh"
 
 usage() {
@@ -73,7 +73,7 @@ finish() {
     echo "- Time: $(date -Is)"
     echo "- Stage: $stage"
     echo "- Exit code: $code"
-    echo "- GPU monitor: WSL nvidia-smi, one-second polling, whole-device scope"
+    echo "- GPU monitor: nvidia-smi, one-second polling, whole-device scope"
     echo
     echo '| Mode | Pods | Result | GPU samples |'
     echo '|---|---:|---|---|'
@@ -108,7 +108,7 @@ finish() {
 trap finish EXIT
 exec > >(tee "$run/session.txt") 2>&1
 
-sudo -v
+sudo true
 k get nodes -o wide
 [[ $(k get nodes -o name | wc -l) == 1 ]] || die 'Single node required.'
 k wait --for=condition=Ready nodes --all --timeout=120s
@@ -126,7 +126,7 @@ for n in "${pod_counts[@]}"; do
   outcomes[$n]='RUNNING'
   cleanup
   start_monitor "ts-$n"
-  if bash "$ROOT/scripts/03-mode.sh" time-slicing && bash "$ROOT/scripts/04-smoke.sh" "$n"; then
+  if bash "$ROOT/scripts/03-mode.sh" time-slicing && bash "$ROOT/scripts/04-smoke.sh" "$n" | tee "$run/ts-$n/test.txt"; then
     outcomes[$n]='PASS'
   else
     outcomes[$n]='FAIL'

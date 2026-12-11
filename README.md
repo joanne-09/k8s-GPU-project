@@ -1,190 +1,256 @@
 # A：GPU 共享環境建置與驗收
 
-## 目前結果
+單機 K3s 上設定 NVIDIA device plugin，可在 exclusive（不共享）、time-slicing、MPS 三種模式間切換。照本文件即可在任一台原生 Linux GPU 主機重建環境。
 
-已準備可執行的分階段建置腳本，尚未在此電腦完成安裝。2026-12-09 實際執行 `wsl -d Ubuntu -- bash -lc ...` 時收到 `Wsl/E_ACCESSDENIED`，因此無法進入 Ubuntu。詳見 [驗證狀態](validation/STATUS.md)。
+## 驗收狀態
 
-實際 GPU 為 RTX 4050 Laptop、6GB，Windows 驅動 610.91。計畫書的 RTX 5070 Ti 16GB 不適用於本機的記憶體預算。先做 CUDA 與共享可行性驗證，正式 baseline 和 MPS 比較使用原生 Linux；WSL 結果應另列為 WSL，不能稱為 bare metal。
+主機：原生 Ubuntu 24.04.4、kernel 6.17.0-35、RTX 5070 Ti 16GB、驅動 570.211.01（CUDA 12.8），2026-12-11 驗證。
 
-這份流程針對單機 Ubuntu x86_64，使用 NVIDIA Container Toolkit → K3s 內建 containerd → NVIDIA device plugin。無須另外安裝 Docker、Podman、獨立 containerd 或 Helm CLI。K3s 會自動辨識 NVIDIA runtime；不要將通用 containerd 教學的 `/etc/containerd/config.toml` 誤當成 K3s 使用的設定檔。[K3s 官方說明](https://docs.k3s.io/advanced)
+| 項目 | 結果 | 證據 |
+|---|---|---|
+| 獨立容器執行 CUDA（`02a`） | 通過 | `CUDA smoke PASS`，`-arch=native` 編出 sm_120 |
+| Exclusive，1 Pod | 通過 | 可分配 `nvidia.com/gpu` = 1 |
+| Time-slicing，1／2／4 Pods | 通過 | 可分配 4，Pod 執行區間重疊 30 秒以上 |
+| MPS，2／4 Pods | 通過 | MPS server log 有 2／4 個 `ACTIVE` client；`nvidia-smi` 顯示各 Pod 程序為 `M+C`（MPS client） |
+| MPS 每個 client 的記憶體上限 | 已確認 | 見〈給 C：模式差異〉 |
+| eBPF uprobe 掛 `libcuda.so` 並依 cgroup 區分 | 可行 | 見〈給 D：eBPF 觀測〉 |
+| HAMi | 未測 | 屬 C 的工作 |
 
-## 1. 在 Windows 手動開啟 Ubuntu
+先前在 WSL2（RTX 4050 Laptop 6GB）驗證過 exclusive 與 time-slicing；WSL 不支援 MPS，結果不能當成 bare metal，見文末附錄。
 
-在你自己的 PowerShell 執行：
+### 固定版本
 
-```powershell
-wsl -d Ubuntu
-```
+| 元件 | 版本 |
+|---|---|
+| K3s | `v1.32.5+k3s1`（containerd 2.0.5） |
+| NVIDIA Container Toolkit | `1.20.2-1`，runtime 設為 legacy 模式 |
+| NVIDIA device plugin | `0.17.1`，`nvcr.io/nvidia/k8s-device-plugin@sha256:af31e2b7c7f89834c4e5219860def7ac2e49a207b3d4e8610d5a26772b7738e5` |
+| 測試映像 | `docker.io/nvidia/cuda:12.8.1-devel-ubuntu24.04`，index digest `sha256:520292dbb4f755fd360766059e62956e9379485d9e073bbd2f6e3c20c270ed66` |
 
-若你的終端機也收到 `Wsl/E_ACCESSDENIED`，先停止安裝。保留錯誤文字，再檢查自己的 WSL／Windows 權限；此專案腳本不能修復該 Windows 存取限制。
+版本定義在 `versions.env`；改 device plugin 版本時要同步改 `manifests/plugin-helmchart.yaml` 的 `spec.version`。
 
-進入 Ubuntu 後檢查：
+## 檔案
+
+| 路徑 | 用途 |
+|---|---|
+| `scripts/01-preflight.sh` | 檢查 Ubuntu、systemd、`nvidia-smi`、sudo |
+| `scripts/02-install.sh` | 安裝 Toolkit、K3s，提交 device plugin HelmChart |
+| `scripts/02a-container-smoke.sh` | 不經 K8s 排程，直接用 K3s containerd 跑 CUDA 容器 |
+| `scripts/03-mode.sh <exclusive\|time-slicing\|mps>` | 切換共享模式並確認可分配 GPU 數 |
+| `scripts/04-smoke.sh <1\|2\|4> [程式名]` | 同時跑 n 個 GPU Pod，程式取自 `cuda/<程式名>.cu`，預設 `smoke` |
+| `scripts/05-collect.sh` | 收集版本、節點、Pod、設定與 K3s 日誌到 `validation/<時間>/` |
+| `scripts/06-basic-experiment.sh [1 2 4]` | 一鍵跑 time-slicing 各 Pod 數與 exclusive，含每秒 GPU 取樣 |
+| `scripts/07-mps-verify.sh <1\|2\|4>` | 跑 MPS 模式並證明 Pod 真的是 MPS client |
+| `cuda/smoke.cu` | 300 次小 kernel，保留 context 約 30 秒 |
+| `cuda/memlimit.cu` | 每次 256 MiB 配置到失敗，量出單一 Pod 可用的 GPU 記憶體 |
+| `configs/sharing-configmap.yaml` | 三種模式的 device plugin 設定，replicas = 4 |
+| `manifests/plugin-helmchart.yaml` | 透過 K3s 內建 Helm controller 安裝 device plugin |
+
+所有結果寫入 `validation/`，該目錄已在 `.gitignore`。
+
+## 1. 前置條件
+
+- 原生 Ubuntu 22.04／24.04 x86_64，PID 1 為 systemd，有 sudo 權限與網路。
+- 已裝好 NVIDIA 驅動且 `nvidia-smi` 正常。測試映像為 CUDA 12.8，驅動需 570 以上；RTX 50 系列（Blackwell）也需要 570 以上。沒有驅動時用 `ubuntu-drivers devices` 選擇建議版本安裝後重開機。
+- 主機不必裝 CUDA Toolkit、Docker 或 Helm CLI。K3s 用自己的 containerd（`/run/k3s/containerd`），與主機上既有的 Docker 互不影響。
+- 主機上不可有其他人手動啟動的 `nvidia-cuda-mps-control` daemon（`pgrep -a nvidia-cuda-mps` 應無輸出），否則會和 device plugin 管理的 MPS daemon 衝突。
+
+## 2. 安裝
 
 ```bash
-cat /etc/os-release
-ps -p 1 -o comm=
-/usr/lib/wsl/lib/nvidia-smi
-```
-
-WSL 使用 Windows GPU 驅動，不要安裝 `cuda-drivers`、`nvidia-driver-*` 或會連帶安裝 Linux 顯示驅動的 CUDA meta package。容器中已含編譯工具，主機不用安裝完整 CUDA Toolkit。[NVIDIA WSL 指引](https://docs.nvidia.com/cuda/wsl-user-guide/)
-
-若 PID 1 不是 `systemd`，用 `sudoedit /etc/wsl.conf`，在原有設定中加入或修改以下區段，保留其他內容：
-
-```ini
-[boot]
-systemd=true
-```
-
-儲存工作並關閉 Ubuntu，在 PowerShell 執行 `wsl --terminate Ubuntu`，再重新開啟 Ubuntu。這會停止該 Ubuntu 發行版內的程序，不會停止其他發行版。再次確認 PID 1 為 systemd。
-
-## 2. 複製專案腳本到 Linux 檔案系統
-
-以下都在 Ubuntu 執行。建議放在 Linux 家目錄，避免 Windows 掛載磁碟的權限與效能差異：
-
-```bash
-mkdir -p ~/gpu-sharing-a
-cp -r '/mnt/c/Virtualization technology and its applications/Final Project/environment' ~/gpu-sharing-a/
-cd ~/gpu-sharing-a/environment
-mkdir -p validation
+git clone <本 repo> && cd k8s-GPU-project
 bash scripts/01-preflight.sh
-```
-
-看到 `PREFLIGHT PASS` 才繼續。此檢查只代表主機基本條件通過。若目標目錄已存在，先保留舊的 validation 結果，避免複製時混用不同版本。
-
-## 3. 安裝 Toolkit 與 K3s
-
-```bash
 set -o pipefail
 bash scripts/02-install.sh 2>&1 | tee validation/install.txt
 ```
 
-需要網路及 `sudo`。腳本會增加 NVIDIA apt repository、安裝固定版本 Toolkit、將 NVIDIA runtime 設為 legacy 模式、下載 K3s 安裝程式並建立 systemd 服務，最後提交 device plugin HelmChart。kubeconfig 保持 600 權限。它不安裝顯示驅動，也不覆蓋現有 K3s 叢集。
+`02-install.sh` 會：
 
-固定候選版本：K3s `v1.32.5+k3s1`、Toolkit `1.20.2-1`、device plugin `0.17.1`、CUDA 映像 `12.8.1-devel-ubuntu24.04`。這是重現用的起始組合，尚未在本機驗證。apt 找不到固定版本或映像不存在時，停止並保留錯誤，不能把安裝視為成功。修改版本需同步修改 `versions.env` 與 HelmChart 的 `spec.version`；正式交付應再記錄成功的映像 digest。
+1. 加入 NVIDIA apt repository，安裝固定版本的 Toolkit。已裝其他版本時會升級或降級成 `versions.env` 指定的版本。
+2. 執行 `nvidia-ctk config --set nvidia-container-runtime.mode=legacy`。這是全主機設定，Docker 的 `--runtime=nvidia` 也會使用；`docker run --gpus` 走 hook，一般不受影響。
+3. 安裝 K3s（停用 traefik、servicelb，kubeconfig 權限 600）。K3s 會自動偵測 NVIDIA runtime 並建立 `nvidia` RuntimeClass，不要改 `/etc/containerd/config.toml`。
+4. 提交 device plugin HelmChart，預設 exclusive。
 
-Toolkit 套件來源與安裝方式依 [NVIDIA 官方安裝文件](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html)；K3s 安裝程式本身由官方站台下載，雜湊記錄於 validation，但該記錄不是事先驗證的信任憑證。
+主機已有 K3s 時腳本會拒絕執行，避免改到現有叢集；先用 `sudo k3s kubectl get nodes` 檢查現況。
 
-安裝中斷後若已有 K3s，腳本會拒絕重新安裝；先查看現況，不要為了重跑而直接移除叢集：
+確認容器能用 GPU：
 
 ```bash
-sudo systemctl status k3s --no-pager
-sudo k3s kubectl get nodes
-sudo k3s kubectl get pods -A
-sudo grep nvidia /var/lib/rancher/k3s/agent/etc/containerd/config.toml
-sudo k3s kubectl get runtimeclass nvidia
+bash scripts/02a-container-smoke.sh   # 預期最後一行 CUDA smoke PASS
 ```
 
-## 4. 驗證獨立容器真的能執行 CUDA
+第一次會下載約 5GB 的 CUDA devel 映像。
+
+## 3. 切換模式與驗收
+
+切換模式前必須先刪除所有 GPU Pod，`03-mode.sh` 會檢查。本專案測試 Pod 用以下指令清除：
 
 ```bash
-bash scripts/02a-container-smoke.sh
+sudo k3s kubectl delete pods -n gpu-lab -l app=gpu-smoke --wait=true
 ```
 
-這一步使用 K3s containerd 的 `ctr` 直接執行容器，不依賴 GPU resource 排程。映像含 nvcc，第一次下載可能較久。程式分配小量記憶體、執行 kernel、讀回資料檢查，並保留 context 約 30 秒。成功輸出為 `CUDA smoke PASS`。
-
-編譯採用 `-arch=native`，依容器實際可見的 GPU 選擇架構。這是功能測試，不是效能 benchmark。
-
-## 5. 驗證未共享模式
+### Exclusive
 
 ```bash
-bash scripts/03-mode.sh exclusive
+bash scripts/03-mode.sh exclusive    # GPU allocation count PASS: 1
 bash scripts/04-smoke.sh 1
-bash scripts/05-collect.sh
 ```
 
-預期單張卡的 `nvidia.com/gpu` 可分配數為 1，測試 Pod 完成，log 含 `CUDA smoke PASS`。
+exclusive 指 K8s 每張 GPU 只提供一份資源，不是 NVIDIA `EXCLUSIVE_PROCESS` compute mode。
 
-此處 exclusive 是「Kubernetes 每張 GPU 只提供一份資源」的設定名稱，不代表已啟用 NVIDIA `EXCLUSIVE_PROCESS` compute mode。
-
-測試完成後清除本專案測試 Pod，才能切換模式：
+### Time-slicing
 
 ```bash
-sudo k3s kubectl delete pods -n gpu-lab -l app=gpu-smoke --wait=true
-```
-
-## 6. 驗證 Time-slicing
-
-```bash
-bash scripts/03-mode.sh time-slicing
-bash scripts/04-smoke.sh 2
-bash scripts/05-collect.sh
-sudo k3s kubectl delete pods -n gpu-lab -l app=gpu-smoke --wait=true
+bash scripts/03-mode.sh time-slicing   # GPU allocation count PASS: 4
 bash scripts/04-smoke.sh 4
-bash scripts/05-collect.sh
 ```
 
-預期可分配 GPU 資源為 4，每個 Pod 申請 `nvidia.com/gpu: 1`。測試工具會檢查 CUDA 完成及容器執行時間區間是否重疊；重疊只證明容器同時存在並完成運算，不能證明 GPU kernel 同時執行。
+4 是排程配額，不是 4 張卡，不保證各得 25% 算力，也沒有記憶體隔離。
 
-Time-slicing 的 4 replicas 是排程配額數，不是四張實體卡，也不保證各得 25% 算力或隔離的顯示記憶體。兩種 sharing 設定不能同時啟用。[NVIDIA device plugin 文件](https://github.com/NVIDIA/k8s-device-plugin)
-
-WSL 的 NVML／GPU 裝置介面與原生 Linux 存在差異。若插件無法發現 GPU，即使容器 CUDA 已通過，也不能宣稱 K8s Time-slicing 成功；保存日誌，再移到原生 Linux 驗證。
-
-RTX 4050 只有 6GB；B 的模型先使用小 batch。四個 workload 的總記憶體包含每個 CUDA context 與框架成本，不能只估模型權重。
-
-## 7. MPS：僅原生 Linux，尚待驗證
-
-MPS 路徑為候選設定，腳本在 WSL 會直接拒絕。正式 Linux 主機先以 Ubuntu 的 Additional Drivers 或 `ubuntu-drivers devices` 選擇適用 NVIDIA 驅動，重新開機，確認 `nvidia-smi`，再執行上述流程；不要照搬 Windows 驅動版本。
-
-在沒有 GPU 測試 Pod、沒有其他實驗程序使用 GPU 時：
+### MPS
 
 ```bash
-bash scripts/03-mode.sh mps
-sudo k3s kubectl get ds,pods -n nvidia-device-plugin -o wide
-sudo k3s kubectl logs -n nvidia-device-plugin ds/nvdp-mps-control-daemon -c mps-control-daemon-ctr
-bash scripts/04-smoke.sh 2
-bash scripts/05-collect.sh
+bash scripts/03-mode.sh mps            # GPU allocation count PASS: 4
+bash scripts/07-mps-verify.sh 4        # MPS client PASS: 4 ACTIVE clients ...
 ```
 
-這份 chart 會管理 MPS daemon，不需另外在主機啟動另一個 daemon。MPS daemon Ready、GPU slots 為 4、CUDA 測試成功仍不足以單獨證明 client 已使用 MPS。應在測試進行的另一個終端機執行：
+只看到 4 個 slot 或 CUDA 成功不能證明有用到 MPS。`07-mps-verify.sh` 在 Pod 執行期間檢查三件事：
+
+1. 主機上 `/run/nvidia/mps/nvidia.com/gpu/log/server.log` 出現 n 行 `Status of client ... is ACTIVE`。
+2. 每個 Pod 內有 `CUDA_MPS_PIPE_DIRECTORY=/mps/nvidia.com/gpu/pipe`，由 device plugin 注入，不會出現在 Pod spec。
+3. `nvidia-smi` 中有 `nvidia-cuda-mps-server`，且各 Pod 的程序類型為 `M+C`。
+
+`nvidia-cuda-mps-control` 的 `get_client_list` 在容器環境會回傳空白，因為 client 在其他 PID namespace，不能用它判斷。
+
+### 一鍵基本實驗
 
 ```bash
-sudo k3s kubectl exec -n nvidia-device-plugin ds/nvdp-mps-control-daemon -c mps-control-daemon-ctr -- sh -lc 'find /mps -type p -name control -print'
+bash scripts/06-basic-experiment.sh 1 2 4
 ```
 
-從輸出取得 control pipe 的父目錄，設定該容器內的 `CUDA_MPS_PIPE_DIRECTORY`，透過 `nvidia-cuda-mps-control` 查詢 `get_server_list`、`get_client_list <server-pid>`；實際可用命令以安裝版本為準。保存 client PID 與測試容器的對應證據，才將 MPS 標記為驗收通過。若查不到 pipe 或 client，不得將其當成 MPS 結果。
+依序跑 time-slicing 1、2、4 Pods 與 exclusive 1 Pod，最後恢復 exclusive。報告在 `validation/pod-scaling-*/result.md`，GPU 每秒取樣在各子目錄的 `gpu-samples.csv`。smoke 只驗證功能，不是效能 benchmark。
 
-device plugin 的 MPS 屬實驗功能，6GB 卡使用四份配置時也可能受記憶體限制。MPS 的 Linux 平台要求與限制見 [MPS 文件](https://docs.nvidia.com/deploy/mps/latest/when-to-use-mps.html)；不能假設所有 GeForce／驅動組合都已通過本專案驗證。
+## 4. 給 C：模式差異與跑自己的 workload
 
-## 8. 診斷、停止與交付
+### 模式差異（2026-12-11 實測）
 
-卡住時先收集：
+device plugin 在 MPS 模式（replicas = 4）啟動 daemon 時設定：
+
+```
+set_default_device_pinned_mem_limit 0 4075M
+set_default_active_thread_percentage 25
+```
+
+`cuda/memlimit.cu` 實測單一 Pod 能配置的 GPU 記憶體：
+
+| 模式 | `cudaMemGetInfo` free／total | 實際配置上限 |
+|---|---|---|
+| MPS | 4007／15847 MiB | 3840 MiB |
+| Time-slicing | 15537／15847 MiB | 15360 MiB |
+
+重現：`bash scripts/03-mode.sh mps && bash scripts/04-smoke.sh 2 memlimit`。
+
+對實驗的影響：
+
+- MPS 下每個 Pod 最多用約 4GB 記憶體、25% SM，即使只跑 1 個 Pod 也一樣。workload 記憶體需求必須低於 4GB；擴展性實驗的 1 Pod 數據在 MPS 下本來就只用 1/4 算力，解讀時要說明。
+- Time-slicing 下任一 Pod 都能吃光整張卡的記憶體，隔離性實驗中的「搶資源 Pod」可能讓其他 Pod OOM。
+- 上限由 `configs/sharing-configmap.yaml` 的 MPS replicas 決定：記憶體約為總量 ÷ replicas，thread 比例為 100 ÷ replicas。改 replicas 會同時改變可排程的 Pod 數。
+
+### 跑 B 的 workload
+
+Pod 只要加上 `runtimeClassName: nvidia` 與 `nvidia.com/gpu: 1`。每個 Pod 只能申請 1 份（`failRequestsGreaterThanOne`）：
+
+```yaml
+apiVersion: v1
+kind: Pod
+metadata:
+  name: workload-1
+  namespace: gpu-lab
+spec:
+  restartPolicy: Never
+  runtimeClassName: nvidia
+  containers:
+    - name: workload
+      image: <B 的映像>
+      resources:
+        limits:
+          nvidia.com/gpu: 1
+```
+
+注意：
+
+- MPS 同時只允許一個使用者的 server。所有 Pod 應以相同使用者執行（本次測試皆為 root），否則不同使用者的 client 會等前一個 server 結束才開始。
+- 換模式前先刪除所有 GPU Pod。
+- 映像先拉好（`sudo k3s ctr images pull <映像>`），避免下載時間影響多 Pod 同時啟動。
+- 同一時間只有一位組員在這台主機跑實驗，接電源，記錄模式與 Pod 數。
+
+## 5. 給 D：eBPF 觀測
+
+| 項目 | 實測值 |
+|---|---|
+| `libcuda.so` 路徑 | `/usr/lib/x86_64-linux-gnu/libcuda.so.570.211.01`（換驅動版本會變，用 `readlink -f /usr/lib/x86_64-linux-gnu/libcuda.so.1` 查） |
+| 容器內的 `libcuda` | 由 Toolkit bind mount 主機檔案，inode 相同，所以掛在主機路徑的 uprobe 會觸發所有 Pod 的呼叫 |
+| cgroup | v2；Pod 容器路徑為 `kubepods.slice/kubepods-<qos>.slice/kubepods-<qos>-pod<uid>.slice/cri-containerd-<容器id>.scope` |
+| bpftrace 的 `cgroup` 值 | 等於上述 cgroup 目錄的 inode，可用 `stat -c %i /sys/fs/cgroup/<路徑>` 對應到 Pod |
+| 主機工具 | 已有 `bpftrace`；bcc 未安裝（`sudo apt install bpfcc-tools python3-bpfcc`） |
+
+已驗證可行的最小範例，在 time-slicing 2 Pods 下每個容器各得到 300 次 `cuLaunchKernel`（與 `smoke.cu` 迴圈次數相同）與 16384 bytes 的 `cuMemAlloc_v2`：
 
 ```bash
-sudo k3s kubectl get pods -A -o wide
-sudo k3s kubectl get events -A --sort-by=.lastTimestamp
-sudo k3s kubectl describe helmchart nvdp -n kube-system
-sudo k3s kubectl logs -n nvidia-device-plugin ds/nvdp -c nvidia-device-plugin-ctr
+LIB=$(readlink -f /usr/lib/x86_64-linux-gnu/libcuda.so.1)
+sudo bpftrace -e "
+uprobe:$LIB:cuLaunchKernel, uprobe:$LIB:cuLaunchKernel_ptsz, uprobe:$LIB:cuLaunchKernelEx { @launch[probe, cgroup, comm] = count(); }
+uprobe:$LIB:cuMemAlloc_v2 { @alloc_bytes[cgroup, comm] = sum(arg1); }
+interval:s:70 { exit(); }"
+```
+
+此版本 bpftrace 不能把 `cgroup_path()` 當 map key，先以 cgroup id 統計再對應路徑。用 `timeout` 結束 bpftrace 會 core dump，改用 `interval` 加 `exit()`。
+
+MPS 模式下 client 程序仍在各自的 Pod cgroup 呼叫 `libcuda`，uprobe 同樣可依 cgroup 區分；實際 kernel 由 `nvidia-cuda-mps-server` 送到 GPU。
+
+## 6. 診斷
+
+```bash
+k() { sudo k3s kubectl "$@"; }
+k get pods -A -o wide
+k get events -A --sort-by=.lastTimestamp
+k describe helmchart nvdp -n kube-system
+plugin=$(k get pods -n nvidia-device-plugin -o name | grep -v mps-control)
+k logs -n nvidia-device-plugin "$plugin" -c nvidia-device-plugin-ctr
+mps=$(k get pods -n nvidia-device-plugin -o name | grep mps-control-daemon)
+k logs -n nvidia-device-plugin "$mps" -c mps-control-daemon-ctr
+sudo tail -50 /run/nvidia/mps/nvidia.com/gpu/log/server.log
 sudo journalctl -u k3s -n 100 --no-pager
 bash scripts/05-collect.sh
 ```
 
-常見狀況：
+兩個 DaemonSet 的 selector 相同，`kubectl logs ds/nvdp-mps-control-daemon` 可能挑到錯的 Pod，所以上面用 Pod 名稱。腳本內用 `common.sh` 的 `ds_pod`。
 
-| 現象 | 檢查方向 |
+| 現象 | 原因與處理 |
 |---|---|
-| `PID 1 is not systemd` | 回到第 1 節設定 WSL systemd |
-| `Insufficient nvidia.com/gpu` | 確認 plugin Ready、node allocatable、其他 GPU Pods 的配額 |
-| `ImagePullBackOff` | 查看事件、網路及 registry 存取 |
-| 找不到 NVML／GPU | 區分 WSL 主機、容器 runtime 與 plugin 的失敗層級 |
-| `CUDA out of memory` | 降低 workload 記憶體需求，停止其他 GPU 工作 |
-| slots 正確但 CUDA 失敗 | 不能視為驗收通過，保存 Pod log 及 runtime 錯誤 |
+| `Only 0 GPU slots available` | 剛切換模式，新 plugin 尚未向 kubelet 註冊。`03-mode.sh` 已會等待 `Registered device plugin`；手動切換時等幾秒再試 |
+| `Insufficient nvidia.com/gpu` | 其他 GPU Pod 佔用配額，或 plugin 未 Ready |
+| `ImagePullBackOff` | 查看事件、網路與 registry |
+| MPS daemon Pod 不存在 | 節點缺 `nvidia.com/mps.capable=true` 標籤，用 `03-mode.sh mps` 切換會自動加上 |
+| MPS 下 `CUDA out of memory` | 每個 client 上限約 4GB，降低 batch size |
+| `sudo: a password is required`（自動化執行） | 腳本用 `sudo true` 檢查權限，需能互動輸入密碼或設定 NOPASSWD |
 
-清除測試與恢復未共享模式：
+## 7. 停止與移除
 
 ```bash
 sudo k3s kubectl delete pods -n gpu-lab -l app=gpu-smoke --wait=true
 bash scripts/03-mode.sh exclusive
-sudo systemctl stop k3s
-# 下次恢復
-sudo systemctl start k3s
+sudo systemctl stop k3s       # 暫停；sudo systemctl start k3s 恢復
+/usr/local/bin/k3s-uninstall.sh   # 完全移除 K3s 與叢集資料
 ```
 
-交付 A 的成果時提供本目錄與 validation 實測結果。收集工具會保存版本、Pod imageID、共享設定及日誌，不收集 kubeconfig/token。日誌可能包含主機名稱、IP，分享前自行檢視。每個模式應標記「通過／失敗／未測」，不要以 YAML 寫好取代實機驗證。
+`05-collect.sh` 的結果含主機名稱與 IP，分享前自行檢視；不收集 kubeconfig 或 token。
 
-腳本在 Linux 家目錄執行後，可將結果複製回 Windows 專案：
+## 附錄：WSL2
 
-```bash
-cp -r validation '/mnt/c/Virtualization technology and its applications/Final Project/environment/'
-```
+2026-12-10 在 WSL2 Ubuntu 26.04、RTX 4050 Laptop 6GB、Windows 驅動 610.91 上以相同腳本驗證 exclusive 與 time-slicing 4 Pods 通過。差異：
 
-正式實驗固定 GPU、驅動、映像與工作負載，接電源並維持相同功耗條件。同一時間只有一位組員執行實驗。WSL、原生 Linux 或不同 GPU 的結果分開記錄。
+- WSL 使用 Windows 驅動，Linux 內不可安裝 `nvidia-driver-*` 或 `cuda-drivers`；`nvidia-smi` 在 `/usr/lib/wsl/lib`，`common.sh` 已加入 PATH。
+- 需在 `/etc/wsl.conf` 設定 `[boot] systemd=true` 後 `wsl --terminate <發行版>` 重開。
+- `03-mode.sh` 在 WSL 拒絕 MPS。
+- WSL 結果要標示為 WSL，不能當成 bare metal baseline。

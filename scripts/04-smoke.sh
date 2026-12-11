@@ -1,14 +1,16 @@
 #!/usr/bin/env bash
 source "$(dirname "$0")/common.sh"
 n=${1:-1}
+prog=${2:-smoke}
 [[ $n =~ ^(1|2|4)$ ]] || die 'Choose 1, 2 or 4 Pods.'
+[[ -f $ROOT/cuda/$prog.cu ]] || die "No such program: cuda/$prog.cu"
 nodes=$(k get nodes -o name)
 [[ $(echo "$nodes" | wc -l) == 1 ]] || die 'Single node required.'
 slots=$(k get "$nodes" -o 'jsonpath={.status.allocatable.nvidia\.com/gpu}')
 [[ ${slots:-0} -ge $n ]] || die "Only ${slots:-0} GPU slots available."
 k create namespace gpu-lab --dry-run=client -o yaml | k apply -f -
 [[ -z $(k get pods -n gpu-lab -l app=gpu-smoke -o name) ]] || die 'Previous smoke Pods exist; see cleanup in README.'
-k create configmap gpu-smoke-source -n gpu-lab --from-file=smoke.cu="$ROOT/cuda/smoke.cu" --dry-run=client -o yaml | k apply -f -
+k create configmap gpu-smoke-source -n gpu-lab --from-file="$ROOT/cuda/" --dry-run=client -o yaml | k apply -f -
 mkdir -p "$ROOT/validation"
 for ((i=1;i<=n;i++)); do
 cat <<EOF | k apply -f -
@@ -26,7 +28,7 @@ spec:
     - name: cuda
       image: $CUDA_IMAGE
       command: ["bash", "-lc"]
-      args: ["nvcc -arch=native /source/smoke.cu -o /tmp/smoke && /tmp/smoke"]
+      args: ["nvcc -arch=native /source/$prog.cu -o /tmp/$prog && /tmp/$prog"]
       resources:
         limits:
           nvidia.com/gpu: 1
@@ -46,10 +48,10 @@ for ((i=1;i<=n;i++)); do
     k logs "gpu-smoke-$i" -n gpu-lab || true
     die 'CUDA smoke failed or timed out.'
   fi
-  k logs "gpu-smoke-$i" -n gpu-lab | tee "$ROOT/validation/smoke-$n-$i.txt"
+  k logs "gpu-smoke-$i" -n gpu-lab | tee "$ROOT/validation/$prog-$n-$i.txt"
 done
-k get pods -n gpu-lab -l app=gpu-smoke -o json > "$ROOT/validation/smoke-$n-pods.json"
-python3 - "$ROOT/validation/smoke-$n-pods.json" <<'PY'
+k get pods -n gpu-lab -l app=gpu-smoke -o json > "$ROOT/validation/$prog-$n-pods.json"
+python3 - "$ROOT/validation/$prog-$n-pods.json" <<'PY'
 import json, sys
 from datetime import datetime
 pods=json.load(open(sys.argv[1]))['items']
