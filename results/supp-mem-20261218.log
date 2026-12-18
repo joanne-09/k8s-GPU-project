@@ -1,0 +1,83 @@
+No resources found
+namespace/nvidia-device-plugin configured
+configmap/gpu-sharing-config unchanged
+node/rtx4080-super not labeled
+label "nvidia.com/mps.capable" not found.
+node/rtx4080-super not labeled
+daemonset.apps/nvdp restarted
+Waiting for daemon set "nvdp" rollout to finish: 0 out of 1 new pods have been updated...
+Waiting for daemon set "nvdp" rollout to finish: 0 out of 1 new pods have been updated...
+Waiting for daemon set "nvdp" rollout to finish: 0 of 1 updated pods are available...
+daemon set "nvdp" successfully rolled out
+GPU allocation count PASS: 4. Run CUDA smoke test; this alone does not prove MPS execution.
+Started 2 Pod(s): time-slicing-resnet18-infer-b32-n2-hog, measuring from 01:10:54 for 30s
+error: timed out waiting for the condition on pods/gpu-bench-2
+ERROR: gpu-bench-2 failed or timed out; Pods kept for diagnosis. Logs in /home/shlin/Desktop/k8s-GPU-project/results/raw/20261218-011024-time-slicing-resnet18-infer-b32-n2-hog
+pod "gpu-bench-1" deleted
+pod "gpu-bench-2" deleted
+namespace/nvidia-device-plugin configured
+configmap/gpu-sharing-config unchanged
+node/rtx4080-super labeled
+node/rtx4080-super labeled
+daemonset.apps/nvdp-mps-control-daemon restarted
+Waiting for daemon set "nvdp-mps-control-daemon" rollout to finish: 0 out of 1 new pods have been updated...
+Waiting for daemon set "nvdp-mps-control-daemon" rollout to finish: 0 out of 1 new pods have been updated...
+Waiting for daemon set "nvdp-mps-control-daemon" rollout to finish: 0 of 1 updated pods are available...
+daemon set "nvdp-mps-control-daemon" successfully rolled out
+daemonset.apps/nvdp restarted
+Waiting for daemon set "nvdp" rollout to finish: 0 out of 1 new pods have been updated...
+Waiting for daemon set "nvdp" rollout to finish: 0 out of 1 new pods have been updated...
+Waiting for daemon set "nvdp" rollout to finish: 0 of 1 updated pods are available...
+daemon set "nvdp" successfully rolled out
+MPS limit PASS: 25% SM per client.
+GPU allocation count PASS: 4. Run CUDA smoke test; this alone does not prove MPS execution.
+Started 2 Pod(s): mps-resnet18-infer-b32-n2-hog, measuring from 01:18:20 for 30s
+error: timed out waiting for the condition on pods/gpu-bench-1
+ERROR: gpu-bench-1 failed or timed out; Pods kept for diagnosis. Logs in /home/shlin/Desktop/k8s-GPU-project/results/raw/20261218-011750-mps-resnet18-infer-b32-n2-hog
+pod "gpu-bench-1" deleted
+pod "gpu-bench-2" deleted
+namespace/nvidia-device-plugin configured
+configmap/gpu-sharing-config unchanged
+node/rtx4080-super labeled
+node/rtx4080-super unlabeled
+daemonset.apps/nvdp restarted
+Waiting for daemon set "nvdp" rollout to finish: 0 out of 1 new pods have been updated...
+Waiting for daemon set "nvdp" rollout to finish: 0 out of 1 new pods have been updated...
+Waiting for daemon set "nvdp" rollout to finish: 0 of 1 updated pods are available...
+daemon set "nvdp" successfully rolled out
+GPU allocation count PASS: 1. Run CUDA smoke test; this alone does not prove MPS execution.
+===== CSV
+mechanism,n_workloads,workload,throughput,p50_ms,p99_ms,pod_index,batch_size,iterations,measured_s,started_at,finished_at,peak_mem_mib,late_start
+mps-r2,1,resnet18-infer,1457.38,0.685,0.708,1,1,43722,30.0,2026-12-17T16:54:57.000+00:00,2026-12-17T16:55:27.000+00:00,63,0
+mps-r2,1,resnet18-infer,3687.33,2.169,2.188,1,8,13828,30.001,2026-12-17T16:56:00.000+00:00,2026-12-17T16:56:30.001+00:00,107,0
+mps-r2,1,resnet18-infer,4337.11,7.378,7.397,1,32,4067,30.007,2026-12-17T16:57:03.000+00:00,2026-12-17T16:57:33.007+00:00,268,0
+mps-r2,1,resnet18-train,1208.34,26.484,26.519,1,32,1133,30.005,2026-12-17T16:58:06.000+00:00,2026-12-17T16:58:36.005+00:00,860,0
+mps-r2,1,resnet18-infer,1456.58,0.685,0.704,1,1,43698,30.0,2026-12-17T16:59:08.000+00:00,2026-12-17T16:59:38.000+00:00,63,0
+mps-r2,1,resnet18-infer,3684.08,2.17,2.218,1,8,13816,30.002,2026-12-17T17:00:10.000+00:00,2026-12-17T17:00:40.001+00:00,107,0
+mps-r2,1,resnet18-infer,4336.7,7.378,7.408,1,32,4066,30.003,2026-12-17T17:01:12.000+00:00,2026-12-17T17:01:42.002+00:00,268,0
+mps-r2,1,resnet18-train,1210.26,26.418,26.547,1,32,1135,30.01,2026-12-17T17:02:14.000+00:00,2026-12-17T17:02:44.010+00:00,860,0
+mps-r2,1,resnet18-infer,1456.57,0.685,0.71,1,1,43698,30.001,2026-12-17T17:03:16.000+00:00,2026-12-17T17:03:46.000+00:00,63,0
+mps-r2,1,resnet18-infer,3684.76,2.17,2.193,1,8,13818,30.0,2026-12-17T17:04:18.000+00:00,2026-12-17T17:04:48.000+00:00,107,0
+mps-r2,1,resnet18-infer,4335.16,7.378,7.401,1,32,4065,30.006,2026-12-17T17:05:20.000+00:00,2026-12-17T17:05:50.005+00:00,268,0
+mps-r2,1,resnet18-train,1207.95,26.486,26.522,1,32,1133,30.015,2026-12-17T17:06:23.000+00:00,2026-12-17T17:06:53.014+00:00,860,0
+== results/raw/20261218-011750-mps-resnet18-infer-b32-n2-hog
+==> results/raw/20261218-011750-mps-resnet18-infer-b32-n2-hog/pod-1.log <==
+    held = torch.empty(args.hog_mem_mib * 2**20, dtype=torch.uint8, device=device) if args.hog_mem_mib else None
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 14.65 GiB. GPU 0 has a total capacity of 15.57 GiB of which 3.79 GiB is free. Including non-PyTorch memory, this process has 210.00 MiB memory in use. Of the allocated memory 128.00 MiB is allocated by PyTorch, and 0 bytes is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+
+==> results/raw/20261218-011750-mps-resnet18-infer-b32-n2-hog/pod-2.log <==
+# torch 2.10.0+cu128, cuda 12.8, cudnn 91002, NVIDIA GeForce RTX 4080 SUPER, workload=resnet18-infer
+RESULT_HEADER,mechanism,n_workloads,workload,throughput,p50_ms,p99_ms,pod_index,batch_size,iterations,measured_s,started_at,finished_at,peak_mem_mib,late_start
+RESULT_CSV,mps,2,resnet18-infer,2438.38,13.114,13.138,2,32,2286,30.0,2026-12-17T17:18:20.000+00:00,2026-12-17T17:18:50.000+00:00,268,0
+== results/raw/20261218-011024-time-slicing-resnet18-infer-b32-n2-hog
+==> results/raw/20261218-011024-time-slicing-resnet18-infer-b32-n2-hog/pod-1.log <==
+# torch 2.10.0+cu128, cuda 12.8, cudnn 91002, NVIDIA GeForce RTX 4080 SUPER, workload=hog
+RESULT_HEADER,mechanism,n_workloads,workload,throughput,p50_ms,p99_ms,pod_index,batch_size,iterations,measured_s,started_at,finished_at,peak_mem_mib,late_start
+RESULT_CSV,time-slicing,2,hog,247.54,4.032,4.083,1,0,9902,40.002,2026-12-17T17:10:49.000+00:00,2026-12-17T17:11:29.001+00:00,15200,0
+
+==> results/raw/20261218-011024-time-slicing-resnet18-infer-b32-n2-hog/pod-2.log <==
+    return torch.batch_norm(
+           ^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 98.00 MiB. GPU 0 has a total capacity of 15.57 GiB of which 21.25 MiB is free. Including non-PyTorch memory, this process has 436.00 MiB memory in use. Of the allocated memory 161.07 MiB is allocated by PyTorch, and 20.93 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)
+===== ALL DONE

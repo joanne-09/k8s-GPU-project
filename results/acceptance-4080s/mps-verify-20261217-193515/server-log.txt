@@ -1,0 +1,79 @@
+[2026-12-17 11:35:17.231 Other    77] Startup
+[2026-12-17 11:35:17.231 Other    77] Connecting to control daemon on socket: /mps/nvidia.com/gpu/pipe/control
+[2026-12-17 11:35:17.231 Other    77] Initializing server process
+[2026-12-17 11:35:17.237 Server    77] Creating server context on device 0 (NVIDIA GeForce RTX 4080 SUPER)
+[2026-12-17 11:35:17.282 Server    77] Created anonymous shared memory region mps.shm.0.77
+[2026-12-17 11:35:17.282 Server    77] CUDA MPS Server for Linux/Unix. Binary version: 13000
+[2026-12-17 11:35:17.282 Server    77] Display Driver version: 580
+[2026-12-17 11:35:17.282 Server    77] Active Threads Percentage set to 25.0
+[2026-12-17 11:35:17.282 Server    77] Device pinned memory limit for device 0 set to 0xffe00000 bytes
+[2026-12-17 11:35:17.282 Server    77] Server Priority set to 0
+[2026-12-17 11:35:17.282 Server    77] Server has started
+[2026-12-17 11:35:17.282 Server    77] Received new client request for {PID: -2097152, Context ID: 1}
+[2026-12-17 11:35:17.282 Server    77] Client {PID: 0, Context ID: 0} connected
+[2026-12-17 11:35:17.282 Server    77] Creating worker thread for client {PID: 0, Context ID: 0}
+[2026-12-17 11:35:17.288 Server    77] Server failed to recevie command with status 806, assuming client {PID: 0, Context ID: 0} exit
+[2026-12-17 11:35:17.288 Server    77] Client process 0 disconnected
+[2026-12-17 11:35:17.338 Server    77] Received new client request for {PID: 0, Context ID: 0}
+[2026-12-17 11:35:17.338 Server    77] Client {PID: 0, Context ID: 0} connected
+[2026-12-17 11:35:17.338 Server    77] Creating worker thread for client {PID: 0, Context ID: 0}
+[2026-12-17 11:35:17.344 Server    77] Server failed to recevie command with status 806, assuming client {PID: 0, Context ID: 0} exit
+[2026-12-17 11:35:17.344 Server    77] Client process 0 disconnected
+[2026-12-17 11:35:17.441 Server    77] Received new client request for {PID: 0, Context ID: 0}
+[2026-12-17 11:35:17.442 Server    77] Client {PID: 0, Context ID: 0} connected
+[2026-12-17 11:35:17.442 Server    77] Creating worker thread for client {PID: 0, Context ID: 0}
+[2026-12-17 11:35:17.448 Server    77] Server failed to recevie command with status 806, assuming client {PID: 0, Context ID: 0} exit
+[2026-12-17 11:35:17.448 Server    77] Client process 0 disconnected
+[2026-12-17 11:35:17.546 Server    77] Received new client request for {PID: 0, Context ID: 0}
+[2026-12-17 11:35:17.546 Server    77] Client {PID: 0, Context ID: 0} connected
+[2026-12-17 11:35:17.546 Server    77] Creating worker thread for client {PID: 0, Context ID: 0}
+[2026-12-17 11:35:17.553 Server    77] Server failed to recevie command with status 806, assuming client {PID: 0, Context ID: 0} exit
+[2026-12-17 11:35:17.553 Server    77] Client process 0 disconnected
+[2026-12-17 11:35:17.738 Server    77] Received new client request for {PID: 0, Context ID: 0}
+[2026-12-17 11:35:17.738 Server    77] Client {PID: 0, Context ID: 0} connected
+[2026-12-17 11:35:17.738 Server    77] Creating worker thread for client {PID: 0, Context ID: 0}
+[2026-12-17 11:35:17.747 Server    77] Received new client request for {PID: 0, Context ID: 0}
+[2026-12-17 11:35:17.747 Server    77] Client {PID: 0, Context ID: 1} connected
+[2026-12-17 11:35:17.747 Server    77] Creating worker thread for client {PID: 0, Context ID: 1}
+[2026-12-17 11:35:17.747 Server    77] Device NVIDIA GeForce RTX 4080 SUPER (uuid GPU-0561c663-dd8e-fb3a-1790-54307b15e3a7) is associated
+[2026-12-17 11:35:17.747 Server    77] Status of client {PID: 0, Context ID: 1} is ACTIVE
+[2026-12-17 11:35:17.780 Server    77] Received new client request for {PID: 0, Context ID: 1}
+[2026-12-17 11:35:17.780 Server    77] Client {PID: 0, Context ID: 0} connected
+[2026-12-17 11:35:17.780 Server    77] Creating worker thread for client {PID: 0, Context ID: 0}
+[2026-12-17 11:35:17.789 Server    77] Received new client request for {PID: 0, Context ID: 0}
+[2026-12-17 11:35:17.789 Server    77] Client {PID: 0, Context ID: 1} connected
+[2026-12-17 11:35:17.789 Server    77] Creating worker thread for client {PID: 0, Context ID: 1}
+[2026-12-17 11:35:17.789 Server    77] Device NVIDIA GeForce RTX 4080 SUPER (uuid GPU-0561c663-dd8e-fb3a-1790-54307b15e3a7) is associated
+[2026-12-17 11:35:17.789 Server    77] Status of client {PID: 0, Context ID: 1} is ACTIVE
+[2026-12-17 11:35:17.884 Server    77] Received new client request for {PID: 0, Context ID: 1}
+[2026-12-17 11:35:17.898 Server    77] Client {PID: 0, Context ID: 0} connected
+[2026-12-17 11:35:17.898 Server    77] Creating worker thread for client {PID: 0, Context ID: 0}
+[2026-12-17 11:35:17.905 Server    77] Received new client request for {PID: 0, Context ID: 0}
+[2026-12-17 11:35:17.905 Server    77] Client {PID: 0, Context ID: 1} connected
+[2026-12-17 11:35:17.905 Server    77] Creating worker thread for client {PID: 0, Context ID: 1}
+[2026-12-17 11:35:17.905 Server    77] Device NVIDIA GeForce RTX 4080 SUPER (uuid GPU-0561c663-dd8e-fb3a-1790-54307b15e3a7) is associated
+[2026-12-17 11:35:17.905 Server    77] Status of client {PID: 0, Context ID: 1} is ACTIVE
+[2026-12-17 11:35:17.989 Server    77] Received new client request for {PID: 0, Context ID: 1}
+[2026-12-17 11:35:17.989 Server    77] Client {PID: 0, Context ID: 0} connected
+[2026-12-17 11:35:17.989 Server    77] Creating worker thread for client {PID: 0, Context ID: 0}
+[2026-12-17 11:35:17.998 Server    77] Received new client request for {PID: 0, Context ID: 0}
+[2026-12-17 11:35:17.998 Server    77] Client {PID: 0, Context ID: 1} connected
+[2026-12-17 11:35:17.998 Server    77] Creating worker thread for client {PID: 0, Context ID: 1}
+[2026-12-17 11:35:17.998 Server    77] Device NVIDIA GeForce RTX 4080 SUPER (uuid GPU-0561c663-dd8e-fb3a-1790-54307b15e3a7) is associated
+[2026-12-17 11:35:17.998 Server    77] Status of client {PID: 0, Context ID: 1} is ACTIVE
+[2026-12-17 11:35:47.836 Server    77] Server failed to recevie command with status 806, assuming client {PID: 0, Context ID: 1} exit
+[2026-12-17 11:35:47.836 Server    77] Client {PID: 0, Context ID: 1} exiting. Number of active client contexts is 3.
+[2026-12-17 11:35:47.851 Server    77] Server failed to recevie command with status 806, assuming client {PID: 0, Context ID: 0} exit
+[2026-12-17 11:35:47.851 Server    77] Client process 0 disconnected
+[2026-12-17 11:35:47.876 Server    77] Server failed to recevie command with status 806, assuming client {PID: 0, Context ID: 1} exit
+[2026-12-17 11:35:47.876 Server    77] Client {PID: 0, Context ID: 1} exiting. Number of active client contexts is 2.
+[2026-12-17 11:35:47.888 Server    77] Server failed to recevie command with status 806, assuming client {PID: 0, Context ID: 0} exit
+[2026-12-17 11:35:47.888 Server    77] Client process 0 disconnected
+[2026-12-17 11:35:48.007 Server    77] Server failed to recevie command with status 806, assuming client {PID: 0, Context ID: 1} exit
+[2026-12-17 11:35:48.007 Server    77] Client {PID: 0, Context ID: 1} exiting. Number of active client contexts is 1.
+[2026-12-17 11:35:48.022 Server    77] Server failed to recevie command with status 806, assuming client {PID: 0, Context ID: 0} exit
+[2026-12-17 11:35:48.022 Server    77] Client process 0 disconnected
+[2026-12-17 11:35:48.092 Server    77] Server failed to recevie command with status 806, assuming client {PID: 0, Context ID: 1} exit
+[2026-12-17 11:35:48.092 Server    77] Client {PID: 0, Context ID: 1} exiting. Number of active client contexts is 0.
+[2026-12-17 11:35:48.107 Server    77] Server failed to recevie command with status 806, assuming client {PID: 0, Context ID: 0} exit
+[2026-12-17 11:35:48.107 Server    77] Client process 0 disconnected

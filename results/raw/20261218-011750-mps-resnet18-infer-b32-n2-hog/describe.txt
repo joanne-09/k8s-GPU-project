@@ -1,0 +1,138 @@
+Name:                gpu-bench-1
+Namespace:           gpu-lab
+Priority:            0
+Runtime Class Name:  nvidia
+Service Account:     default
+Node:                rtx4080-super/10.21.26.2
+Start Time:          Fri, 18 Dec 2026 01:17:51 +0800
+Labels:              app=gpu-bench
+Annotations:         <none>
+Status:              Failed
+IP:                  10.42.0.57
+IPs:
+  IP:  10.42.0.57
+Containers:
+  bench:
+    Container ID:   containerd://dd3f73598ac84ffda202b1f1dc0371ded3f9cf6461d8c9aa6c628838d10c694e
+    Image:          docker.io/library/gpu-bench:0.1
+    Image ID:       sha256:7dcfb424b9acfffab6287fc5dd4e20fa31123e1b02b400d61706d40cfac3bd3b
+    Port:           <none>
+    Host Port:      <none>
+    State:          Terminated
+      Reason:       Error
+      Exit Code:    1
+      Started:      Fri, 18 Dec 2026 01:17:51 +0800
+      Finished:     Fri, 18 Dec 2026 01:17:53 +0800
+    Ready:          False
+    Restart Count:  0
+    Limits:
+      nvidia.com/gpu:  1
+    Requests:
+      nvidia.com/gpu:  1
+    Environment:
+      WORKLOAD:     hog
+      MECHANISM:    mps
+      N_WORKLOADS:  2
+      POD_INDEX:    1
+      START_AT:     1797527895
+      DURATION:     40
+      BATCH_SIZE:   32
+      WARMUP:       20
+      HOG_MEM_MIB:  15000
+    Mounts:
+      /var/run/secrets/kubernetes.io/serviceaccount from kube-api-access-c79b7 (ro)
+Conditions:
+  Type                        Status
+  PodReadyToStartContainers   False 
+  Initialized                 True 
+  Ready                       False 
+  ContainersReady             False 
+  PodScheduled                True 
+Volumes:
+  kube-api-access-c79b7:
+    Type:                    Projected (a volume that contains injected data from multiple sources)
+    TokenExpirationSeconds:  3607
+    ConfigMapName:           kube-root-ca.crt
+    ConfigMapOptional:       <nil>
+    DownwardAPI:             true
+QoS Class:                   BestEffort
+Node-Selectors:              <none>
+Tolerations:                 node.kubernetes.io/not-ready:NoExecute op=Exists for 300s
+                             node.kubernetes.io/unreachable:NoExecute op=Exists for 300s
+Events:
+  Type    Reason     Age   From               Message
+  ----    ------     ----  ----               -------
+  Normal  Scheduled  6m    default-scheduler  Successfully assigned gpu-lab/gpu-bench-1 to rtx4080-super
+  Normal  Pulled     6m    kubelet            Container image "docker.io/library/gpu-bench:0.1" already present on machine
+  Normal  Created    6m    kubelet            Created container: bench
+  Normal  Started    6m    kubelet            Started container bench
+
+
+Name:                gpu-bench-2
+Namespace:           gpu-lab
+Priority:            0
+Runtime Class Name:  nvidia
+Service Account:     default
+Node:                rtx4080-super/10.21.26.2
+Start Time:          Fri, 18 Dec 2026 01:17:51 +0800
+Labels:              app=gpu-bench
+Annotations:         <none>
+Status:              Succeeded
+IP:                  10.42.0.58
+IPs:
+  IP:  10.42.0.58
+Containers:
+  bench:
+    Container ID:   containerd://41836e46d9779c7f306feb675e616ebec8c1dfd948064151d0a2c414653c59fe
+    Image:          docker.io/library/gpu-bench:0.1
+    Image ID:       sha256:7dcfb424b9acfffab6287fc5dd4e20fa31123e1b02b400d61706d40cfac3bd3b
+    Port:           <none>
+    Host Port:      <none>
+    State:          Terminated
+      Reason:       Completed
+      Exit Code:    0
+      Started:      Fri, 18 Dec 2026 01:17:51 +0800
+      Finished:     Fri, 18 Dec 2026 01:18:50 +0800
+    Ready:          False
+    Restart Count:  0
+    Limits:
+      nvidia.com/gpu:  1
+    Requests:
+      nvidia.com/gpu:  1
+    Environment:
+      WORKLOAD:     resnet18-infer
+      MECHANISM:    mps
+      N_WORKLOADS:  2
+      POD_INDEX:    2
+      START_AT:     1797527900
+      DURATION:     30
+      BATCH_SIZE:   32
+      WARMUP:       20
+      HOG_MEM_MIB:  15000
+    Mounts:
+      /var/run/secrets/kubernetes.io/serviceaccount from kube-api-access-z7842 (ro)
+Conditions:
+  Type                        Status
+  PodReadyToStartContainers   False 
+  Initialized                 True 
+  Ready                       False 
+  ContainersReady             False 
+  PodScheduled                True 
+Volumes:
+  kube-api-access-z7842:
+    Type:                    Projected (a volume that contains injected data from multiple sources)
+    TokenExpirationSeconds:  3607
+    ConfigMapName:           kube-root-ca.crt
+    ConfigMapOptional:       <nil>
+    DownwardAPI:             true
+QoS Class:                   BestEffort
+Node-Selectors:              <none>
+Tolerations:                 node.kubernetes.io/not-ready:NoExecute op=Exists for 300s
+                             node.kubernetes.io/unreachable:NoExecute op=Exists for 300s
+Events:
+  Type    Reason     Age   From               Message
+  ----    ------     ----  ----               -------
+  Normal  Scheduled  6m    default-scheduler  Successfully assigned gpu-lab/gpu-bench-2 to rtx4080-super
+  Normal  Pulled     6m    kubelet            Container image "docker.io/library/gpu-bench:0.1" already present on machine
+  Normal  Created    6m    kubelet            Created container: bench
+  Normal  Started    6m    kubelet            Started container bench

@@ -1,0 +1,5 @@
+mechanism,n_workloads,workload,throughput,p50_ms,p99_ms,pod_index,batch_size,iterations,measured_s,started_at,finished_at,peak_mem_mib,late_start
+time-slicing,4,resnet18-infer,1470.6,21.767,21.824,1,32,1379,30.007,2026-12-18T06:45:41.000+00:00,2026-12-18T06:46:11.007+00:00,268,0
+time-slicing,4,resnet18-infer,1469.22,21.767,21.872,2,32,1378,30.013,2026-12-18T06:45:41.000+00:00,2026-12-18T06:46:11.013+00:00,268,0
+time-slicing,4,resnet18-infer,1469.17,21.767,21.83,3,32,1378,30.014,2026-12-18T06:45:41.000+00:00,2026-12-18T06:46:11.014+00:00,268,0
+time-slicing,4,resnet18-infer,1469.27,21.767,21.931,4,32,1378,30.012,2026-12-18T06:45:41.000+00:00,2026-12-18T06:46:11.012+00:00,268,0

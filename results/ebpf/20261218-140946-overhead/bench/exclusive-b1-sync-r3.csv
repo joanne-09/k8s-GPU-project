@@ -1,0 +1,2 @@
+mechanism,n_workloads,workload,throughput,p50_ms,p99_ms,pod_index,batch_size,iterations,measured_s,started_at,finished_at,peak_mem_mib,late_start
+exclusive,1,resnet18-infer,1819.25,0.546,0.586,1,1,54578,30.0,2026-12-18T06:17:39.000+00:00,2026-12-18T06:18:09.000+00:00,63,0

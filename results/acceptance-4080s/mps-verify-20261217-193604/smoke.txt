@@ -1,0 +1,12 @@
+namespace/gpu-lab configured
+configmap/gpu-smoke-source configured
+pod/gpu-smoke-1 created
+pod/gpu-smoke-2 created
+pod/gpu-smoke-1 condition met
+CUDA compute PASS; holding context for overlap check
+CUDA smoke PASS
+pod/gpu-smoke-2 condition met
+CUDA compute PASS; holding context for overlap check
+CUDA smoke PASS
+Container execution overlap: 30.0s
+PASS: CUDA completed. Container overlap does not prove simultaneous GPU kernels or MPS usage.

@@ -1,0 +1,1243 @@
+EBPF_START,2026-12-18T14:30:13+0800
+EBPF_INTERVAL,2026-12-18T14:30:14+0800
+@call_count[26234, cuCtxSynchronize       ]: 1
+@call_count[26550, cuCtxSynchronize       ]: 1
+@call_count[26392, cuCtxSynchronize       ]: 1
+@call_count[26076, cuCtxSynchronize       ]: 1
+@call_count[26234, cuStreamSynchronize    ]: 122
+@call_count[26392, cuStreamSynchronize    ]: 122
+@call_count[26550, cuStreamSynchronize    ]: 122
+@call_count[26076, cuStreamSynchronize    ]: 122
+@sum_ns[26234, cuCtxSynchronize       ]: 9522
+@sum_ns[26392, cuCtxSynchronize       ]: 32408
+@sum_ns[26550, cuCtxSynchronize       ]: 41544
+@sum_ns[26076, cuStreamSynchronize    ]: 866867
+@sum_ns[26550, cuStreamSynchronize    ]: 900217
+@sum_ns[26234, cuStreamSynchronize    ]: 900888
+@sum_ns[26392, cuStreamSynchronize    ]: 912456
+@sum_ns[26076, cuCtxSynchronize       ]: 1081693
+@latency_ns[26392, cuCtxSynchronize       ]: 
+[16K, 32K)             1 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+
+@latency_ns[26234, cuCtxSynchronize       ]: 
+[8K, 16K)              1 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+
+@latency_ns[26550, cuCtxSynchronize       ]: 
+[32K, 64K)             1 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+
+@latency_ns[26076, cuCtxSynchronize       ]: 
+[1M, 2M)               1 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+
+@latency_ns[26392, cuStreamSynchronize    ]: 
+[2K, 4K)             101 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[4K, 8K)               1 |                                                    |
+[8K, 16K)              6 |@@@                                                 |
+[16K, 32K)             5 |@@                                                  |
+[32K, 64K)             9 |@@@@                                                |
+
+@latency_ns[26234, cuStreamSynchronize    ]: 
+[2K, 4K)             101 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[4K, 8K)               1 |                                                    |
+[8K, 16K)              7 |@@@                                                 |
+[16K, 32K)             4 |@@                                                  |
+[32K, 64K)             9 |@@@@                                                |
+
+@latency_ns[26550, cuStreamSynchronize    ]: 
+[1K, 2K)               1 |                                                    |
+[2K, 4K)              99 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[4K, 8K)               2 |@                                                   |
+[8K, 16K)              7 |@@@                                                 |
+[16K, 32K)             4 |@@                                                  |
+[32K, 64K)             9 |@@@@                                                |
+
+@latency_ns[26076, cuStreamSynchronize    ]: 
+[1K, 2K)              52 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[2K, 4K)              50 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@  |
+[4K, 8K)               0 |                                                    |
+[8K, 16K)              6 |@@@@@@                                              |
+[16K, 32K)             5 |@@@@@                                               |
+[32K, 64K)             9 |@@@@@@@@@                                           |
+
+@outer_count[26392, cuCtxSynchronize       ]: 1
+@outer_count[26550, cuCtxSynchronize       ]: 1
+@outer_count[26076, cuCtxSynchronize       ]: 1
+@outer_count[26234, cuCtxSynchronize       ]: 1
+@outer_count[26392, cuStreamSynchronize    ]: 122
+@outer_count[26076, cuStreamSynchronize    ]: 122
+@outer_count[26550, cuStreamSynchronize    ]: 122
+@outer_count[26234, cuStreamSynchronize    ]: 122
+@outer_sum_ns[26234, cuCtxSynchronize       ]: 9522
+@outer_sum_ns[26392, cuCtxSynchronize       ]: 32408
+@outer_sum_ns[26550, cuCtxSynchronize       ]: 41544
+@outer_sum_ns[26076, cuStreamSynchronize    ]: 866867
+@outer_sum_ns[26550, cuStreamSynchronize    ]: 900217
+@outer_sum_ns[26234, cuStreamSynchronize    ]: 900888
+@outer_sum_ns[26392, cuStreamSynchronize    ]: 912456
+@outer_sum_ns[26076, cuCtxSynchronize       ]: 1081693
+
+EBPF_INTERVAL,2026-12-18T14:30:15+0800
+
+
+
+
+
+
+EBPF_INTERVAL,2026-12-18T14:30:16+0800
+
+
+
+
+
+
+EBPF_INTERVAL,2026-12-18T14:30:17+0800
+
+
+
+
+
+
+EBPF_INTERVAL,2026-12-18T14:30:18+0800
+
+
+
+
+
+
+EBPF_INTERVAL,2026-12-18T14:30:19+0800
+
+
+
+
+
+
+EBPF_INTERVAL,2026-12-18T14:30:20+0800
+
+
+
+
+
+
+EBPF_INTERVAL,2026-12-18T14:30:21+0800
+
+
+
+
+
+
+EBPF_INTERVAL,2026-12-18T14:30:22+0800
+
+
+
+
+
+
+EBPF_INTERVAL,2026-12-18T14:30:23+0800
+
+
+
+
+
+
+EBPF_INTERVAL,2026-12-18T14:30:24+0800
+
+
+
+
+
+
+EBPF_INTERVAL,2026-12-18T14:30:25+0800
+
+
+
+
+
+
+EBPF_INTERVAL,2026-12-18T14:30:26+0800
+
+
+
+
+
+
+EBPF_INTERVAL,2026-12-18T14:30:27+0800
+
+
+
+
+
+
+EBPF_INTERVAL,2026-12-18T14:30:28+0800
+
+
+
+
+
+
+EBPF_INTERVAL,2026-12-18T14:30:29+0800
+
+
+
+
+
+
+EBPF_INTERVAL,2026-12-18T14:30:30+0800
+
+
+
+
+
+
+EBPF_INTERVAL,2026-12-18T14:30:31+0800
+
+
+
+
+
+
+EBPF_INTERVAL,2026-12-18T14:30:32+0800
+
+
+
+
+
+
+EBPF_INTERVAL,2026-12-18T14:30:33+0800
+
+
+
+
+
+
+EBPF_INTERVAL,2026-12-18T14:30:34+0800
+
+
+
+
+
+
+EBPF_INTERVAL,2026-12-18T14:30:35+0800
+
+
+
+
+
+
+EBPF_INTERVAL,2026-12-18T14:30:36+0800
+
+
+
+
+
+
+EBPF_INTERVAL,2026-12-18T14:30:37+0800
+
+
+
+
+
+
+EBPF_INTERVAL,2026-12-18T14:30:38+0800
+
+
+
+
+
+
+EBPF_INTERVAL,2026-12-18T14:30:39+0800
+
+
+
+
+
+
+EBPF_INTERVAL,2026-12-18T14:30:40+0800
+
+
+
+
+
+
+EBPF_INTERVAL,2026-12-18T14:30:41+0800
+@call_count[26550, cuCtxSynchronize       ]: 262
+@call_count[26234, cuCtxSynchronize       ]: 263
+@call_count[26076, cuCtxSynchronize       ]: 263
+@call_count[26392, cuCtxSynchronize       ]: 267
+@sum_ns[26234, cuCtxSynchronize       ]: 447583901
+@sum_ns[26550, cuCtxSynchronize       ]: 448618925
+@sum_ns[26392, cuCtxSynchronize       ]: 452272908
+@sum_ns[26076, cuCtxSynchronize       ]: 452442857
+@latency_ns[26550, cuCtxSynchronize       ]: 
+[256K, 512K)           1 |                                                    |
+[512K, 1M)             0 |                                                    |
+[1M, 2M)             261 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+
+@latency_ns[26234, cuCtxSynchronize       ]: 
+[128K, 256K)           1 |                                                    |
+[256K, 512K)           0 |                                                    |
+[512K, 1M)             0 |                                                    |
+[1M, 2M)             262 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+
+@latency_ns[26076, cuCtxSynchronize       ]: 
+[256K, 512K)           1 |                                                    |
+[512K, 1M)             0 |                                                    |
+[1M, 2M)             262 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+
+@latency_ns[26392, cuCtxSynchronize       ]: 
+[4K, 8K)               1 |                                                    |
+[8K, 16K)              1 |                                                    |
+[16K, 32K)             1 |                                                    |
+[32K, 64K)             1 |                                                    |
+[64K, 128K)            1 |                                                    |
+[128K, 256K)           0 |                                                    |
+[256K, 512K)           0 |                                                    |
+[512K, 1M)             0 |                                                    |
+[1M, 2M)             262 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+
+@outer_count[26550, cuCtxSynchronize       ]: 262
+@outer_count[26076, cuCtxSynchronize       ]: 263
+@outer_count[26234, cuCtxSynchronize       ]: 263
+@outer_count[26392, cuCtxSynchronize       ]: 267
+@outer_sum_ns[26234, cuCtxSynchronize       ]: 447583901
+@outer_sum_ns[26550, cuCtxSynchronize       ]: 448618925
+@outer_sum_ns[26392, cuCtxSynchronize       ]: 452272908
+@outer_sum_ns[26076, cuCtxSynchronize       ]: 452442857
+
+EBPF_INTERVAL,2026-12-18T14:30:42+0800
+@call_count[26234, cuCtxSynchronize       ]: 454
+@call_count[26550, cuCtxSynchronize       ]: 454
+@call_count[26076, cuCtxSynchronize       ]: 454
+@call_count[26392, cuCtxSynchronize       ]: 455
+@sum_ns[26234, cuCtxSynchronize       ]: 758722257
+@sum_ns[26550, cuCtxSynchronize       ]: 763757217
+@sum_ns[26076, cuCtxSynchronize       ]: 766327494
+@sum_ns[26392, cuCtxSynchronize       ]: 769410151
+@latency_ns[26234, cuCtxSynchronize       ]: 
+[1M, 2M)             454 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+
+@latency_ns[26550, cuCtxSynchronize       ]: 
+[1M, 2M)             454 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+
+@latency_ns[26076, cuCtxSynchronize       ]: 
+[1M, 2M)             454 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+
+@latency_ns[26392, cuCtxSynchronize       ]: 
+[1M, 2M)             455 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+
+@outer_count[26550, cuCtxSynchronize       ]: 454
+@outer_count[26076, cuCtxSynchronize       ]: 454
+@outer_count[26234, cuCtxSynchronize       ]: 454
+@outer_count[26392, cuCtxSynchronize       ]: 455
+@outer_sum_ns[26234, cuCtxSynchronize       ]: 758722257
+@outer_sum_ns[26550, cuCtxSynchronize       ]: 763757217
+@outer_sum_ns[26076, cuCtxSynchronize       ]: 766327494
+@outer_sum_ns[26392, cuCtxSynchronize       ]: 769410151
+
+EBPF_INTERVAL,2026-12-18T14:30:43+0800
+@call_count[26234, cuCtxSynchronize       ]: 454
+@call_count[26392, cuCtxSynchronize       ]: 454
+@call_count[26076, cuCtxSynchronize       ]: 454
+@call_count[26550, cuCtxSynchronize       ]: 455
+@sum_ns[26234, cuCtxSynchronize       ]: 759083452
+@sum_ns[26550, cuCtxSynchronize       ]: 764840413
+@sum_ns[26076, cuCtxSynchronize       ]: 766661066
+@sum_ns[26392, cuCtxSynchronize       ]: 767837938
+@latency_ns[26392, cuCtxSynchronize       ]: 
+[1M, 2M)             454 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+
+@latency_ns[26234, cuCtxSynchronize       ]: 
+[1M, 2M)             454 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+
+@latency_ns[26076, cuCtxSynchronize       ]: 
+[1M, 2M)             454 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+
+@latency_ns[26550, cuCtxSynchronize       ]: 
+[1M, 2M)             455 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+
+@outer_count[26392, cuCtxSynchronize       ]: 454
+@outer_count[26076, cuCtxSynchronize       ]: 454
+@outer_count[26234, cuCtxSynchronize       ]: 454
+@outer_count[26550, cuCtxSynchronize       ]: 455
+@outer_sum_ns[26234, cuCtxSynchronize       ]: 759083452
+@outer_sum_ns[26550, cuCtxSynchronize       ]: 764840413
+@outer_sum_ns[26076, cuCtxSynchronize       ]: 766661066
+@outer_sum_ns[26392, cuCtxSynchronize       ]: 767837938
+
+EBPF_INTERVAL,2026-12-18T14:30:44+0800
+@call_count[26234, cuCtxSynchronize       ]: 454
+@call_count[26550, cuCtxSynchronize       ]: 454
+@call_count[26392, cuCtxSynchronize       ]: 454
+@call_count[26076, cuCtxSynchronize       ]: 455
+@sum_ns[26234, cuCtxSynchronize       ]: 758662117
+@sum_ns[26550, cuCtxSynchronize       ]: 762594645
+@sum_ns[26392, cuCtxSynchronize       ]: 767499879
+@sum_ns[26076, cuCtxSynchronize       ]: 768033777
+@latency_ns[26392, cuCtxSynchronize       ]: 
+[1M, 2M)             454 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+
+@latency_ns[26234, cuCtxSynchronize       ]: 
+[1M, 2M)             454 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+
+@latency_ns[26550, cuCtxSynchronize       ]: 
+[1M, 2M)             454 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+
+@latency_ns[26076, cuCtxSynchronize       ]: 
+[1M, 2M)             455 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+
+@outer_count[26392, cuCtxSynchronize       ]: 454
+@outer_count[26550, cuCtxSynchronize       ]: 454
+@outer_count[26234, cuCtxSynchronize       ]: 454
+@outer_count[26076, cuCtxSynchronize       ]: 455
+@outer_sum_ns[26234, cuCtxSynchronize       ]: 758662117
+@outer_sum_ns[26550, cuCtxSynchronize       ]: 762594645
+@outer_sum_ns[26392, cuCtxSynchronize       ]: 767499879
+@outer_sum_ns[26076, cuCtxSynchronize       ]: 768033777
+
+EBPF_INTERVAL,2026-12-18T14:30:45+0800
+@call_count[26550, cuCtxSynchronize       ]: 454
+@call_count[26392, cuCtxSynchronize       ]: 454
+@call_count[26076, cuCtxSynchronize       ]: 454
+@call_count[26234, cuCtxSynchronize       ]: 455
+@sum_ns[26234, cuCtxSynchronize       ]: 761035800
+@sum_ns[26550, cuCtxSynchronize       ]: 762806305
+@sum_ns[26076, cuCtxSynchronize       ]: 766145246
+@sum_ns[26392, cuCtxSynchronize       ]: 767132812
+@latency_ns[26392, cuCtxSynchronize       ]: 
+[1M, 2M)             454 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+
+@latency_ns[26550, cuCtxSynchronize       ]: 
+[1M, 2M)             454 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+
+@latency_ns[26076, cuCtxSynchronize       ]: 
+[1M, 2M)             454 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+
+@latency_ns[26234, cuCtxSynchronize       ]: 
+[1M, 2M)             455 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+
+@outer_count[26392, cuCtxSynchronize       ]: 454
+@outer_count[26550, cuCtxSynchronize       ]: 454
+@outer_count[26076, cuCtxSynchronize       ]: 454
+@outer_count[26234, cuCtxSynchronize       ]: 455
+@outer_sum_ns[26234, cuCtxSynchronize       ]: 761035800
+@outer_sum_ns[26550, cuCtxSynchronize       ]: 762806305
+@outer_sum_ns[26076, cuCtxSynchronize       ]: 766145246
+@outer_sum_ns[26392, cuCtxSynchronize       ]: 767132812
+
+EBPF_INTERVAL,2026-12-18T14:30:46+0800
+@call_count[26234, cuCtxSynchronize       ]: 454
+@call_count[26550, cuCtxSynchronize       ]: 454
+@call_count[26076, cuCtxSynchronize       ]: 454
+@call_count[26392, cuCtxSynchronize       ]: 455
+@sum_ns[26234, cuCtxSynchronize       ]: 755786423
+@sum_ns[26550, cuCtxSynchronize       ]: 763594206
+@sum_ns[26076, cuCtxSynchronize       ]: 766348124
+@sum_ns[26392, cuCtxSynchronize       ]: 768936059
+@latency_ns[26234, cuCtxSynchronize       ]: 
+[256K, 512K)           3 |                                                    |
+[512K, 1M)             0 |                                                    |
+[1M, 2M)             451 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+
+@latency_ns[26550, cuCtxSynchronize       ]: 
+[1M, 2M)             454 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+
+@latency_ns[26076, cuCtxSynchronize       ]: 
+[1M, 2M)             454 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+
+@latency_ns[26392, cuCtxSynchronize       ]: 
+[1M, 2M)             455 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+
+@outer_count[26550, cuCtxSynchronize       ]: 454
+@outer_count[26076, cuCtxSynchronize       ]: 454
+@outer_count[26234, cuCtxSynchronize       ]: 454
+@outer_count[26392, cuCtxSynchronize       ]: 455
+@outer_sum_ns[26234, cuCtxSynchronize       ]: 755786423
+@outer_sum_ns[26550, cuCtxSynchronize       ]: 763594206
+@outer_sum_ns[26076, cuCtxSynchronize       ]: 766348124
+@outer_sum_ns[26392, cuCtxSynchronize       ]: 768936059
+
+EBPF_INTERVAL,2026-12-18T14:30:47+0800
+@call_count[26234, cuCtxSynchronize       ]: 454
+@call_count[26392, cuCtxSynchronize       ]: 454
+@call_count[26076, cuCtxSynchronize       ]: 454
+@call_count[26550, cuCtxSynchronize       ]: 455
+@sum_ns[26234, cuCtxSynchronize       ]: 761485334
+@sum_ns[26550, cuCtxSynchronize       ]: 765723301
+@sum_ns[26076, cuCtxSynchronize       ]: 766656760
+@sum_ns[26392, cuCtxSynchronize       ]: 767449311
+@latency_ns[26392, cuCtxSynchronize       ]: 
+[1M, 2M)             454 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+
+@latency_ns[26234, cuCtxSynchronize       ]: 
+[1M, 2M)             454 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+
+@latency_ns[26076, cuCtxSynchronize       ]: 
+[1M, 2M)             454 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+
+@latency_ns[26550, cuCtxSynchronize       ]: 
+[1M, 2M)             455 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+
+@outer_count[26392, cuCtxSynchronize       ]: 454
+@outer_count[26076, cuCtxSynchronize       ]: 454
+@outer_count[26234, cuCtxSynchronize       ]: 454
+@outer_count[26550, cuCtxSynchronize       ]: 455
+@outer_sum_ns[26234, cuCtxSynchronize       ]: 761485334
+@outer_sum_ns[26550, cuCtxSynchronize       ]: 765723301
+@outer_sum_ns[26076, cuCtxSynchronize       ]: 766656760
+@outer_sum_ns[26392, cuCtxSynchronize       ]: 767449311
+
+EBPF_INTERVAL,2026-12-18T14:30:48+0800
+@call_count[26234, cuCtxSynchronize       ]: 454
+@call_count[26550, cuCtxSynchronize       ]: 454
+@call_count[26392, cuCtxSynchronize       ]: 454
+@call_count[26076, cuCtxSynchronize       ]: 455
+@sum_ns[26234, cuCtxSynchronize       ]: 760903455
+@sum_ns[26550, cuCtxSynchronize       ]: 764266504
+@sum_ns[26392, cuCtxSynchronize       ]: 767531922
+@sum_ns[26076, cuCtxSynchronize       ]: 768094154
+@latency_ns[26392, cuCtxSynchronize       ]: 
+[1M, 2M)             454 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+
+@latency_ns[26234, cuCtxSynchronize       ]: 
+[1M, 2M)             454 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+
+@latency_ns[26550, cuCtxSynchronize       ]: 
+[1M, 2M)             454 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+
+@latency_ns[26076, cuCtxSynchronize       ]: 
+[1M, 2M)             455 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+
+@outer_count[26392, cuCtxSynchronize       ]: 454
+@outer_count[26550, cuCtxSynchronize       ]: 454
+@outer_count[26234, cuCtxSynchronize       ]: 454
+@outer_count[26076, cuCtxSynchronize       ]: 455
+@outer_sum_ns[26234, cuCtxSynchronize       ]: 760903455
+@outer_sum_ns[26550, cuCtxSynchronize       ]: 764266504
+@outer_sum_ns[26392, cuCtxSynchronize       ]: 767531922
+@outer_sum_ns[26076, cuCtxSynchronize       ]: 768094154
+
+EBPF_INTERVAL,2026-12-18T14:30:49+0800
+@call_count[26550, cuCtxSynchronize       ]: 454
+@call_count[26392, cuCtxSynchronize       ]: 454
+@call_count[26076, cuCtxSynchronize       ]: 454
+@call_count[26234, cuCtxSynchronize       ]: 455
+@sum_ns[26234, cuCtxSynchronize       ]: 763013917
+@sum_ns[26550, cuCtxSynchronize       ]: 763988353
+@sum_ns[26076, cuCtxSynchronize       ]: 766402731
+@sum_ns[26392, cuCtxSynchronize       ]: 767314378
+@latency_ns[26392, cuCtxSynchronize       ]: 
+[1M, 2M)             454 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+
+@latency_ns[26550, cuCtxSynchronize       ]: 
+[1M, 2M)             454 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+
+@latency_ns[26076, cuCtxSynchronize       ]: 
+[1M, 2M)             454 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+
+@latency_ns[26234, cuCtxSynchronize       ]: 
+[1M, 2M)             455 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+
+@outer_count[26392, cuCtxSynchronize       ]: 454
+@outer_count[26550, cuCtxSynchronize       ]: 454
+@outer_count[26076, cuCtxSynchronize       ]: 454
+@outer_count[26234, cuCtxSynchronize       ]: 455
+@outer_sum_ns[26234, cuCtxSynchronize       ]: 763013917
+@outer_sum_ns[26550, cuCtxSynchronize       ]: 763988353
+@outer_sum_ns[26076, cuCtxSynchronize       ]: 766402731
+@outer_sum_ns[26392, cuCtxSynchronize       ]: 767314378
+
+EBPF_INTERVAL,2026-12-18T14:30:50+0800
+@call_count[26234, cuCtxSynchronize       ]: 454
+@call_count[26392, cuCtxSynchronize       ]: 454
+@call_count[26076, cuCtxSynchronize       ]: 454
+@call_count[26550, cuCtxSynchronize       ]: 455
+@sum_ns[26234, cuCtxSynchronize       ]: 761264385
+@sum_ns[26550, cuCtxSynchronize       ]: 765445342
+@sum_ns[26076, cuCtxSynchronize       ]: 766719626
+@sum_ns[26392, cuCtxSynchronize       ]: 767580377
+@latency_ns[26392, cuCtxSynchronize       ]: 
+[1M, 2M)             454 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+
+@latency_ns[26234, cuCtxSynchronize       ]: 
+[1M, 2M)             454 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+
+@latency_ns[26076, cuCtxSynchronize       ]: 
+[1M, 2M)             454 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+
+@latency_ns[26550, cuCtxSynchronize       ]: 
+[1M, 2M)             455 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+
+@outer_count[26392, cuCtxSynchronize       ]: 454
+@outer_count[26076, cuCtxSynchronize       ]: 454
+@outer_count[26234, cuCtxSynchronize       ]: 454
+@outer_count[26550, cuCtxSynchronize       ]: 455
+@outer_sum_ns[26234, cuCtxSynchronize       ]: 761264385
+@outer_sum_ns[26550, cuCtxSynchronize       ]: 765445342
+@outer_sum_ns[26076, cuCtxSynchronize       ]: 766719626
+@outer_sum_ns[26392, cuCtxSynchronize       ]: 767580377
+
+EBPF_INTERVAL,2026-12-18T14:30:51+0800
+@call_count[26234, cuCtxSynchronize       ]: 454
+@call_count[26550, cuCtxSynchronize       ]: 454
+@call_count[26392, cuCtxSynchronize       ]: 454
+@call_count[26076, cuCtxSynchronize       ]: 455
+@sum_ns[26234, cuCtxSynchronize       ]: 761494780
+@sum_ns[26550, cuCtxSynchronize       ]: 763636678
+@sum_ns[26392, cuCtxSynchronize       ]: 767521347
+@sum_ns[26076, cuCtxSynchronize       ]: 768430062
+@latency_ns[26392, cuCtxSynchronize       ]: 
+[1M, 2M)             454 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+
+@latency_ns[26234, cuCtxSynchronize       ]: 
+[1M, 2M)             454 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+
+@latency_ns[26550, cuCtxSynchronize       ]: 
+[1M, 2M)             454 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+
+@latency_ns[26076, cuCtxSynchronize       ]: 
+[1M, 2M)             455 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+
+@outer_count[26392, cuCtxSynchronize       ]: 454
+@outer_count[26550, cuCtxSynchronize       ]: 454
+@outer_count[26234, cuCtxSynchronize       ]: 454
+@outer_count[26076, cuCtxSynchronize       ]: 455
+@outer_sum_ns[26234, cuCtxSynchronize       ]: 761494780
+@outer_sum_ns[26550, cuCtxSynchronize       ]: 763636678
+@outer_sum_ns[26392, cuCtxSynchronize       ]: 767521347
+@outer_sum_ns[26076, cuCtxSynchronize       ]: 768430062
+
+EBPF_INTERVAL,2026-12-18T14:30:52+0800
+@call_count[26550, cuCtxSynchronize       ]: 454
+@call_count[26392, cuCtxSynchronize       ]: 454
+@call_count[26076, cuCtxSynchronize       ]: 454
+@call_count[26234, cuCtxSynchronize       ]: 455
+@sum_ns[26234, cuCtxSynchronize       ]: 761381216
+@sum_ns[26550, cuCtxSynchronize       ]: 762828555
+@sum_ns[26392, cuCtxSynchronize       ]: 766151755
+@sum_ns[26076, cuCtxSynchronize       ]: 766183457
+@latency_ns[26392, cuCtxSynchronize       ]: 
+[1M, 2M)             454 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+
+@latency_ns[26550, cuCtxSynchronize       ]: 
+[1M, 2M)             454 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+
+@latency_ns[26076, cuCtxSynchronize       ]: 
+[1M, 2M)             454 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+
+@latency_ns[26234, cuCtxSynchronize       ]: 
+[1M, 2M)             455 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+
+@outer_count[26392, cuCtxSynchronize       ]: 454
+@outer_count[26550, cuCtxSynchronize       ]: 454
+@outer_count[26076, cuCtxSynchronize       ]: 454
+@outer_count[26234, cuCtxSynchronize       ]: 455
+@outer_sum_ns[26234, cuCtxSynchronize       ]: 761381216
+@outer_sum_ns[26550, cuCtxSynchronize       ]: 762828555
+@outer_sum_ns[26392, cuCtxSynchronize       ]: 766151755
+@outer_sum_ns[26076, cuCtxSynchronize       ]: 766183457
+
+EBPF_INTERVAL,2026-12-18T14:30:53+0800
+@call_count[26234, cuCtxSynchronize       ]: 454
+@call_count[26550, cuCtxSynchronize       ]: 454
+@call_count[26076, cuCtxSynchronize       ]: 454
+@call_count[26392, cuCtxSynchronize       ]: 455
+@sum_ns[26234, cuCtxSynchronize       ]: 760586918
+@sum_ns[26550, cuCtxSynchronize       ]: 763546317
+@sum_ns[26076, cuCtxSynchronize       ]: 766807878
+@sum_ns[26392, cuCtxSynchronize       ]: 770040385
+@latency_ns[26234, cuCtxSynchronize       ]: 
+[1M, 2M)             454 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+
+@latency_ns[26550, cuCtxSynchronize       ]: 
+[1M, 2M)             454 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+
+@latency_ns[26076, cuCtxSynchronize       ]: 
+[1M, 2M)             454 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+
+@latency_ns[26392, cuCtxSynchronize       ]: 
+[1M, 2M)             455 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+
+@outer_count[26550, cuCtxSynchronize       ]: 454
+@outer_count[26076, cuCtxSynchronize       ]: 454
+@outer_count[26234, cuCtxSynchronize       ]: 454
+@outer_count[26392, cuCtxSynchronize       ]: 455
+@outer_sum_ns[26234, cuCtxSynchronize       ]: 760586918
+@outer_sum_ns[26550, cuCtxSynchronize       ]: 763546317
+@outer_sum_ns[26076, cuCtxSynchronize       ]: 766807878
+@outer_sum_ns[26392, cuCtxSynchronize       ]: 770040385
+
+EBPF_INTERVAL,2026-12-18T14:30:54+0800
+@call_count[26234, cuCtxSynchronize       ]: 454
+@call_count[26392, cuCtxSynchronize       ]: 454
+@call_count[26550, cuCtxSynchronize       ]: 455
+@call_count[26076, cuCtxSynchronize       ]: 455
+@sum_ns[26234, cuCtxSynchronize       ]: 760681573
+@sum_ns[26550, cuCtxSynchronize       ]: 767858066
+@sum_ns[26076, cuCtxSynchronize       ]: 768332869
+@sum_ns[26392, cuCtxSynchronize       ]: 769035745
+@latency_ns[26392, cuCtxSynchronize       ]: 
+[1M, 2M)             454 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+
+@latency_ns[26234, cuCtxSynchronize       ]: 
+[1M, 2M)             454 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+
+@latency_ns[26550, cuCtxSynchronize       ]: 
+[1M, 2M)             455 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+
+@latency_ns[26076, cuCtxSynchronize       ]: 
+[1M, 2M)             455 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+
+@outer_count[26392, cuCtxSynchronize       ]: 454
+@outer_count[26234, cuCtxSynchronize       ]: 454
+@outer_count[26550, cuCtxSynchronize       ]: 455
+@outer_count[26076, cuCtxSynchronize       ]: 455
+@outer_sum_ns[26234, cuCtxSynchronize       ]: 760681573
+@outer_sum_ns[26550, cuCtxSynchronize       ]: 767858066
+@outer_sum_ns[26076, cuCtxSynchronize       ]: 768332869
+@outer_sum_ns[26392, cuCtxSynchronize       ]: 769035745
+
+EBPF_INTERVAL,2026-12-18T14:30:55+0800
+@call_count[26076, cuCtxSynchronize       ]: 452
+@call_count[26234, cuCtxSynchronize       ]: 453
+@call_count[26550, cuCtxSynchronize       ]: 453
+@call_count[26392, cuCtxSynchronize       ]: 453
+@sum_ns[26234, cuCtxSynchronize       ]: 759507513
+@sum_ns[26076, cuCtxSynchronize       ]: 764096879
+@sum_ns[26550, cuCtxSynchronize       ]: 767625676
+@sum_ns[26392, cuCtxSynchronize       ]: 768533785
+@latency_ns[26076, cuCtxSynchronize       ]: 
+[1M, 2M)             452 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+
+@latency_ns[26392, cuCtxSynchronize       ]: 
+[1M, 2M)             453 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+
+@latency_ns[26234, cuCtxSynchronize       ]: 
+[1M, 2M)             453 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+
+@latency_ns[26550, cuCtxSynchronize       ]: 
+[1M, 2M)             453 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+
+@outer_count[26392, cuCtxSynchronize       ]: 453
+@outer_count[26550, cuCtxSynchronize       ]: 453
+@outer_count[26076, cuCtxSynchronize       ]: 453
+@outer_count[26234, cuCtxSynchronize       ]: 453
+@outer_sum_ns[26234, cuCtxSynchronize       ]: 759507513
+@outer_sum_ns[26076, cuCtxSynchronize       ]: 765789552
+@outer_sum_ns[26550, cuCtxSynchronize       ]: 767625676
+@outer_sum_ns[26392, cuCtxSynchronize       ]: 768533785
+
+EBPF_INTERVAL,2026-12-18T14:30:56+0800
+@call_count[26550, cuCtxSynchronize       ]: 452
+@call_count[26392, cuCtxSynchronize       ]: 452
+@call_count[26076, cuCtxSynchronize       ]: 452
+@call_count[26234, cuCtxSynchronize       ]: 453
+@sum_ns[26234, cuCtxSynchronize       ]: 757628409
+@sum_ns[26550, cuCtxSynchronize       ]: 761000641
+@sum_ns[26076, cuCtxSynchronize       ]: 761139560
+@sum_ns[26392, cuCtxSynchronize       ]: 763791554
+@latency_ns[26392, cuCtxSynchronize       ]: 
+[1M, 2M)             452 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+
+@latency_ns[26550, cuCtxSynchronize       ]: 
+[512K, 1M)             1 |                                                    |
+[1M, 2M)             451 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+
+@latency_ns[26076, cuCtxSynchronize       ]: 
+[1M, 2M)             452 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+
+@latency_ns[26234, cuCtxSynchronize       ]: 
+[1M, 2M)             453 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+
+@outer_count[26392, cuCtxSynchronize       ]: 452
+@outer_count[26550, cuCtxSynchronize       ]: 452
+@outer_count[26076, cuCtxSynchronize       ]: 452
+@outer_count[26234, cuCtxSynchronize       ]: 453
+@outer_sum_ns[26234, cuCtxSynchronize       ]: 757628409
+@outer_sum_ns[26550, cuCtxSynchronize       ]: 761000641
+@outer_sum_ns[26076, cuCtxSynchronize       ]: 761139560
+@outer_sum_ns[26392, cuCtxSynchronize       ]: 763791554
+
+EBPF_INTERVAL,2026-12-18T14:30:57+0800
+@call_count[26234, cuCtxSynchronize       ]: 452
+@call_count[26392, cuCtxSynchronize       ]: 452
+@call_count[26076, cuCtxSynchronize       ]: 452
+@call_count[26550, cuCtxSynchronize       ]: 453
+@sum_ns[26234, cuCtxSynchronize       ]: 745643122
+@sum_ns[26392, cuCtxSynchronize       ]: 754041824
+@sum_ns[26076, cuCtxSynchronize       ]: 754134572
+@sum_ns[26550, cuCtxSynchronize       ]: 756960920
+@latency_ns[26392, cuCtxSynchronize       ]: 
+[1M, 2M)             452 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+
+@latency_ns[26234, cuCtxSynchronize       ]: 
+[1M, 2M)             452 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+
+@latency_ns[26076, cuCtxSynchronize       ]: 
+[1M, 2M)             452 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+
+@latency_ns[26550, cuCtxSynchronize       ]: 
+[512K, 1M)             1 |                                                    |
+[1M, 2M)             452 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+
+@outer_count[26392, cuCtxSynchronize       ]: 452
+@outer_count[26076, cuCtxSynchronize       ]: 452
+@outer_count[26234, cuCtxSynchronize       ]: 452
+@outer_count[26550, cuCtxSynchronize       ]: 453
+@outer_sum_ns[26234, cuCtxSynchronize       ]: 745643122
+@outer_sum_ns[26392, cuCtxSynchronize       ]: 754041824
+@outer_sum_ns[26076, cuCtxSynchronize       ]: 754134572
+@outer_sum_ns[26550, cuCtxSynchronize       ]: 756960920
+
+EBPF_INTERVAL,2026-12-18T14:30:58+0800
+@call_count[26550, cuCtxSynchronize       ]: 452
+@call_count[26392, cuCtxSynchronize       ]: 452
+@call_count[26234, cuCtxSynchronize       ]: 453
+@call_count[26076, cuCtxSynchronize       ]: 453
+@sum_ns[26234, cuCtxSynchronize       ]: 752474364
+@sum_ns[26392, cuCtxSynchronize       ]: 759033752
+@sum_ns[26076, cuCtxSynchronize       ]: 759980578
+@sum_ns[26550, cuCtxSynchronize       ]: 761861968
+@latency_ns[26392, cuCtxSynchronize       ]: 
+[1M, 2M)             452 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+
+@latency_ns[26550, cuCtxSynchronize       ]: 
+[1M, 2M)             452 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+
+@latency_ns[26234, cuCtxSynchronize       ]: 
+[1M, 2M)             453 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+
+@latency_ns[26076, cuCtxSynchronize       ]: 
+[1M, 2M)             453 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+
+@outer_count[26392, cuCtxSynchronize       ]: 452
+@outer_count[26550, cuCtxSynchronize       ]: 452
+@outer_count[26076, cuCtxSynchronize       ]: 453
+@outer_count[26234, cuCtxSynchronize       ]: 453
+@outer_sum_ns[26234, cuCtxSynchronize       ]: 752474364
+@outer_sum_ns[26392, cuCtxSynchronize       ]: 759033752
+@outer_sum_ns[26076, cuCtxSynchronize       ]: 759980578
+@outer_sum_ns[26550, cuCtxSynchronize       ]: 761861968
+
+EBPF_INTERVAL,2026-12-18T14:30:59+0800
+@call_count[26234, cuCtxSynchronize       ]: 452
+@call_count[26550, cuCtxSynchronize       ]: 452
+@call_count[26076, cuCtxSynchronize       ]: 452
+@call_count[26392, cuCtxSynchronize       ]: 453
+@sum_ns[26234, cuCtxSynchronize       ]: 744649901
+@sum_ns[26076, cuCtxSynchronize       ]: 753403327
+@sum_ns[26392, cuCtxSynchronize       ]: 755105701
+@sum_ns[26550, cuCtxSynchronize       ]: 757244461
+@latency_ns[26234, cuCtxSynchronize       ]: 
+[1M, 2M)             452 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+
+@latency_ns[26550, cuCtxSynchronize       ]: 
+[1M, 2M)             452 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+
+@latency_ns[26076, cuCtxSynchronize       ]: 
+[1M, 2M)             452 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+
+@latency_ns[26392, cuCtxSynchronize       ]: 
+[1M, 2M)             453 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+
+@outer_count[26550, cuCtxSynchronize       ]: 452
+@outer_count[26076, cuCtxSynchronize       ]: 452
+@outer_count[26234, cuCtxSynchronize       ]: 452
+@outer_count[26392, cuCtxSynchronize       ]: 453
+@outer_sum_ns[26234, cuCtxSynchronize       ]: 744649901
+@outer_sum_ns[26076, cuCtxSynchronize       ]: 753403327
+@outer_sum_ns[26392, cuCtxSynchronize       ]: 755105701
+@outer_sum_ns[26550, cuCtxSynchronize       ]: 757244461
+
+EBPF_INTERVAL,2026-12-18T14:31:00+0800
+@call_count[26234, cuCtxSynchronize       ]: 452
+@call_count[26550, cuCtxSynchronize       ]: 452
+@call_count[26392, cuCtxSynchronize       ]: 452
+@call_count[26076, cuCtxSynchronize       ]: 453
+@sum_ns[26234, cuCtxSynchronize       ]: 750676159
+@sum_ns[26392, cuCtxSynchronize       ]: 758903802
+@sum_ns[26076, cuCtxSynchronize       ]: 760483034
+@sum_ns[26550, cuCtxSynchronize       ]: 762353668
+@latency_ns[26392, cuCtxSynchronize       ]: 
+[1M, 2M)             452 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+
+@latency_ns[26234, cuCtxSynchronize       ]: 
+[1M, 2M)             452 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+
+@latency_ns[26550, cuCtxSynchronize       ]: 
+[1M, 2M)             452 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+
+@latency_ns[26076, cuCtxSynchronize       ]: 
+[1M, 2M)             453 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+
+@outer_count[26392, cuCtxSynchronize       ]: 452
+@outer_count[26550, cuCtxSynchronize       ]: 452
+@outer_count[26234, cuCtxSynchronize       ]: 452
+@outer_count[26076, cuCtxSynchronize       ]: 453
+@outer_sum_ns[26234, cuCtxSynchronize       ]: 750676159
+@outer_sum_ns[26392, cuCtxSynchronize       ]: 758903802
+@outer_sum_ns[26076, cuCtxSynchronize       ]: 760483034
+@outer_sum_ns[26550, cuCtxSynchronize       ]: 762353668
+
+EBPF_INTERVAL,2026-12-18T14:31:01+0800
+@call_count[26550, cuCtxSynchronize       ]: 452
+@call_count[26076, cuCtxSynchronize       ]: 452
+@call_count[26234, cuCtxSynchronize       ]: 453
+@call_count[26392, cuCtxSynchronize       ]: 453
+@sum_ns[26234, cuCtxSynchronize       ]: 745295394
+@sum_ns[26076, cuCtxSynchronize       ]: 753708062
+@sum_ns[26392, cuCtxSynchronize       ]: 755455512
+@sum_ns[26550, cuCtxSynchronize       ]: 757356363
+@latency_ns[26234, cuCtxSynchronize       ]: 
+[1M, 2M)             452 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+
+@latency_ns[26550, cuCtxSynchronize       ]: 
+[1M, 2M)             452 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+
+@latency_ns[26076, cuCtxSynchronize       ]: 
+[1M, 2M)             452 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+
+@latency_ns[26392, cuCtxSynchronize       ]: 
+[1M, 2M)             453 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+
+@outer_count[26550, cuCtxSynchronize       ]: 452
+@outer_count[26076, cuCtxSynchronize       ]: 452
+@outer_count[26234, cuCtxSynchronize       ]: 452
+@outer_count[26392, cuCtxSynchronize       ]: 453
+@outer_sum_ns[26234, cuCtxSynchronize       ]: 745295394
+@outer_sum_ns[26076, cuCtxSynchronize       ]: 753708062
+@outer_sum_ns[26392, cuCtxSynchronize       ]: 755455512
+@outer_sum_ns[26550, cuCtxSynchronize       ]: 757356363
+
+EBPF_INTERVAL,2026-12-18T14:31:02+0800
+@call_count[26234, cuCtxSynchronize       ]: 452
+@call_count[26392, cuCtxSynchronize       ]: 452
+@call_count[26550, cuCtxSynchronize       ]: 453
+@call_count[26076, cuCtxSynchronize       ]: 453
+@sum_ns[26234, cuCtxSynchronize       ]: 750567507
+@sum_ns[26392, cuCtxSynchronize       ]: 758368888
+@sum_ns[26076, cuCtxSynchronize       ]: 759868659
+@sum_ns[26550, cuCtxSynchronize       ]: 763458215
+@latency_ns[26392, cuCtxSynchronize       ]: 
+[1M, 2M)             452 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+
+@latency_ns[26234, cuCtxSynchronize       ]: 
+[1M, 2M)             452 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+
+@latency_ns[26550, cuCtxSynchronize       ]: 
+[1M, 2M)             453 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+
+@latency_ns[26076, cuCtxSynchronize       ]: 
+[1M, 2M)             453 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+
+@outer_count[26392, cuCtxSynchronize       ]: 452
+@outer_count[26234, cuCtxSynchronize       ]: 452
+@outer_count[26550, cuCtxSynchronize       ]: 453
+@outer_count[26076, cuCtxSynchronize       ]: 453
+@outer_sum_ns[26234, cuCtxSynchronize       ]: 750567507
+@outer_sum_ns[26392, cuCtxSynchronize       ]: 758368888
+@outer_sum_ns[26076, cuCtxSynchronize       ]: 759868659
+@outer_sum_ns[26550, cuCtxSynchronize       ]: 763458215
+
+EBPF_INTERVAL,2026-12-18T14:31:03+0800
+@call_count[26550, cuCtxSynchronize       ]: 452
+@call_count[26392, cuCtxSynchronize       ]: 452
+@call_count[26076, cuCtxSynchronize       ]: 452
+@call_count[26234, cuCtxSynchronize       ]: 453
+@sum_ns[26234, cuCtxSynchronize       ]: 746435423
+@sum_ns[26392, cuCtxSynchronize       ]: 752861587
+@sum_ns[26076, cuCtxSynchronize       ]: 753248779
+@sum_ns[26550, cuCtxSynchronize       ]: 757203106
+@latency_ns[26392, cuCtxSynchronize       ]: 
+[1M, 2M)             452 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+
+@latency_ns[26550, cuCtxSynchronize       ]: 
+[1M, 2M)             452 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+
+@latency_ns[26076, cuCtxSynchronize       ]: 
+[1M, 2M)             452 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+
+@latency_ns[26234, cuCtxSynchronize       ]: 
+[1M, 2M)             453 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+
+@outer_count[26392, cuCtxSynchronize       ]: 452
+@outer_count[26550, cuCtxSynchronize       ]: 452
+@outer_count[26076, cuCtxSynchronize       ]: 452
+@outer_count[26234, cuCtxSynchronize       ]: 453
+@outer_sum_ns[26234, cuCtxSynchronize       ]: 746435423
+@outer_sum_ns[26392, cuCtxSynchronize       ]: 752861587
+@outer_sum_ns[26076, cuCtxSynchronize       ]: 753248779
+@outer_sum_ns[26550, cuCtxSynchronize       ]: 757203106
+
+EBPF_INTERVAL,2026-12-18T14:31:04+0800
+@call_count[26234, cuCtxSynchronize       ]: 452
+@call_count[26076, cuCtxSynchronize       ]: 452
+@call_count[26550, cuCtxSynchronize       ]: 453
+@call_count[26392, cuCtxSynchronize       ]: 453
+@sum_ns[26234, cuCtxSynchronize       ]: 750540440
+@sum_ns[26076, cuCtxSynchronize       ]: 758969693
+@sum_ns[26392, cuCtxSynchronize       ]: 760739828
+@sum_ns[26550, cuCtxSynchronize       ]: 763716288
+@latency_ns[26234, cuCtxSynchronize       ]: 
+[1M, 2M)             452 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+
+@latency_ns[26076, cuCtxSynchronize       ]: 
+[1M, 2M)             452 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+
+@latency_ns[26392, cuCtxSynchronize       ]: 
+[1M, 2M)             453 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+
+@latency_ns[26550, cuCtxSynchronize       ]: 
+[1M, 2M)             453 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+
+@outer_count[26076, cuCtxSynchronize       ]: 452
+@outer_count[26234, cuCtxSynchronize       ]: 452
+@outer_count[26392, cuCtxSynchronize       ]: 453
+@outer_count[26550, cuCtxSynchronize       ]: 453
+@outer_sum_ns[26234, cuCtxSynchronize       ]: 750540440
+@outer_sum_ns[26076, cuCtxSynchronize       ]: 758969693
+@outer_sum_ns[26392, cuCtxSynchronize       ]: 760739828
+@outer_sum_ns[26550, cuCtxSynchronize       ]: 763716288
+
+EBPF_INTERVAL,2026-12-18T14:31:05+0800
+@call_count[26234, cuCtxSynchronize       ]: 452
+@call_count[26550, cuCtxSynchronize       ]: 452
+@call_count[26392, cuCtxSynchronize       ]: 452
+@call_count[26076, cuCtxSynchronize       ]: 453
+@sum_ns[26234, cuCtxSynchronize       ]: 747137601
+@sum_ns[26392, cuCtxSynchronize       ]: 754153834
+@sum_ns[26076, cuCtxSynchronize       ]: 755912700
+@sum_ns[26550, cuCtxSynchronize       ]: 758231369
+@latency_ns[26392, cuCtxSynchronize       ]: 
+[1M, 2M)             452 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+
+@latency_ns[26550, cuCtxSynchronize       ]: 
+[1M, 2M)             452 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+
+@latency_ns[26234, cuCtxSynchronize       ]: 
+[1M, 2M)             453 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+
+@latency_ns[26076, cuCtxSynchronize       ]: 
+[1M, 2M)             453 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+
+@outer_count[26392, cuCtxSynchronize       ]: 452
+@outer_count[26550, cuCtxSynchronize       ]: 452
+@outer_count[26076, cuCtxSynchronize       ]: 453
+@outer_count[26234, cuCtxSynchronize       ]: 453
+@outer_sum_ns[26234, cuCtxSynchronize       ]: 747137601
+@outer_sum_ns[26392, cuCtxSynchronize       ]: 754153834
+@outer_sum_ns[26076, cuCtxSynchronize       ]: 755912700
+@outer_sum_ns[26550, cuCtxSynchronize       ]: 758231369
+
+EBPF_INTERVAL,2026-12-18T14:31:06+0800
+@call_count[26234, cuCtxSynchronize       ]: 452
+@call_count[26550, cuCtxSynchronize       ]: 452
+@call_count[26076, cuCtxSynchronize       ]: 452
+@call_count[26392, cuCtxSynchronize       ]: 453
+@sum_ns[26234, cuCtxSynchronize       ]: 750542183
+@sum_ns[26076, cuCtxSynchronize       ]: 757616047
+@sum_ns[26392, cuCtxSynchronize       ]: 760404368
+@sum_ns[26550, cuCtxSynchronize       ]: 762262006
+@latency_ns[26234, cuCtxSynchronize       ]: 
+[1M, 2M)             452 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+
+@latency_ns[26550, cuCtxSynchronize       ]: 
+[1M, 2M)             452 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+
+@latency_ns[26076, cuCtxSynchronize       ]: 
+[1M, 2M)             452 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+
+@latency_ns[26392, cuCtxSynchronize       ]: 
+[1M, 2M)             453 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+
+@outer_count[26550, cuCtxSynchronize       ]: 452
+@outer_count[26076, cuCtxSynchronize       ]: 452
+@outer_count[26234, cuCtxSynchronize       ]: 452
+@outer_count[26392, cuCtxSynchronize       ]: 453
+@outer_sum_ns[26234, cuCtxSynchronize       ]: 750542183
+@outer_sum_ns[26076, cuCtxSynchronize       ]: 757616047
+@outer_sum_ns[26392, cuCtxSynchronize       ]: 760404368
+@outer_sum_ns[26550, cuCtxSynchronize       ]: 762262006
+
+EBPF_INTERVAL,2026-12-18T14:31:07+0800
+@call_count[26234, cuCtxSynchronize       ]: 452
+@call_count[26550, cuCtxSynchronize       ]: 452
+@call_count[26392, cuCtxSynchronize       ]: 452
+@call_count[26076, cuCtxSynchronize       ]: 453
+@sum_ns[26234, cuCtxSynchronize       ]: 745131112
+@sum_ns[26392, cuCtxSynchronize       ]: 753384020
+@sum_ns[26076, cuCtxSynchronize       ]: 755052001
+@sum_ns[26550, cuCtxSynchronize       ]: 757609471
+@latency_ns[26392, cuCtxSynchronize       ]: 
+[1M, 2M)             452 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+
+@latency_ns[26234, cuCtxSynchronize       ]: 
+[1M, 2M)             452 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+
+@latency_ns[26550, cuCtxSynchronize       ]: 
+[1M, 2M)             452 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+
+@latency_ns[26076, cuCtxSynchronize       ]: 
+[1M, 2M)             453 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+
+@outer_count[26392, cuCtxSynchronize       ]: 452
+@outer_count[26550, cuCtxSynchronize       ]: 452
+@outer_count[26234, cuCtxSynchronize       ]: 452
+@outer_count[26076, cuCtxSynchronize       ]: 453
+@outer_sum_ns[26234, cuCtxSynchronize       ]: 745131112
+@outer_sum_ns[26392, cuCtxSynchronize       ]: 753384020
+@outer_sum_ns[26076, cuCtxSynchronize       ]: 755052001
+@outer_sum_ns[26550, cuCtxSynchronize       ]: 757609471
+
+EBPF_INTERVAL,2026-12-18T14:31:08+0800
+@call_count[26550, cuCtxSynchronize       ]: 452
+@call_count[26076, cuCtxSynchronize       ]: 452
+@call_count[26234, cuCtxSynchronize       ]: 453
+@call_count[26392, cuCtxSynchronize       ]: 453
+@sum_ns[26234, cuCtxSynchronize       ]: 751664631
+@sum_ns[26076, cuCtxSynchronize       ]: 757779059
+@sum_ns[26392, cuCtxSynchronize       ]: 760060332
+@sum_ns[26550, cuCtxSynchronize       ]: 761812471
+@latency_ns[26550, cuCtxSynchronize       ]: 
+[1M, 2M)             452 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+
+@latency_ns[26076, cuCtxSynchronize       ]: 
+[1M, 2M)             452 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+
+@latency_ns[26392, cuCtxSynchronize       ]: 
+[1M, 2M)             453 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+
+@latency_ns[26234, cuCtxSynchronize       ]: 
+[1M, 2M)             453 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+
+@outer_count[26550, cuCtxSynchronize       ]: 452
+@outer_count[26076, cuCtxSynchronize       ]: 452
+@outer_count[26392, cuCtxSynchronize       ]: 453
+@outer_count[26234, cuCtxSynchronize       ]: 453
+@outer_sum_ns[26234, cuCtxSynchronize       ]: 751664631
+@outer_sum_ns[26076, cuCtxSynchronize       ]: 757779059
+@outer_sum_ns[26392, cuCtxSynchronize       ]: 760060332
+@outer_sum_ns[26550, cuCtxSynchronize       ]: 761812471
+
+EBPF_INTERVAL,2026-12-18T14:31:09+0800
+@call_count[26234, cuCtxSynchronize       ]: 452
+@call_count[26392, cuCtxSynchronize       ]: 452
+@call_count[26076, cuCtxSynchronize       ]: 452
+@call_count[26550, cuCtxSynchronize       ]: 453
+@sum_ns[26234, cuCtxSynchronize       ]: 745522793
+@sum_ns[26392, cuCtxSynchronize       ]: 753748433
+@sum_ns[26076, cuCtxSynchronize       ]: 753941390
+@sum_ns[26550, cuCtxSynchronize       ]: 759661533
+@latency_ns[26392, cuCtxSynchronize       ]: 
+[1M, 2M)             452 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+
+@latency_ns[26234, cuCtxSynchronize       ]: 
+[1M, 2M)             452 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+
+@latency_ns[26076, cuCtxSynchronize       ]: 
+[1M, 2M)             452 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+
+@latency_ns[26550, cuCtxSynchronize       ]: 
+[1M, 2M)             453 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+
+@outer_count[26392, cuCtxSynchronize       ]: 452
+@outer_count[26076, cuCtxSynchronize       ]: 452
+@outer_count[26234, cuCtxSynchronize       ]: 452
+@outer_count[26550, cuCtxSynchronize       ]: 453
+@outer_sum_ns[26234, cuCtxSynchronize       ]: 745522793
+@outer_sum_ns[26392, cuCtxSynchronize       ]: 753748433
+@outer_sum_ns[26076, cuCtxSynchronize       ]: 755603703
+@outer_sum_ns[26550, cuCtxSynchronize       ]: 759661533
+
+EBPF_INTERVAL,2026-12-18T14:31:10+0800
+@call_count[26550, cuCtxSynchronize       ]: 452
+@call_count[26392, cuCtxSynchronize       ]: 452
+@call_count[26076, cuCtxSynchronize       ]: 452
+@call_count[26234, cuCtxSynchronize       ]: 453
+@sum_ns[26234, cuCtxSynchronize       ]: 751254705
+@sum_ns[26392, cuCtxSynchronize       ]: 756872254
+@sum_ns[26076, cuCtxSynchronize       ]: 757522478
+@sum_ns[26550, cuCtxSynchronize       ]: 761216839
+@latency_ns[26392, cuCtxSynchronize       ]: 
+[1M, 2M)             452 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+
+@latency_ns[26550, cuCtxSynchronize       ]: 
+[1M, 2M)             452 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+
+@latency_ns[26076, cuCtxSynchronize       ]: 
+[1M, 2M)             452 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+
+@latency_ns[26234, cuCtxSynchronize       ]: 
+[1M, 2M)             453 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+
+@outer_count[26392, cuCtxSynchronize       ]: 452
+@outer_count[26550, cuCtxSynchronize       ]: 452
+@outer_count[26076, cuCtxSynchronize       ]: 452
+@outer_count[26234, cuCtxSynchronize       ]: 453
+@outer_sum_ns[26234, cuCtxSynchronize       ]: 751254705
+@outer_sum_ns[26392, cuCtxSynchronize       ]: 756872254
+@outer_sum_ns[26076, cuCtxSynchronize       ]: 757522478
+@outer_sum_ns[26550, cuCtxSynchronize       ]: 761216839
+
+EBPF_INTERVAL,2026-12-18T14:31:11+0800
+@call_count[26234, cuCtxSynchronize       ]: 182
+@call_count[26550, cuCtxSynchronize       ]: 182
+@call_count[26392, cuCtxSynchronize       ]: 182
+@call_count[26076, cuCtxSynchronize       ]: 182
+@sum_ns[26234, cuCtxSynchronize       ]: 296030170
+@sum_ns[26076, cuCtxSynchronize       ]: 305355787
+@sum_ns[26392, cuCtxSynchronize       ]: 305979665
+@sum_ns[26550, cuCtxSynchronize       ]: 306752976
+@latency_ns[26392, cuCtxSynchronize       ]: 
+[1M, 2M)             182 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+
+@latency_ns[26234, cuCtxSynchronize       ]: 
+[256K, 512K)           3 |                                                    |
+[512K, 1M)             3 |                                                    |
+[1M, 2M)             176 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+
+@latency_ns[26550, cuCtxSynchronize       ]: 
+[1M, 2M)             182 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+
+@latency_ns[26076, cuCtxSynchronize       ]: 
+[1M, 2M)             182 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+
+@outer_count[26392, cuCtxSynchronize       ]: 182
+@outer_count[26550, cuCtxSynchronize       ]: 182
+@outer_count[26076, cuCtxSynchronize       ]: 182
+@outer_count[26234, cuCtxSynchronize       ]: 182
+@outer_sum_ns[26234, cuCtxSynchronize       ]: 296030170
+@outer_sum_ns[26076, cuCtxSynchronize       ]: 305355787
+@outer_sum_ns[26392, cuCtxSynchronize       ]: 305979665
+@outer_sum_ns[26550, cuCtxSynchronize       ]: 306752976
+
+EBPF_INTERVAL,2026-12-18T14:31:12+0800
+
+
+
+
+
+
+EBPF_INTERVAL,2026-12-18T14:31:13+0800
+
+
+
+
+
+
+EBPF_INTERVAL,2026-12-18T14:31:14+0800
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

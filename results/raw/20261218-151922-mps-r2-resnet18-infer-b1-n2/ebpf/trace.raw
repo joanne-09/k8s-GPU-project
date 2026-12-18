@@ -1,0 +1,2316 @@
+EBPF_START,2026-12-18T15:19:24+0800
+EBPF_INTERVAL,2026-12-18T15:19:25+0800
+@call_count[60813, cuCtxSynchronize       ]: 1
+@call_count[60971, cuCtxSynchronize       ]: 1
+@call_count[60971, cuStreamSynchronize    ]: 122
+@call_count[60813, cuStreamSynchronize    ]: 122
+@call_count[60971, cuLaunchKernelEx       ]: 260
+@call_count[60813, cuLaunchKernelEx       ]: 260
+@call_count[60971, cuLaunchKernel         ]: 1701
+@call_count[60813, cuLaunchKernel         ]: 1701
+@sum_ns[60971, cuLaunchKernelEx       ]: 410400
+@sum_ns[60813, cuLaunchKernelEx       ]: 412340
+@sum_ns[60971, cuStreamSynchronize    ]: 890293
+@sum_ns[60813, cuStreamSynchronize    ]: 936798
+@sum_ns[60971, cuCtxSynchronize       ]: 1247294
+@sum_ns[60813, cuCtxSynchronize       ]: 1297248
+@sum_ns[60971, cuLaunchKernel         ]: 2839310
+@sum_ns[60813, cuLaunchKernel         ]: 2921909
+@latency_ns[60971, cuCtxSynchronize       ]: 
+[1M, 2M)               1 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+
+@latency_ns[60813, cuCtxSynchronize       ]: 
+[1M, 2M)               1 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+
+@latency_ns[60971, cuStreamSynchronize    ]: 
+[1K, 2K)               1 |                                                    |
+[2K, 4K)             100 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[4K, 8K)               2 |@                                                   |
+[8K, 16K)              6 |@@@                                                 |
+[16K, 32K)             4 |@@                                                  |
+[32K, 64K)             9 |@@@@                                                |
+
+@latency_ns[60813, cuStreamSynchronize    ]: 
+[1K, 2K)               8 |@@@@                                                |
+[2K, 4K)              94 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[4K, 8K)               1 |                                                    |
+[8K, 16K)              6 |@@@                                                 |
+[16K, 32K)             4 |@@                                                  |
+[32K, 64K)             8 |@@@@                                                |
+[64K, 128K)            1 |                                                    |
+
+@latency_ns[60971, cuLaunchKernelEx       ]: 
+[1K, 2K)             249 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[2K, 4K)               9 |@                                                   |
+[4K, 8K)               2 |                                                    |
+
+@latency_ns[60813, cuLaunchKernelEx       ]: 
+[1K, 2K)             255 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[2K, 4K)               4 |                                                    |
+[4K, 8K)               1 |                                                    |
+
+@latency_ns[60971, cuLaunchKernel         ]: 
+[1K, 2K)            1627 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[2K, 4K)              50 |@                                                   |
+[4K, 8K)              22 |                                                    |
+[8K, 16K)              1 |                                                    |
+[16K, 32K)             1 |                                                    |
+
+@latency_ns[60813, cuLaunchKernel         ]: 
+[1K, 2K)            1633 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[2K, 4K)              43 |@                                                   |
+[4K, 8K)              20 |                                                    |
+[8K, 16K)              4 |                                                    |
+[16K, 32K)             1 |                                                    |
+
+@outer_count[60971, cuCtxSynchronize       ]: 1
+@outer_count[60813, cuCtxSynchronize       ]: 1
+@outer_count[60813, cuStreamSynchronize    ]: 122
+@outer_count[60971, cuStreamSynchronize    ]: 122
+@outer_sum_ns[60971, cuStreamSynchronize    ]: 890293
+@outer_sum_ns[60813, cuStreamSynchronize    ]: 936798
+@outer_sum_ns[60971, cuCtxSynchronize       ]: 1247294
+@outer_sum_ns[60813, cuCtxSynchronize       ]: 1297248
+
+@alloc_count[60813, cuMemAlloc_v2          ]: 13
+@alloc_count[60971, cuMemAlloc_v2          ]: 13
+@alloc_success_count[60813, cuMemAlloc_v2          ]: 13
+@alloc_success_count[60971, cuMemAlloc_v2          ]: 13
+@alloc_requested_bytes[60971, cuMemAlloc_v2          ]: 102900224
+@alloc_requested_bytes[60813, cuMemAlloc_v2          ]: 102900224
+@alloc_bytes[60813, cuMemAlloc_v2          ]: 102900224
+@alloc_bytes[60971, cuMemAlloc_v2          ]: 102900224
+@free_count[60813, cuMemFree_v2           ]: 2
+@free_count[60971, cuMemFree_v2           ]: 2
+EBPF_INTERVAL,2026-12-18T15:19:26+0800
+
+
+
+
+
+
+
+
+
+
+
+EBPF_INTERVAL,2026-12-18T15:19:27+0800
+
+
+
+
+
+
+
+
+
+
+
+EBPF_INTERVAL,2026-12-18T15:19:28+0800
+
+
+
+
+
+
+
+
+
+
+
+EBPF_INTERVAL,2026-12-18T15:19:29+0800
+
+
+
+
+
+
+
+
+
+
+
+EBPF_INTERVAL,2026-12-18T15:19:30+0800
+
+
+
+
+
+
+
+
+
+
+
+EBPF_INTERVAL,2026-12-18T15:19:31+0800
+
+
+
+
+
+
+
+
+
+
+
+EBPF_INTERVAL,2026-12-18T15:19:32+0800
+
+
+
+
+
+
+
+
+
+
+
+EBPF_INTERVAL,2026-12-18T15:19:33+0800
+
+
+
+
+
+
+
+
+
+
+
+EBPF_INTERVAL,2026-12-18T15:19:34+0800
+
+
+
+
+
+
+
+
+
+
+
+EBPF_INTERVAL,2026-12-18T15:19:35+0800
+
+
+
+
+
+
+
+
+
+
+
+EBPF_INTERVAL,2026-12-18T15:19:36+0800
+
+
+
+
+
+
+
+
+
+
+
+EBPF_INTERVAL,2026-12-18T15:19:37+0800
+
+
+
+
+
+
+
+
+
+
+
+EBPF_INTERVAL,2026-12-18T15:19:38+0800
+
+
+
+
+
+
+
+
+
+
+
+EBPF_INTERVAL,2026-12-18T15:19:39+0800
+
+
+
+
+
+
+
+
+
+
+
+EBPF_INTERVAL,2026-12-18T15:19:40+0800
+
+
+
+
+
+
+
+
+
+
+
+EBPF_INTERVAL,2026-12-18T15:19:41+0800
+
+
+
+
+
+
+
+
+
+
+
+EBPF_INTERVAL,2026-12-18T15:19:42+0800
+
+
+
+
+
+
+
+
+
+
+
+EBPF_INTERVAL,2026-12-18T15:19:43+0800
+
+
+
+
+
+
+
+
+
+
+
+EBPF_INTERVAL,2026-12-18T15:19:44+0800
+
+
+
+
+
+
+
+
+
+
+
+EBPF_INTERVAL,2026-12-18T15:19:45+0800
+
+
+
+
+
+
+
+
+
+
+
+EBPF_INTERVAL,2026-12-18T15:19:46+0800
+
+
+
+
+
+
+
+
+
+
+
+EBPF_INTERVAL,2026-12-18T15:19:47+0800
+
+
+
+
+
+
+
+
+
+
+
+EBPF_INTERVAL,2026-12-18T15:19:48+0800
+
+
+
+
+
+
+
+
+
+
+
+EBPF_INTERVAL,2026-12-18T15:19:49+0800
+
+
+
+
+
+
+
+
+
+
+
+EBPF_INTERVAL,2026-12-18T15:19:50+0800
+
+
+
+
+
+
+
+
+
+
+
+EBPF_INTERVAL,2026-12-18T15:19:51+0800
+
+
+
+
+
+
+
+
+
+
+
+EBPF_INTERVAL,2026-12-18T15:19:52+0800
+@call_count[60813, cuCtxSynchronize       ]: 257
+@call_count[60971, cuCtxSynchronize       ]: 265
+@call_count[60813, cuLaunchKernelEx       ]: 3343
+@call_count[60971, cuLaunchKernelEx       ]: 3454
+@call_count[60813, cuLaunchKernel         ]: 21877
+@call_count[60971, cuLaunchKernel         ]: 22589
+@sum_ns[60813, cuLaunchKernelEx       ]: 5048108
+@sum_ns[60971, cuLaunchKernelEx       ]: 5145902
+@sum_ns[60813, cuCtxSynchronize       ]: 36727178
+@sum_ns[60971, cuCtxSynchronize       ]: 37377303
+@sum_ns[60971, cuLaunchKernel         ]: 44255827
+@sum_ns[60813, cuLaunchKernel         ]: 49869951
+@latency_ns[60813, cuCtxSynchronize       ]: 
+[32K, 64K)             1 |                                                    |
+[64K, 128K)           25 |@@@@@                                               |
+[128K, 256K)         231 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+
+@latency_ns[60971, cuCtxSynchronize       ]: 
+[8K, 16K)              1 |                                                    |
+[16K, 32K)             0 |                                                    |
+[32K, 64K)             1 |                                                    |
+[64K, 128K)           20 |@@@@                                                |
+[128K, 256K)         243 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+
+@latency_ns[60813, cuLaunchKernelEx       ]: 
+[1K, 2K)            3324 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[2K, 4K)               9 |                                                    |
+[4K, 8K)               4 |                                                    |
+[8K, 16K)              4 |                                                    |
+[16K, 32K)             3 |                                                    |
+
+@latency_ns[60971, cuLaunchKernelEx       ]: 
+[1K, 2K)            3435 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[2K, 4K)              12 |                                                    |
+[4K, 8K)               3 |                                                    |
+[8K, 16K)              5 |                                                    |
+
+@latency_ns[60813, cuLaunchKernel         ]: 
+[1K, 2K)           21732 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[2K, 4K)              70 |                                                    |
+[4K, 8K)              38 |                                                    |
+[8K, 16K)             36 |                                                    |
+[16K, 32K)             7 |                                                    |
+[32K, 64K)             0 |                                                    |
+[64K, 128K)            0 |                                                    |
+[128K, 256K)           0 |                                                    |
+[256K, 512K)           0 |                                                    |
+[512K, 1M)             0 |                                                    |
+[1M, 2M)               0 |                                                    |
+[2M, 4M)               0 |                                                    |
+[4M, 8M)               0 |                                                    |
+[8M, 16M)              1 |                                                    |
+
+@latency_ns[60971, cuLaunchKernel         ]: 
+[1K, 2K)           22456 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[2K, 4K)              63 |                                                    |
+[4K, 8K)              33 |                                                    |
+[8K, 16K)             32 |                                                    |
+[16K, 32K)             9 |                                                    |
+[32K, 64K)             0 |                                                    |
+[64K, 128K)            0 |                                                    |
+[128K, 256K)           0 |                                                    |
+[256K, 512K)           0 |                                                    |
+[512K, 1M)             0 |                                                    |
+[1M, 2M)               0 |                                                    |
+[2M, 4M)               0 |                                                    |
+[4M, 8M)               0 |                                                    |
+[8M, 16M)              1 |                                                    |
+
+@outer_count[60813, cuCtxSynchronize       ]: 257
+@outer_count[60971, cuCtxSynchronize       ]: 265
+@outer_sum_ns[60813, cuCtxSynchronize       ]: 36727178
+@outer_sum_ns[60971, cuCtxSynchronize       ]: 37377303
+
+
+
+
+
+
+EBPF_INTERVAL,2026-12-18T15:19:53+0800
+@call_count[60813, cuCtxSynchronize       ]: 1305
+@call_count[60971, cuCtxSynchronize       ]: 1305
+@call_count[60971, cuLaunchKernelEx       ]: 16965
+@call_count[60813, cuLaunchKernelEx       ]: 16967
+@call_count[60971, cuLaunchKernel         ]: 110925
+@call_count[60813, cuLaunchKernel         ]: 110934
+@sum_ns[60813, cuLaunchKernelEx       ]: 25469046
+@sum_ns[60971, cuLaunchKernelEx       ]: 25617667
+@sum_ns[60813, cuCtxSynchronize       ]: 154179449
+@sum_ns[60971, cuCtxSynchronize       ]: 156035373
+@sum_ns[60971, cuLaunchKernel         ]: 176721352
+@sum_ns[60813, cuLaunchKernel         ]: 179867784
+@latency_ns[60971, cuCtxSynchronize       ]: 
+[64K, 128K)         1201 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[128K, 256K)         104 |@@@@                                                |
+
+@latency_ns[60813, cuCtxSynchronize       ]: 
+[64K, 128K)         1223 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[128K, 256K)          82 |@@@                                                 |
+
+@latency_ns[60971, cuLaunchKernelEx       ]: 
+[1K, 2K)           16900 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[2K, 4K)              19 |                                                    |
+[4K, 8K)              25 |                                                    |
+[8K, 16K)             10 |                                                    |
+[16K, 32K)            11 |                                                    |
+
+@latency_ns[60813, cuLaunchKernelEx       ]: 
+[1K, 2K)           16912 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[2K, 4K)              37 |                                                    |
+[4K, 8K)              10 |                                                    |
+[8K, 16K)              7 |                                                    |
+[16K, 32K)             2 |                                                    |
+
+@latency_ns[60971, cuLaunchKernel         ]: 
+[1K, 2K)          110386 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[2K, 4K)             122 |                                                    |
+[4K, 8K)             214 |                                                    |
+[8K, 16K)            108 |                                                    |
+[16K, 32K)            95 |                                                    |
+
+@latency_ns[60813, cuLaunchKernel         ]: 
+[1K, 2K)          110352 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[2K, 4K)             186 |                                                    |
+[4K, 8K)             163 |                                                    |
+[8K, 16K)            137 |                                                    |
+[16K, 32K)           100 |                                                    |
+
+@outer_count[60971, cuCtxSynchronize       ]: 1305
+@outer_count[60813, cuCtxSynchronize       ]: 1305
+@outer_sum_ns[60813, cuCtxSynchronize       ]: 154179449
+@outer_sum_ns[60971, cuCtxSynchronize       ]: 156035373
+
+
+
+
+
+
+EBPF_INTERVAL,2026-12-18T15:19:54+0800
+@call_count[60971, cuCtxSynchronize       ]: 1306
+@call_count[60813, cuCtxSynchronize       ]: 1307
+@call_count[60971, cuLaunchKernelEx       ]: 16984
+@call_count[60813, cuLaunchKernelEx       ]: 16990
+@call_count[60971, cuLaunchKernel         ]: 111064
+@call_count[60813, cuLaunchKernel         ]: 111088
+@sum_ns[60971, cuLaunchKernelEx       ]: 25463710
+@sum_ns[60813, cuLaunchKernelEx       ]: 25884650
+@sum_ns[60971, cuCtxSynchronize       ]: 152076099
+@sum_ns[60813, cuCtxSynchronize       ]: 155715850
+@sum_ns[60971, cuLaunchKernel         ]: 177072086
+@sum_ns[60813, cuLaunchKernel         ]: 179554508
+@latency_ns[60971, cuCtxSynchronize       ]: 
+[64K, 128K)         1301 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[128K, 256K)           5 |                                                    |
+
+@latency_ns[60813, cuCtxSynchronize       ]: 
+[64K, 128K)         1285 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[128K, 256K)          22 |                                                    |
+
+@latency_ns[60971, cuLaunchKernelEx       ]: 
+[1K, 2K)           16925 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[2K, 4K)              17 |                                                    |
+[4K, 8K)              32 |                                                    |
+[8K, 16K)              9 |                                                    |
+[16K, 32K)             3 |                                                    |
+
+@latency_ns[60813, cuLaunchKernelEx       ]: 
+[1K, 2K)           16921 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[2K, 4K)              30 |                                                    |
+[4K, 8K)              16 |                                                    |
+[8K, 16K)             21 |                                                    |
+[16K, 32K)             3 |                                                    |
+
+@latency_ns[60971, cuLaunchKernel         ]: 
+[1K, 2K)          110460 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[2K, 4K)             125 |                                                    |
+[4K, 8K)             261 |                                                    |
+[8K, 16K)            173 |                                                    |
+[16K, 32K)            47 |                                                    |
+
+@latency_ns[60813, cuLaunchKernel         ]: 
+[1K, 2K)          110511 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[2K, 4K)             161 |                                                    |
+[4K, 8K)             216 |                                                    |
+[8K, 16K)            157 |                                                    |
+[16K, 32K)            48 |                                                    |
+
+@outer_count[60971, cuCtxSynchronize       ]: 1306
+@outer_count[60813, cuCtxSynchronize       ]: 1307
+@outer_sum_ns[60971, cuCtxSynchronize       ]: 152076099
+@outer_sum_ns[60813, cuCtxSynchronize       ]: 155715850
+
+
+
+
+
+
+EBPF_INTERVAL,2026-12-18T15:19:55+0800
+@call_count[60971, cuCtxSynchronize       ]: 1307
+@call_count[60813, cuCtxSynchronize       ]: 1308
+@call_count[60971, cuLaunchKernelEx       ]: 16993
+@call_count[60813, cuLaunchKernelEx       ]: 17001
+@call_count[60971, cuLaunchKernel         ]: 111102
+@call_count[60813, cuLaunchKernel         ]: 111166
+@sum_ns[60971, cuLaunchKernelEx       ]: 25587564
+@sum_ns[60813, cuLaunchKernelEx       ]: 25978663
+@sum_ns[60971, cuCtxSynchronize       ]: 151035515
+@sum_ns[60813, cuCtxSynchronize       ]: 154266314
+@sum_ns[60971, cuLaunchKernel         ]: 177380337
+@sum_ns[60813, cuLaunchKernel         ]: 180549690
+@latency_ns[60971, cuCtxSynchronize       ]: 
+[64K, 128K)         1304 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[128K, 256K)           3 |                                                    |
+
+@latency_ns[60813, cuCtxSynchronize       ]: 
+[64K, 128K)         1291 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[128K, 256K)          17 |                                                    |
+
+@latency_ns[60971, cuLaunchKernelEx       ]: 
+[1K, 2K)           16933 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[2K, 4K)              20 |                                                    |
+[4K, 8K)              21 |                                                    |
+[8K, 16K)              9 |                                                    |
+[16K, 32K)            10 |                                                    |
+
+@latency_ns[60813, cuLaunchKernelEx       ]: 
+[1K, 2K)           16929 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[2K, 4K)              28 |                                                    |
+[4K, 8K)              16 |                                                    |
+[8K, 16K)             21 |                                                    |
+[16K, 32K)             9 |                                                    |
+
+@latency_ns[60971, cuLaunchKernel         ]: 
+[1K, 2K)          110515 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[2K, 4K)             125 |                                                    |
+[4K, 8K)             226 |                                                    |
+[8K, 16K)            134 |                                                    |
+[16K, 32K)           103 |                                                    |
+
+@latency_ns[60813, cuLaunchKernel         ]: 
+[1K, 2K)          110520 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[2K, 4K)             235 |                                                    |
+[4K, 8K)             168 |                                                    |
+[8K, 16K)            142 |                                                    |
+[16K, 32K)           106 |                                                    |
+
+@outer_count[60971, cuCtxSynchronize       ]: 1307
+@outer_count[60813, cuCtxSynchronize       ]: 1308
+@outer_sum_ns[60971, cuCtxSynchronize       ]: 151035515
+@outer_sum_ns[60813, cuCtxSynchronize       ]: 154266314
+
+
+
+
+
+
+EBPF_INTERVAL,2026-12-18T15:19:56+0800
+@call_count[60813, cuCtxSynchronize       ]: 1310
+@call_count[60971, cuCtxSynchronize       ]: 1310
+@call_count[60971, cuLaunchKernelEx       ]: 17018
+@call_count[60813, cuLaunchKernelEx       ]: 17023
+@call_count[60971, cuLaunchKernel         ]: 111290
+@call_count[60813, cuLaunchKernel         ]: 111315
+@sum_ns[60971, cuLaunchKernelEx       ]: 25433327
+@sum_ns[60813, cuLaunchKernelEx       ]: 25745305
+@sum_ns[60971, cuCtxSynchronize       ]: 150694765
+@sum_ns[60813, cuCtxSynchronize       ]: 154492608
+@sum_ns[60971, cuLaunchKernel         ]: 176523116
+@sum_ns[60813, cuLaunchKernel         ]: 179182733
+@latency_ns[60971, cuCtxSynchronize       ]: 
+[64K, 128K)         1305 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[128K, 256K)           5 |                                                    |
+
+@latency_ns[60813, cuCtxSynchronize       ]: 
+[64K, 128K)         1300 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[128K, 256K)          10 |                                                    |
+
+@latency_ns[60971, cuLaunchKernelEx       ]: 
+[1K, 2K)           16965 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[2K, 4K)              27 |                                                    |
+[4K, 8K)              19 |                                                    |
+[8K, 16K)              6 |                                                    |
+[16K, 32K)             2 |                                                    |
+
+@latency_ns[60813, cuLaunchKernelEx       ]: 
+[1K, 2K)           16960 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[2K, 4K)              48 |                                                    |
+[4K, 8K)               8 |                                                    |
+[8K, 16K)              8 |                                                    |
+
+@latency_ns[60971, cuLaunchKernel         ]: 
+[1K, 2K)          110860 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[2K, 4K)             125 |                                                    |
+[4K, 8K)             171 |                                                    |
+[8K, 16K)             79 |                                                    |
+[16K, 32K)            60 |                                                    |
+
+@latency_ns[60813, cuLaunchKernel         ]: 
+[1K, 2K)          110867 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[2K, 4K)             214 |                                                    |
+[4K, 8K)              97 |                                                    |
+[8K, 16K)             82 |                                                    |
+[16K, 32K)            62 |                                                    |
+
+@outer_count[60971, cuCtxSynchronize       ]: 1310
+@outer_count[60813, cuCtxSynchronize       ]: 1310
+@outer_sum_ns[60971, cuCtxSynchronize       ]: 150694765
+@outer_sum_ns[60813, cuCtxSynchronize       ]: 154492608
+
+
+
+
+
+
+EBPF_INTERVAL,2026-12-18T15:19:57+0800
+@call_count[60813, cuCtxSynchronize       ]: 1311
+@call_count[60971, cuCtxSynchronize       ]: 1311
+@call_count[60971, cuLaunchKernelEx       ]: 17040
+@call_count[60813, cuLaunchKernelEx       ]: 17040
+@call_count[60971, cuLaunchKernel         ]: 111420
+@call_count[60813, cuLaunchKernel         ]: 111423
+@sum_ns[60971, cuLaunchKernelEx       ]: 25468756
+@sum_ns[60813, cuLaunchKernelEx       ]: 25747276
+@sum_ns[60971, cuCtxSynchronize       ]: 149651183
+@sum_ns[60813, cuCtxSynchronize       ]: 153529567
+@sum_ns[60971, cuLaunchKernel         ]: 176867892
+@sum_ns[60813, cuLaunchKernel         ]: 179745879
+@latency_ns[60971, cuCtxSynchronize       ]: 
+[64K, 128K)         1302 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[128K, 256K)           9 |                                                    |
+
+@latency_ns[60813, cuCtxSynchronize       ]: 
+[16K, 32K)             1 |                                                    |
+[32K, 64K)             0 |                                                    |
+[64K, 128K)         1290 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[128K, 256K)          20 |                                                    |
+
+@latency_ns[60971, cuLaunchKernelEx       ]: 
+[1K, 2K)           16976 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[2K, 4K)              30 |                                                    |
+[4K, 8K)              24 |                                                    |
+[8K, 16K)              4 |                                                    |
+[16K, 32K)             7 |                                                    |
+
+@latency_ns[60813, cuLaunchKernelEx       ]: 
+[1K, 2K)           16992 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[2K, 4K)              33 |                                                    |
+[4K, 8K)               8 |                                                    |
+[8K, 16K)              3 |                                                    |
+[16K, 32K)             5 |                                                    |
+
+@latency_ns[60971, cuLaunchKernel         ]: 
+[1K, 2K)          110975 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[2K, 4K)             120 |                                                    |
+[4K, 8K)             182 |                                                    |
+[8K, 16K)             46 |                                                    |
+[16K, 32K)           101 |                                                    |
+
+@latency_ns[60813, cuLaunchKernel         ]: 
+[1K, 2K)          110959 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[2K, 4K)             224 |                                                    |
+[4K, 8K)              90 |                                                    |
+[8K, 16K)             51 |                                                    |
+[16K, 32K)           104 |                                                    |
+
+@outer_count[60971, cuCtxSynchronize       ]: 1311
+@outer_count[60813, cuCtxSynchronize       ]: 1311
+@outer_sum_ns[60971, cuCtxSynchronize       ]: 149651183
+@outer_sum_ns[60813, cuCtxSynchronize       ]: 153529567
+
+
+
+
+
+
+EBPF_INTERVAL,2026-12-18T15:19:58+0800
+@call_count[60813, cuCtxSynchronize       ]: 1306
+@call_count[60971, cuCtxSynchronize       ]: 1306
+@call_count[60813, cuLaunchKernelEx       ]: 16972
+@call_count[60971, cuLaunchKernelEx       ]: 16983
+@call_count[60813, cuLaunchKernel         ]: 110982
+@call_count[60971, cuLaunchKernel         ]: 111034
+@sum_ns[60971, cuLaunchKernelEx       ]: 25373085
+@sum_ns[60813, cuLaunchKernelEx       ]: 25871410
+@sum_ns[60971, cuCtxSynchronize       ]: 153082606
+@sum_ns[60813, cuCtxSynchronize       ]: 156364881
+@sum_ns[60971, cuLaunchKernel         ]: 176913345
+@sum_ns[60813, cuLaunchKernel         ]: 179495716
+@latency_ns[60971, cuCtxSynchronize       ]: 
+[32K, 64K)             1 |                                                    |
+[64K, 128K)         1293 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[128K, 256K)          12 |                                                    |
+
+@latency_ns[60813, cuCtxSynchronize       ]: 
+[32K, 64K)             1 |                                                    |
+[64K, 128K)         1254 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[128K, 256K)          51 |@@                                                  |
+
+@latency_ns[60813, cuLaunchKernelEx       ]: 
+[1K, 2K)           16898 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[2K, 4K)              42 |                                                    |
+[4K, 8K)              13 |                                                    |
+[8K, 16K)              8 |                                                    |
+[16K, 32K)            11 |                                                    |
+
+@latency_ns[60971, cuLaunchKernelEx       ]: 
+[1K, 2K)           16929 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[2K, 4K)              22 |                                                    |
+[4K, 8K)              23 |                                                    |
+[8K, 16K)              2 |                                                    |
+[16K, 32K)             8 |                                                    |
+
+@latency_ns[60813, cuLaunchKernel         ]: 
+[1K, 2K)          110394 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[2K, 4K)             253 |                                                    |
+[4K, 8K)             149 |                                                    |
+[8K, 16K)             93 |                                                    |
+[16K, 32K)            96 |                                                    |
+
+@latency_ns[60971, cuLaunchKernel         ]: 
+[1K, 2K)          110497 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[2K, 4K)             116 |                                                    |
+[4K, 8K)             234 |                                                    |
+[8K, 16K)             91 |                                                    |
+[16K, 32K)            98 |                                                    |
+
+@outer_count[60971, cuCtxSynchronize       ]: 1306
+@outer_count[60813, cuCtxSynchronize       ]: 1306
+@outer_sum_ns[60971, cuCtxSynchronize       ]: 153082606
+@outer_sum_ns[60813, cuCtxSynchronize       ]: 156364881
+
+
+
+
+
+
+EBPF_INTERVAL,2026-12-18T15:19:59+0800
+@call_count[60813, cuCtxSynchronize       ]: 1304
+@call_count[60971, cuCtxSynchronize       ]: 1306
+@call_count[60813, cuLaunchKernelEx       ]: 16955
+@call_count[60971, cuLaunchKernelEx       ]: 16965
+@call_count[60813, cuLaunchKernel         ]: 110856
+@call_count[60971, cuLaunchKernel         ]: 110931
+@sum_ns[60971, cuLaunchKernelEx       ]: 25534323
+@sum_ns[60813, cuLaunchKernelEx       ]: 25918521
+@sum_ns[60813, cuCtxSynchronize       ]: 151829220
+@sum_ns[60971, cuCtxSynchronize       ]: 152516024
+@sum_ns[60971, cuLaunchKernel         ]: 176557651
+@sum_ns[60813, cuLaunchKernel         ]: 179544230
+@latency_ns[60813, cuCtxSynchronize       ]: 
+[32K, 64K)             3 |                                                    |
+[64K, 128K)         1291 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[128K, 256K)          10 |                                                    |
+
+@latency_ns[60971, cuCtxSynchronize       ]: 
+[64K, 128K)         1288 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[128K, 256K)          18 |                                                    |
+
+@latency_ns[60813, cuLaunchKernelEx       ]: 
+[1K, 2K)           16847 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[2K, 4K)              56 |                                                    |
+[4K, 8K)              27 |                                                    |
+[8K, 16K)             18 |                                                    |
+[16K, 32K)             6 |                                                    |
+
+@latency_ns[60971, cuLaunchKernelEx       ]: 
+[1K, 2K)           16904 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[2K, 4K)              16 |                                                    |
+[4K, 8K)              32 |                                                    |
+[8K, 16K)             10 |                                                    |
+[16K, 32K)             3 |                                                    |
+
+@latency_ns[60813, cuLaunchKernel         ]: 
+[1K, 2K)          110115 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[2K, 4K)             351 |                                                    |
+[4K, 8K)             190 |                                                    |
+[8K, 16K)            148 |                                                    |
+[16K, 32K)            49 |                                                    |
+
+@latency_ns[60971, cuLaunchKernel         ]: 
+[1K, 2K)          110381 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[2K, 4K)             113 |                                                    |
+[4K, 8K)             258 |                                                    |
+[8K, 16K)            134 |                                                    |
+[16K, 32K)            52 |                                                    |
+
+@outer_count[60813, cuCtxSynchronize       ]: 1305
+@outer_count[60971, cuCtxSynchronize       ]: 1306
+@outer_sum_ns[60813, cuCtxSynchronize       ]: 151948230
+@outer_sum_ns[60971, cuCtxSynchronize       ]: 152516024
+
+
+
+
+
+
+EBPF_INTERVAL,2026-12-18T15:20:00+0800
+@call_count[60813, cuCtxSynchronize       ]: 1305
+@call_count[60971, cuCtxSynchronize       ]: 1305
+@call_count[60813, cuLaunchKernelEx       ]: 16973
+@call_count[60971, cuLaunchKernelEx       ]: 16974
+@call_count[60971, cuLaunchKernel         ]: 110966
+@call_count[60813, cuLaunchKernel         ]: 110981
+@sum_ns[60971, cuLaunchKernelEx       ]: 25554627
+@sum_ns[60813, cuLaunchKernelEx       ]: 25710661
+@sum_ns[60971, cuCtxSynchronize       ]: 154563907
+@sum_ns[60813, cuCtxSynchronize       ]: 157285216
+@sum_ns[60971, cuLaunchKernel         ]: 175999979
+@sum_ns[60813, cuLaunchKernel         ]: 179179446
+@latency_ns[60971, cuCtxSynchronize       ]: 
+[64K, 128K)         1291 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[128K, 256K)          14 |                                                    |
+
+@latency_ns[60813, cuCtxSynchronize       ]: 
+[64K, 128K)         1280 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[128K, 256K)          25 |@                                                   |
+
+@latency_ns[60971, cuLaunchKernelEx       ]: 
+[1K, 2K)           16907 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[2K, 4K)              21 |                                                    |
+[4K, 8K)              32 |                                                    |
+[8K, 16K)              6 |                                                    |
+[16K, 32K)             9 |                                                    |
+
+@latency_ns[60813, cuLaunchKernelEx       ]: 
+[1K, 2K)           16913 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[2K, 4K)              35 |                                                    |
+[4K, 8K)              14 |                                                    |
+[8K, 16K)              4 |                                                    |
+[16K, 32K)             9 |                                                    |
+
+@latency_ns[60971, cuLaunchKernel         ]: 
+[1K, 2K)          110538 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[2K, 4K)             100 |                                                    |
+[4K, 8K)             172 |                                                    |
+[8K, 16K)             72 |                                                    |
+[16K, 32K)            88 |                                                    |
+
+@latency_ns[60813, cuLaunchKernel         ]: 
+[1K, 2K)          110525 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[2K, 4K)             161 |                                                    |
+[4K, 8K)             141 |                                                    |
+[8K, 16K)             74 |                                                    |
+[16K, 32K)            84 |                                                    |
+
+@outer_count[60971, cuCtxSynchronize       ]: 1305
+@outer_count[60813, cuCtxSynchronize       ]: 1305
+@outer_sum_ns[60971, cuCtxSynchronize       ]: 154563907
+@outer_sum_ns[60813, cuCtxSynchronize       ]: 157285216
+
+
+
+
+
+
+EBPF_INTERVAL,2026-12-18T15:20:01+0800
+@call_count[60813, cuCtxSynchronize       ]: 1308
+@call_count[60971, cuCtxSynchronize       ]: 1308
+@call_count[60971, cuLaunchKernelEx       ]: 16993
+@call_count[60813, cuLaunchKernelEx       ]: 16997
+@call_count[60971, cuLaunchKernel         ]: 111126
+@call_count[60813, cuLaunchKernel         ]: 111145
+@sum_ns[60971, cuLaunchKernelEx       ]: 25435861
+@sum_ns[60813, cuLaunchKernelEx       ]: 25792021
+@sum_ns[60971, cuCtxSynchronize       ]: 152211409
+@sum_ns[60813, cuCtxSynchronize       ]: 155424737
+@sum_ns[60971, cuLaunchKernel         ]: 176893388
+@sum_ns[60813, cuLaunchKernel         ]: 179541440
+@latency_ns[60971, cuCtxSynchronize       ]: 
+[64K, 128K)         1293 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[128K, 256K)          15 |                                                    |
+
+@latency_ns[60813, cuCtxSynchronize       ]: 
+[64K, 128K)         1271 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[128K, 256K)          37 |@                                                   |
+
+@latency_ns[60971, cuLaunchKernelEx       ]: 
+[1K, 2K)           16943 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[2K, 4K)              24 |                                                    |
+[4K, 8K)              17 |                                                    |
+[8K, 16K)              8 |                                                    |
+[16K, 32K)             5 |                                                    |
+
+@latency_ns[60813, cuLaunchKernelEx       ]: 
+[1K, 2K)           16945 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[2K, 4K)              37 |                                                    |
+[4K, 8K)               7 |                                                    |
+[8K, 16K)              4 |                                                    |
+[16K, 32K)             7 |                                                    |
+
+@latency_ns[60971, cuLaunchKernel         ]: 
+[1K, 2K)          110645 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[2K, 4K)             118 |                                                    |
+[4K, 8K)             201 |                                                    |
+[8K, 16K)             78 |                                                    |
+[16K, 32K)           101 |                                                    |
+
+@latency_ns[60813, cuLaunchKernel         ]: 
+[1K, 2K)          110648 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[2K, 4K)             220 |                                                    |
+[4K, 8K)             129 |                                                    |
+[8K, 16K)             77 |                                                    |
+[16K, 32K)            88 |                                                    |
+
+@outer_count[60971, cuCtxSynchronize       ]: 1308
+@outer_count[60813, cuCtxSynchronize       ]: 1308
+@outer_sum_ns[60971, cuCtxSynchronize       ]: 152211409
+@outer_sum_ns[60813, cuCtxSynchronize       ]: 155424737
+
+
+
+
+
+
+EBPF_INTERVAL,2026-12-18T15:20:02+0800
+@call_count[60813, cuCtxSynchronize       ]: 1305
+@call_count[60971, cuCtxSynchronize       ]: 1305
+@call_count[60813, cuLaunchKernelEx       ]: 16957
+@call_count[60971, cuLaunchKernelEx       ]: 16958
+@call_count[60971, cuLaunchKernel         ]: 110889
+@call_count[60813, cuLaunchKernel         ]: 110889
+@sum_ns[60971, cuLaunchKernelEx       ]: 25369166
+@sum_ns[60813, cuLaunchKernelEx       ]: 25723973
+@sum_ns[60971, cuCtxSynchronize       ]: 153798608
+@sum_ns[60813, cuCtxSynchronize       ]: 154405304
+@sum_ns[60971, cuLaunchKernel         ]: 176624993
+@sum_ns[60813, cuLaunchKernel         ]: 179279387
+@latency_ns[60971, cuCtxSynchronize       ]: 
+[32K, 64K)             1 |                                                    |
+[64K, 128K)         1288 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[128K, 256K)          16 |                                                    |
+
+@latency_ns[60813, cuCtxSynchronize       ]: 
+[64K, 128K)         1283 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[128K, 256K)          22 |                                                    |
+
+@latency_ns[60971, cuLaunchKernelEx       ]: 
+[1K, 2K)           16900 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[2K, 4K)              23 |                                                    |
+[4K, 8K)              21 |                                                    |
+[8K, 16K)              8 |                                                    |
+[16K, 32K)             6 |                                                    |
+
+@latency_ns[60813, cuLaunchKernelEx       ]: 
+[1K, 2K)           16901 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[2K, 4K)              35 |                                                    |
+[4K, 8K)              10 |                                                    |
+[8K, 16K)              7 |                                                    |
+[16K, 32K)             5 |                                                    |
+
+@latency_ns[60971, cuLaunchKernel         ]: 
+[1K, 2K)          110345 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[2K, 4K)              97 |                                                    |
+[4K, 8K)             255 |                                                    |
+[8K, 16K)            101 |                                                    |
+[16K, 32K)            92 |                                                    |
+
+@latency_ns[60813, cuLaunchKernel         ]: 
+[1K, 2K)          110345 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[2K, 4K)             186 |                                                    |
+[4K, 8K)             166 |                                                    |
+[8K, 16K)            101 |                                                    |
+[16K, 32K)            93 |                                                    |
+
+@outer_count[60971, cuCtxSynchronize       ]: 1305
+@outer_count[60813, cuCtxSynchronize       ]: 1305
+@outer_sum_ns[60971, cuCtxSynchronize       ]: 153798608
+@outer_sum_ns[60813, cuCtxSynchronize       ]: 154405304
+
+
+
+
+
+
+EBPF_INTERVAL,2026-12-18T15:20:03+0800
+@call_count[60813, cuCtxSynchronize       ]: 1306
+@call_count[60971, cuCtxSynchronize       ]: 1306
+@call_count[60813, cuLaunchKernelEx       ]: 16972
+@call_count[60971, cuLaunchKernelEx       ]: 16973
+@call_count[60971, cuLaunchKernel         ]: 110969
+@call_count[60813, cuLaunchKernel         ]: 110977
+@sum_ns[60971, cuLaunchKernelEx       ]: 25418761
+@sum_ns[60813, cuLaunchKernelEx       ]: 25820327
+@sum_ns[60971, cuCtxSynchronize       ]: 153368656
+@sum_ns[60813, cuCtxSynchronize       ]: 155935915
+@sum_ns[60971, cuLaunchKernel         ]: 177009405
+@sum_ns[60813, cuLaunchKernel         ]: 179952611
+@latency_ns[60971, cuCtxSynchronize       ]: 
+[64K, 128K)         1288 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[128K, 256K)          18 |                                                    |
+
+@latency_ns[60813, cuCtxSynchronize       ]: 
+[64K, 128K)         1259 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[128K, 256K)          47 |@                                                   |
+
+@latency_ns[60813, cuLaunchKernelEx       ]: 
+[1K, 2K)           16906 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[2K, 4K)              35 |                                                    |
+[4K, 8K)              10 |                                                    |
+[8K, 16K)             11 |                                                    |
+[16K, 32K)             9 |                                                    |
+
+@latency_ns[60971, cuLaunchKernelEx       ]: 
+[1K, 2K)           16909 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[2K, 4K)              24 |                                                    |
+[4K, 8K)              26 |                                                    |
+[8K, 16K)              6 |                                                    |
+[16K, 32K)             8 |                                                    |
+
+@latency_ns[60971, cuLaunchKernel         ]: 
+[1K, 2K)          110366 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[2K, 4K)             138 |                                                    |
+[4K, 8K)             253 |                                                    |
+[8K, 16K)            106 |                                                    |
+[16K, 32K)           107 |                                                    |
+
+@latency_ns[60813, cuLaunchKernel         ]: 
+[1K, 2K)          110365 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[2K, 4K)             222 |                                                    |
+[4K, 8K)             167 |                                                    |
+[8K, 16K)            118 |                                                    |
+[16K, 32K)           109 |                                                    |
+
+@outer_count[60971, cuCtxSynchronize       ]: 1306
+@outer_count[60813, cuCtxSynchronize       ]: 1306
+@outer_sum_ns[60971, cuCtxSynchronize       ]: 153368656
+@outer_sum_ns[60813, cuCtxSynchronize       ]: 155935915
+
+
+
+
+
+
+EBPF_INTERVAL,2026-12-18T15:20:04+0800
+@call_count[60813, cuCtxSynchronize       ]: 1308
+@call_count[60971, cuCtxSynchronize       ]: 1308
+@call_count[60971, cuLaunchKernelEx       ]: 17004
+@call_count[60813, cuLaunchKernelEx       ]: 17004
+@call_count[60813, cuLaunchKernel         ]: 111178
+@call_count[60971, cuLaunchKernel         ]: 111182
+@sum_ns[60971, cuLaunchKernelEx       ]: 25345787
+@sum_ns[60813, cuLaunchKernelEx       ]: 25655881
+@sum_ns[60971, cuCtxSynchronize       ]: 153158727
+@sum_ns[60813, cuCtxSynchronize       ]: 155702354
+@sum_ns[60971, cuLaunchKernel         ]: 175658543
+@sum_ns[60813, cuLaunchKernel         ]: 178517130
+@latency_ns[60971, cuCtxSynchronize       ]: 
+[64K, 128K)         1301 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[128K, 256K)           7 |                                                    |
+
+@latency_ns[60813, cuCtxSynchronize       ]: 
+[64K, 128K)         1287 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[128K, 256K)          21 |                                                    |
+
+@latency_ns[60813, cuLaunchKernelEx       ]: 
+[1K, 2K)           16949 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[2K, 4K)              47 |                                                    |
+[4K, 8K)               3 |                                                    |
+[8K, 16K)              3 |                                                    |
+[16K, 32K)             2 |                                                    |
+
+@latency_ns[60971, cuLaunchKernelEx       ]: 
+[1K, 2K)           16954 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[2K, 4K)              30 |                                                    |
+[4K, 8K)              14 |                                                    |
+[8K, 16K)              3 |                                                    |
+[16K, 32K)             4 |                                                    |
+
+@latency_ns[60813, cuLaunchKernel         ]: 
+[1K, 2K)          110781 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[2K, 4K)             192 |                                                    |
+[4K, 8K)              97 |                                                    |
+[8K, 16K)             48 |                                                    |
+[16K, 32K)            62 |                                                    |
+
+@latency_ns[60971, cuLaunchKernel         ]: 
+[1K, 2K)          110794 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[2K, 4K)              96 |                                                    |
+[4K, 8K)             172 |                                                    |
+[8K, 16K)             57 |                                                    |
+[16K, 32K)            63 |                                                    |
+
+@outer_count[60971, cuCtxSynchronize       ]: 1308
+@outer_count[60813, cuCtxSynchronize       ]: 1308
+@outer_sum_ns[60971, cuCtxSynchronize       ]: 153158727
+@outer_sum_ns[60813, cuCtxSynchronize       ]: 155702354
+
+
+
+
+
+
+EBPF_INTERVAL,2026-12-18T15:20:05+0800
+@call_count[60813, cuCtxSynchronize       ]: 1307
+@call_count[60971, cuCtxSynchronize       ]: 1307
+@call_count[60971, cuLaunchKernelEx       ]: 16987
+@call_count[60813, cuLaunchKernelEx       ]: 16989
+@call_count[60971, cuLaunchKernel         ]: 111079
+@call_count[60813, cuLaunchKernel         ]: 111083
+@sum_ns[60971, cuLaunchKernelEx       ]: 25469967
+@sum_ns[60813, cuLaunchKernelEx       ]: 25856904
+@sum_ns[60971, cuCtxSynchronize       ]: 151869497
+@sum_ns[60813, cuCtxSynchronize       ]: 154330796
+@sum_ns[60971, cuLaunchKernel         ]: 177624307
+@sum_ns[60813, cuLaunchKernel         ]: 180106355
+@latency_ns[60971, cuCtxSynchronize       ]: 
+[64K, 128K)         1299 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[128K, 256K)           8 |                                                    |
+
+@latency_ns[60813, cuCtxSynchronize       ]: 
+[64K, 128K)         1276 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[128K, 256K)          31 |@                                                   |
+
+@latency_ns[60971, cuLaunchKernelEx       ]: 
+[1K, 2K)           16930 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[2K, 4K)              26 |                                                    |
+[4K, 8K)              17 |                                                    |
+[8K, 16K)              5 |                                                    |
+[16K, 32K)            10 |                                                    |
+
+@latency_ns[60813, cuLaunchKernelEx       ]: 
+[1K, 2K)           16923 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[2K, 4K)              41 |                                                    |
+[4K, 8K)              12 |                                                    |
+[8K, 16K)              3 |                                                    |
+[16K, 32K)            11 |                                                    |
+
+@latency_ns[60971, cuLaunchKernel         ]: 
+[1K, 2K)          110561 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[2K, 4K)              94 |                                                    |
+[4K, 8K)             202 |                                                    |
+[8K, 16K)             61 |                                                    |
+[16K, 32K)           163 |                                                    |
+
+@latency_ns[60813, cuLaunchKernel         ]: 
+[1K, 2K)          110567 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[2K, 4K)             191 |                                                    |
+[4K, 8K)             118 |                                                    |
+[8K, 16K)             67 |                                                    |
+[16K, 32K)           143 |                                                    |
+
+@outer_count[60971, cuCtxSynchronize       ]: 1307
+@outer_count[60813, cuCtxSynchronize       ]: 1307
+@outer_sum_ns[60971, cuCtxSynchronize       ]: 151869497
+@outer_sum_ns[60813, cuCtxSynchronize       ]: 154330796
+
+
+
+
+
+
+EBPF_INTERVAL,2026-12-18T15:20:06+0800
+@call_count[60813, cuCtxSynchronize       ]: 1305
+@call_count[60971, cuCtxSynchronize       ]: 1305
+@call_count[60813, cuLaunchKernelEx       ]: 16958
+@call_count[60971, cuLaunchKernelEx       ]: 16960
+@call_count[60813, cuLaunchKernel         ]: 110893
+@call_count[60971, cuLaunchKernel         ]: 110894
+@sum_ns[60971, cuLaunchKernelEx       ]: 25458709
+@sum_ns[60813, cuLaunchKernelEx       ]: 25774267
+@sum_ns[60971, cuCtxSynchronize       ]: 153735290
+@sum_ns[60813, cuCtxSynchronize       ]: 155821989
+@sum_ns[60971, cuLaunchKernel         ]: 176837537
+@sum_ns[60813, cuLaunchKernel         ]: 179440867
+@latency_ns[60971, cuCtxSynchronize       ]: 
+[64K, 128K)         1296 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[128K, 256K)           9 |                                                    |
+
+@latency_ns[60813, cuCtxSynchronize       ]: 
+[64K, 128K)         1255 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[128K, 256K)          50 |@@                                                  |
+
+@latency_ns[60971, cuLaunchKernelEx       ]: 
+[1K, 2K)           16901 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[2K, 4K)              18 |                                                    |
+[4K, 8K)              24 |                                                    |
+[8K, 16K)              5 |                                                    |
+[16K, 32K)            11 |                                                    |
+
+@latency_ns[60813, cuLaunchKernelEx       ]: 
+[1K, 2K)           16898 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[2K, 4K)              33 |                                                    |
+[4K, 8K)              14 |                                                    |
+[8K, 16K)              6 |                                                    |
+[16K, 32K)             8 |                                                    |
+
+@latency_ns[60813, cuLaunchKernel         ]: 
+[1K, 2K)          110376 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[2K, 4K)             196 |                                                    |
+[4K, 8K)             135 |                                                    |
+[8K, 16K)             68 |                                                    |
+[16K, 32K)           122 |                                                    |
+
+@latency_ns[60971, cuLaunchKernel         ]: 
+[1K, 2K)          110407 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[2K, 4K)              92 |                                                    |
+[4K, 8K)             198 |                                                    |
+[8K, 16K)             82 |                                                    |
+[16K, 32K)           120 |                                                    |
+
+@outer_count[60971, cuCtxSynchronize       ]: 1305
+@outer_count[60813, cuCtxSynchronize       ]: 1305
+@outer_sum_ns[60971, cuCtxSynchronize       ]: 153735290
+@outer_sum_ns[60813, cuCtxSynchronize       ]: 155821989
+
+
+
+
+
+
+EBPF_INTERVAL,2026-12-18T15:20:07+0800
+@call_count[60971, cuCtxSynchronize       ]: 1305
+@call_count[60813, cuCtxSynchronize       ]: 1306
+@call_count[60813, cuLaunchKernelEx       ]: 16972
+@call_count[60971, cuLaunchKernelEx       ]: 16976
+@call_count[60813, cuLaunchKernel         ]: 110966
+@call_count[60971, cuLaunchKernel         ]: 110975
+@sum_ns[60971, cuLaunchKernelEx       ]: 25466094
+@sum_ns[60813, cuLaunchKernelEx       ]: 25843925
+@sum_ns[60971, cuCtxSynchronize       ]: 153785861
+@sum_ns[60813, cuCtxSynchronize       ]: 155380369
+@sum_ns[60971, cuLaunchKernel         ]: 176566643
+@sum_ns[60813, cuLaunchKernel         ]: 179727783
+@latency_ns[60971, cuCtxSynchronize       ]: 
+[64K, 128K)         1287 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[128K, 256K)          18 |                                                    |
+
+@latency_ns[60813, cuCtxSynchronize       ]: 
+[64K, 128K)         1266 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[128K, 256K)          40 |@                                                   |
+
+@latency_ns[60813, cuLaunchKernelEx       ]: 
+[1K, 2K)           16909 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[2K, 4K)              34 |                                                    |
+[4K, 8K)               8 |                                                    |
+[8K, 16K)             10 |                                                    |
+[16K, 32K)            10 |                                                    |
+
+@latency_ns[60971, cuLaunchKernelEx       ]: 
+[1K, 2K)           16906 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[2K, 4K)              20 |                                                    |
+[4K, 8K)              33 |                                                    |
+[8K, 16K)              5 |                                                    |
+[16K, 32K)            11 |                                                    |
+
+@latency_ns[60813, cuLaunchKernel         ]: 
+[1K, 2K)          110459 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[2K, 4K)             177 |                                                    |
+[4K, 8K)             123 |                                                    |
+[8K, 16K)             99 |                                                    |
+[16K, 32K)           112 |                                                    |
+
+@latency_ns[60971, cuLaunchKernel         ]: 
+[1K, 2K)          110488 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[2K, 4K)              85 |                                                    |
+[4K, 8K)             207 |                                                    |
+[8K, 16K)             87 |                                                    |
+[16K, 32K)           107 |                                                    |
+
+@outer_count[60971, cuCtxSynchronize       ]: 1305
+@outer_count[60813, cuCtxSynchronize       ]: 1306
+@outer_sum_ns[60971, cuCtxSynchronize       ]: 153896117
+@outer_sum_ns[60813, cuCtxSynchronize       ]: 155380369
+
+
+
+
+
+
+EBPF_INTERVAL,2026-12-18T15:20:08+0800
+@call_count[60813, cuCtxSynchronize       ]: 1303
+@call_count[60971, cuCtxSynchronize       ]: 1303
+@call_count[60813, cuLaunchKernelEx       ]: 16950
+@call_count[60971, cuLaunchKernelEx       ]: 16951
+@call_count[60813, cuLaunchKernel         ]: 110812
+@call_count[60971, cuLaunchKernel         ]: 110827
+@sum_ns[60971, cuLaunchKernelEx       ]: 25688897
+@sum_ns[60813, cuLaunchKernelEx       ]: 25890726
+@sum_ns[60971, cuCtxSynchronize       ]: 152993952
+@sum_ns[60813, cuCtxSynchronize       ]: 154855557
+@sum_ns[60971, cuLaunchKernel         ]: 177803327
+@sum_ns[60813, cuLaunchKernel         ]: 180732516
+@latency_ns[60971, cuCtxSynchronize       ]: 
+[64K, 128K)         1288 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[128K, 256K)          15 |                                                    |
+
+@latency_ns[60813, cuCtxSynchronize       ]: 
+[64K, 128K)         1255 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[128K, 256K)          48 |@                                                   |
+
+@latency_ns[60813, cuLaunchKernelEx       ]: 
+[1K, 2K)           16881 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[2K, 4K)              32 |                                                    |
+[4K, 8K)              12 |                                                    |
+[8K, 16K)             15 |                                                    |
+[16K, 32K)            10 |                                                    |
+
+@latency_ns[60971, cuLaunchKernelEx       ]: 
+[1K, 2K)           16873 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[2K, 4K)              19 |                                                    |
+[4K, 8K)              33 |                                                    |
+[8K, 16K)              9 |                                                    |
+[16K, 32K)            18 |                                                    |
+
+@latency_ns[60813, cuLaunchKernel         ]: 
+[1K, 2K)          110194 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[2K, 4K)             186 |                                                    |
+[4K, 8K)             156 |                                                    |
+[8K, 16K)            113 |                                                    |
+[16K, 32K)           161 |                                                    |
+
+@latency_ns[60971, cuLaunchKernel         ]: 
+[1K, 2K)          110214 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[2K, 4K)              95 |                                                    |
+[4K, 8K)             240 |                                                    |
+[8K, 16K)            135 |                                                    |
+[16K, 32K)           144 |                                                    |
+
+@outer_count[60971, cuCtxSynchronize       ]: 1303
+@outer_count[60813, cuCtxSynchronize       ]: 1304
+@outer_sum_ns[60971, cuCtxSynchronize       ]: 152993952
+@outer_sum_ns[60813, cuCtxSynchronize       ]: 154976293
+
+
+
+
+
+
+EBPF_INTERVAL,2026-12-18T15:20:09+0800
+@call_count[60813, cuCtxSynchronize       ]: 1303
+@call_count[60971, cuCtxSynchronize       ]: 1304
+@call_count[60971, cuLaunchKernelEx       ]: 16940
+@call_count[60813, cuLaunchKernelEx       ]: 16943
+@call_count[60971, cuLaunchKernel         ]: 110779
+@call_count[60813, cuLaunchKernel         ]: 110787
+@sum_ns[60971, cuLaunchKernelEx       ]: 25414554
+@sum_ns[60813, cuLaunchKernelEx       ]: 25798123
+@sum_ns[60971, cuCtxSynchronize       ]: 153874490
+@sum_ns[60813, cuCtxSynchronize       ]: 156218373
+@sum_ns[60971, cuLaunchKernel         ]: 177092484
+@sum_ns[60813, cuLaunchKernel         ]: 180379347
+@latency_ns[60813, cuCtxSynchronize       ]: 
+[64K, 128K)         1266 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[128K, 256K)          37 |@                                                   |
+
+@latency_ns[60971, cuCtxSynchronize       ]: 
+[32K, 64K)             1 |                                                    |
+[64K, 128K)         1288 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[128K, 256K)          15 |                                                    |
+
+@latency_ns[60971, cuLaunchKernelEx       ]: 
+[1K, 2K)           16880 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[2K, 4K)              13 |                                                    |
+[4K, 8K)              28 |                                                    |
+[8K, 16K)             12 |                                                    |
+[16K, 32K)             8 |                                                    |
+
+@latency_ns[60813, cuLaunchKernelEx       ]: 
+[1K, 2K)           16873 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[2K, 4K)              40 |                                                    |
+[4K, 8K)              14 |                                                    |
+[8K, 16K)              8 |                                                    |
+[16K, 32K)            10 |                                                    |
+
+@latency_ns[60971, cuLaunchKernel         ]: 
+[1K, 2K)          110218 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[2K, 4K)              99 |                                                    |
+[4K, 8K)             225 |                                                    |
+[8K, 16K)            124 |                                                    |
+[16K, 32K)           117 |                                                    |
+[32K, 64K)             1 |                                                    |
+
+@latency_ns[60813, cuLaunchKernel         ]: 
+[1K, 2K)          110172 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[2K, 4K)             178 |                                                    |
+[4K, 8K)             182 |                                                    |
+[8K, 16K)            117 |                                                    |
+[16K, 32K)           143 |                                                    |
+
+@outer_count[60813, cuCtxSynchronize       ]: 1303
+@outer_count[60971, cuCtxSynchronize       ]: 1304
+@outer_sum_ns[60971, cuCtxSynchronize       ]: 153874490
+@outer_sum_ns[60813, cuCtxSynchronize       ]: 156218373
+
+
+
+
+
+
+EBPF_INTERVAL,2026-12-18T15:20:10+0800
+@call_count[60813, cuCtxSynchronize       ]: 1305
+@call_count[60971, cuCtxSynchronize       ]: 1305
+@call_count[60971, cuLaunchKernelEx       ]: 16966
+@call_count[60813, cuLaunchKernelEx       ]: 16967
+@call_count[60971, cuLaunchKernel         ]: 110929
+@call_count[60813, cuLaunchKernel         ]: 110930
+@sum_ns[60971, cuLaunchKernelEx       ]: 25434019
+@sum_ns[60813, cuLaunchKernelEx       ]: 25860103
+@sum_ns[60971, cuCtxSynchronize       ]: 151474829
+@sum_ns[60813, cuCtxSynchronize       ]: 154954453
+@sum_ns[60971, cuLaunchKernel         ]: 178478349
+@sum_ns[60813, cuLaunchKernel         ]: 180711231
+@latency_ns[60971, cuCtxSynchronize       ]: 
+[64K, 128K)         1294 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[128K, 256K)          11 |                                                    |
+
+@latency_ns[60813, cuCtxSynchronize       ]: 
+[64K, 128K)         1255 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[128K, 256K)          50 |@@                                                  |
+
+@latency_ns[60971, cuLaunchKernelEx       ]: 
+[1K, 2K)           16909 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[2K, 4K)              21 |                                                    |
+[4K, 8K)              23 |                                                    |
+[8K, 16K)              5 |                                                    |
+[16K, 32K)             8 |                                                    |
+
+@latency_ns[60813, cuLaunchKernelEx       ]: 
+[1K, 2K)           16903 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[2K, 4K)              34 |                                                    |
+[4K, 8K)              10 |                                                    |
+[8K, 16K)              7 |                                                    |
+[16K, 32K)            13 |                                                    |
+
+@latency_ns[60971, cuLaunchKernel         ]: 
+[1K, 2K)          110323 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[2K, 4K)             110 |                                                    |
+[4K, 8K)             240 |                                                    |
+[8K, 16K)             88 |                                                    |
+[16K, 32K)           171 |                                                    |
+
+@latency_ns[60813, cuLaunchKernel         ]: 
+[1K, 2K)          110326 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[2K, 4K)             229 |                                                    |
+[4K, 8K)             114 |                                                    |
+[8K, 16K)             99 |                                                    |
+[16K, 32K)           166 |                                                    |
+
+@outer_count[60971, cuCtxSynchronize       ]: 1305
+@outer_count[60813, cuCtxSynchronize       ]: 1305
+@outer_sum_ns[60971, cuCtxSynchronize       ]: 151474829
+@outer_sum_ns[60813, cuCtxSynchronize       ]: 154954453
+
+
+
+
+
+
+EBPF_INTERVAL,2026-12-18T15:20:11+0800
+@call_count[60971, cuCtxSynchronize       ]: 1308
+@call_count[60813, cuCtxSynchronize       ]: 1309
+@call_count[60971, cuLaunchKernelEx       ]: 17000
+@call_count[60813, cuLaunchKernelEx       ]: 17009
+@call_count[60971, cuLaunchKernel         ]: 111164
+@call_count[60813, cuLaunchKernel         ]: 111224
+@sum_ns[60971, cuLaunchKernelEx       ]: 25739449
+@sum_ns[60813, cuLaunchKernelEx       ]: 25842480
+@sum_ns[60971, cuCtxSynchronize       ]: 149393371
+@sum_ns[60813, cuCtxSynchronize       ]: 152943996
+@sum_ns[60971, cuLaunchKernel         ]: 178616434
+@sum_ns[60813, cuLaunchKernel         ]: 181189608
+@latency_ns[60971, cuCtxSynchronize       ]: 
+[64K, 128K)         1299 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[128K, 256K)           9 |                                                    |
+
+@latency_ns[60813, cuCtxSynchronize       ]: 
+[64K, 128K)         1281 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[128K, 256K)          28 |@                                                   |
+
+@latency_ns[60971, cuLaunchKernelEx       ]: 
+[1K, 2K)           16930 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[2K, 4K)              23 |                                                    |
+[4K, 8K)              25 |                                                    |
+[8K, 16K)             10 |                                                    |
+[16K, 32K)            13 |                                                    |
+
+@latency_ns[60813, cuLaunchKernelEx       ]: 
+[1K, 2K)           16954 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[2K, 4K)              31 |                                                    |
+[4K, 8K)               8 |                                                    |
+[8K, 16K)              6 |                                                    |
+[16K, 32K)            11 |                                                    |
+
+@latency_ns[60971, cuLaunchKernel         ]: 
+[1K, 2K)          110586 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[2K, 4K)             127 |                                                    |
+[4K, 8K)             215 |                                                    |
+[8K, 16K)             97 |                                                    |
+[16K, 32K)           142 |                                                    |
+
+@latency_ns[60813, cuLaunchKernel         ]: 
+[1K, 2K)          110591 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[2K, 4K)             217 |                                                    |
+[4K, 8K)             161 |                                                    |
+[8K, 16K)            111 |                                                    |
+[16K, 32K)           150 |                                                    |
+
+@outer_count[60971, cuCtxSynchronize       ]: 1308
+@outer_count[60813, cuCtxSynchronize       ]: 1309
+@outer_sum_ns[60971, cuCtxSynchronize       ]: 149393371
+@outer_sum_ns[60813, cuCtxSynchronize       ]: 152943996
+
+
+
+
+
+
+EBPF_INTERVAL,2026-12-18T15:20:12+0800
+@call_count[60971, cuCtxSynchronize       ]: 1310
+@call_count[60813, cuCtxSynchronize       ]: 1311
+@call_count[60971, cuLaunchKernelEx       ]: 17019
+@call_count[60813, cuLaunchKernelEx       ]: 17034
+@call_count[60971, cuLaunchKernel         ]: 111296
+@call_count[60813, cuLaunchKernel         ]: 111373
+@sum_ns[60971, cuLaunchKernelEx       ]: 25699148
+@sum_ns[60813, cuLaunchKernelEx       ]: 25792459
+@sum_ns[60971, cuCtxSynchronize       ]: 148511671
+@sum_ns[60813, cuCtxSynchronize       ]: 155268333
+@sum_ns[60971, cuLaunchKernel         ]: 178765020
+@sum_ns[60813, cuLaunchKernel         ]: 180517450
+@latency_ns[60971, cuCtxSynchronize       ]: 
+[32K, 64K)             1 |                                                    |
+[64K, 128K)         1300 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[128K, 256K)           9 |                                                    |
+
+@latency_ns[60813, cuCtxSynchronize       ]: 
+[2K, 4K)               1 |                                                    |
+[4K, 8K)               0 |                                                    |
+[8K, 16K)              0 |                                                    |
+[16K, 32K)             0 |                                                    |
+[32K, 64K)             0 |                                                    |
+[64K, 128K)         1264 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[128K, 256K)          46 |@                                                   |
+
+@latency_ns[60971, cuLaunchKernelEx       ]: 
+[1K, 2K)           16958 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[2K, 4K)              20 |                                                    |
+[4K, 8K)              26 |                                                    |
+[8K, 16K)              2 |                                                    |
+[16K, 32K)            13 |                                                    |
+
+@latency_ns[60813, cuLaunchKernelEx       ]: 
+[1K, 2K)           16978 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[2K, 4K)              31 |                                                    |
+[4K, 8K)              12 |                                                    |
+[8K, 16K)              3 |                                                    |
+[16K, 32K)             9 |                                                    |
+
+@latency_ns[60971, cuLaunchKernel         ]: 
+[1K, 2K)          110738 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[2K, 4K)             120 |                                                    |
+[4K, 8K)             201 |                                                    |
+[8K, 16K)             81 |                                                    |
+[16K, 32K)           159 |                                                    |
+
+@latency_ns[60813, cuLaunchKernel         ]: 
+[1K, 2K)          110800 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[2K, 4K)             237 |                                                    |
+[4K, 8K)             116 |                                                    |
+[8K, 16K)             59 |                                                    |
+[16K, 32K)           163 |                                                    |
+[32K, 64K)             1 |                                                    |
+
+@outer_count[60971, cuCtxSynchronize       ]: 1310
+@outer_count[60813, cuCtxSynchronize       ]: 1311
+@outer_sum_ns[60971, cuCtxSynchronize       ]: 148511671
+@outer_sum_ns[60813, cuCtxSynchronize       ]: 155268333
+
+
+
+
+
+
+EBPF_INTERVAL,2026-12-18T15:20:13+0800
+@call_count[60971, cuCtxSynchronize       ]: 1311
+@call_count[60813, cuCtxSynchronize       ]: 1312
+@call_count[60971, cuLaunchKernelEx       ]: 17043
+@call_count[60813, cuLaunchKernelEx       ]: 17056
+@call_count[60971, cuLaunchKernel         ]: 111437
+@call_count[60813, cuLaunchKernel         ]: 111523
+@sum_ns[60813, cuLaunchKernelEx       ]: 25723133
+@sum_ns[60971, cuLaunchKernelEx       ]: 25845060
+@sum_ns[60971, cuCtxSynchronize       ]: 150497998
+@sum_ns[60813, cuCtxSynchronize       ]: 156927116
+@sum_ns[60971, cuLaunchKernel         ]: 176955661
+@sum_ns[60813, cuLaunchKernel         ]: 179135150
+@latency_ns[60971, cuCtxSynchronize       ]: 
+[64K, 128K)         1306 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[128K, 256K)           5 |                                                    |
+
+@latency_ns[60813, cuCtxSynchronize       ]: 
+[64K, 128K)         1279 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[128K, 256K)          33 |@                                                   |
+
+@latency_ns[60971, cuLaunchKernelEx       ]: 
+[1K, 2K)           16980 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[2K, 4K)              20 |                                                    |
+[4K, 8K)              25 |                                                    |
+[8K, 16K)              4 |                                                    |
+[16K, 32K)            15 |                                                    |
+
+@latency_ns[60813, cuLaunchKernelEx       ]: 
+[1K, 2K)           17010 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[2K, 4K)              39 |                                                    |
+[4K, 8K)               2 |                                                    |
+[8K, 16K)              1 |                                                    |
+[16K, 32K)             4 |                                                    |
+
+@latency_ns[60971, cuLaunchKernel         ]: 
+[1K, 2K)          111049 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[2K, 4K)              89 |                                                    |
+[4K, 8K)             181 |                                                    |
+[8K, 16K)             40 |                                                    |
+[16K, 32K)            81 |                                                    |
+
+@latency_ns[60813, cuLaunchKernel         ]: 
+[1K, 2K)          111110 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[2K, 4K)             216 |                                                    |
+[4K, 8K)              67 |                                                    |
+[8K, 16K)             40 |                                                    |
+[16K, 32K)            92 |                                                    |
+
+@outer_count[60971, cuCtxSynchronize       ]: 1311
+@outer_count[60813, cuCtxSynchronize       ]: 1312
+@outer_sum_ns[60971, cuCtxSynchronize       ]: 150497998
+@outer_sum_ns[60813, cuCtxSynchronize       ]: 156927116
+
+
+
+
+
+
+EBPF_INTERVAL,2026-12-18T15:20:14+0800
+@call_count[60813, cuCtxSynchronize       ]: 1304
+@call_count[60971, cuCtxSynchronize       ]: 1304
+@call_count[60971, cuLaunchKernelEx       ]: 16944
+@call_count[60813, cuLaunchKernelEx       ]: 16951
+@call_count[60971, cuLaunchKernel         ]: 110801
+@call_count[60813, cuLaunchKernel         ]: 110836
+@sum_ns[60971, cuLaunchKernelEx       ]: 25768396
+@sum_ns[60813, cuLaunchKernelEx       ]: 25891223
+@sum_ns[60971, cuCtxSynchronize       ]: 152110244
+@sum_ns[60813, cuCtxSynchronize       ]: 155905698
+@sum_ns[60971, cuLaunchKernel         ]: 178137292
+@sum_ns[60813, cuLaunchKernel         ]: 180613883
+@latency_ns[60971, cuCtxSynchronize       ]: 
+[64K, 128K)         1291 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[128K, 256K)          13 |                                                    |
+
+@latency_ns[60813, cuCtxSynchronize       ]: 
+[64K, 128K)         1263 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[128K, 256K)          41 |@                                                   |
+
+@latency_ns[60971, cuLaunchKernelEx       ]: 
+[1K, 2K)           16879 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[2K, 4K)              14 |                                                    |
+[4K, 8K)              27 |                                                    |
+[8K, 16K)             10 |                                                    |
+[16K, 32K)            15 |                                                    |
+
+@latency_ns[60813, cuLaunchKernelEx       ]: 
+[1K, 2K)           16896 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[2K, 4K)              28 |                                                    |
+[4K, 8K)               4 |                                                    |
+[8K, 16K)              9 |                                                    |
+[16K, 32K)            14 |                                                    |
+
+@latency_ns[60971, cuLaunchKernel         ]: 
+[1K, 2K)          110206 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[2K, 4K)             116 |                                                    |
+[4K, 8K)             222 |                                                    |
+[8K, 16K)            103 |                                                    |
+[16K, 32K)           155 |                                                    |
+
+@latency_ns[60813, cuLaunchKernel         ]: 
+[1K, 2K)          110199 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[2K, 4K)             223 |                                                    |
+[4K, 8K)             144 |                                                    |
+[8K, 16K)            101 |                                                    |
+[16K, 32K)           171 |                                                    |
+
+@outer_count[60971, cuCtxSynchronize       ]: 1304
+@outer_count[60813, cuCtxSynchronize       ]: 1304
+@outer_sum_ns[60971, cuCtxSynchronize       ]: 152110244
+@outer_sum_ns[60813, cuCtxSynchronize       ]: 155905698
+
+
+
+
+
+
+EBPF_INTERVAL,2026-12-18T15:20:15+0800
+@call_count[60813, cuCtxSynchronize       ]: 1306
+@call_count[60971, cuCtxSynchronize       ]: 1306
+@call_count[60971, cuLaunchKernelEx       ]: 16974
+@call_count[60813, cuLaunchKernelEx       ]: 16974
+@call_count[60813, cuLaunchKernel         ]: 110989
+@call_count[60971, cuLaunchKernel         ]: 110990
+@sum_ns[60971, cuLaunchKernelEx       ]: 25722148
+@sum_ns[60813, cuLaunchKernelEx       ]: 25832258
+@sum_ns[60971, cuCtxSynchronize       ]: 151453917
+@sum_ns[60813, cuCtxSynchronize       ]: 155145492
+@sum_ns[60971, cuLaunchKernel         ]: 178124402
+@sum_ns[60813, cuLaunchKernel         ]: 180430277
+@latency_ns[60971, cuCtxSynchronize       ]: 
+[64K, 128K)         1294 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[128K, 256K)          12 |                                                    |
+
+@latency_ns[60813, cuCtxSynchronize       ]: 
+[64K, 128K)         1272 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[128K, 256K)          34 |@                                                   |
+
+@latency_ns[60813, cuLaunchKernelEx       ]: 
+[1K, 2K)           16911 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[2K, 4K)              36 |                                                    |
+[4K, 8K)              12 |                                                    |
+[8K, 16K)              8 |                                                    |
+[16K, 32K)             7 |                                                    |
+
+@latency_ns[60971, cuLaunchKernelEx       ]: 
+[1K, 2K)           16912 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[2K, 4K)              15 |                                                    |
+[4K, 8K)              26 |                                                    |
+[8K, 16K)              6 |                                                    |
+[16K, 32K)            16 |                                                    |
+
+@latency_ns[60971, cuLaunchKernel         ]: 
+[1K, 2K)          110410 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[2K, 4K)              92 |                                                    |
+[4K, 8K)             254 |                                                    |
+[8K, 16K)             97 |                                                    |
+[16K, 32K)           139 |                                                    |
+
+@latency_ns[60813, cuLaunchKernel         ]: 
+[1K, 2K)          110358 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[2K, 4K)             225 |                                                    |
+[4K, 8K)             152 |                                                    |
+[8K, 16K)            112 |                                                    |
+[16K, 32K)           146 |                                                    |
+
+@outer_count[60971, cuCtxSynchronize       ]: 1306
+@outer_count[60813, cuCtxSynchronize       ]: 1306
+@outer_sum_ns[60971, cuCtxSynchronize       ]: 151453917
+@outer_sum_ns[60813, cuCtxSynchronize       ]: 155145492
+
+
+
+
+
+
+EBPF_INTERVAL,2026-12-18T15:20:16+0800
+@call_count[60971, cuCtxSynchronize       ]: 1307
+@call_count[60813, cuCtxSynchronize       ]: 1308
+@call_count[60813, cuLaunchKernelEx       ]: 16998
+@call_count[60971, cuLaunchKernelEx       ]: 17001
+@call_count[60813, cuLaunchKernel         ]: 111139
+@call_count[60971, cuLaunchKernel         ]: 111144
+@sum_ns[60971, cuLaunchKernelEx       ]: 25577341
+@sum_ns[60813, cuLaunchKernelEx       ]: 26037724
+@sum_ns[60971, cuCtxSynchronize       ]: 151742419
+@sum_ns[60813, cuCtxSynchronize       ]: 154864538
+@sum_ns[60971, cuLaunchKernel         ]: 177253478
+@sum_ns[60813, cuLaunchKernel         ]: 179670733
+@latency_ns[60971, cuCtxSynchronize       ]: 
+[64K, 128K)         1300 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[128K, 256K)           7 |                                                    |
+
+@latency_ns[60813, cuCtxSynchronize       ]: 
+[64K, 128K)         1271 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[128K, 256K)          37 |@                                                   |
+
+@latency_ns[60813, cuLaunchKernelEx       ]: 
+[1K, 2K)           16909 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[2K, 4K)              53 |                                                    |
+[4K, 8K)              13 |                                                    |
+[8K, 16K)             10 |                                                    |
+[16K, 32K)            12 |                                                    |
+
+@latency_ns[60971, cuLaunchKernelEx       ]: 
+[1K, 2K)           16937 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[2K, 4K)              22 |                                                    |
+[4K, 8K)              24 |                                                    |
+[8K, 16K)              7 |                                                    |
+[16K, 32K)            10 |                                                    |
+
+@latency_ns[60971, cuLaunchKernel         ]: 
+[1K, 2K)          110603 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[2K, 4K)              95 |                                                    |
+[4K, 8K)             234 |                                                    |
+[8K, 16K)             84 |                                                    |
+[16K, 32K)           125 |                                                    |
+
+@latency_ns[60813, cuLaunchKernel         ]: 
+[1K, 2K)          110615 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[2K, 4K)             214 |                                                    |
+[4K, 8K)             118 |                                                    |
+[8K, 16K)             75 |                                                    |
+[16K, 32K)           120 |                                                    |
+
+@outer_count[60971, cuCtxSynchronize       ]: 1307
+@outer_count[60813, cuCtxSynchronize       ]: 1308
+@outer_sum_ns[60971, cuCtxSynchronize       ]: 151742419
+@outer_sum_ns[60813, cuCtxSynchronize       ]: 154864538
+
+
+
+
+
+
+EBPF_INTERVAL,2026-12-18T15:20:17+0800
+@call_count[60813, cuCtxSynchronize       ]: 1308
+@call_count[60971, cuCtxSynchronize       ]: 1309
+@call_count[60971, cuLaunchKernelEx       ]: 17007
+@call_count[60813, cuLaunchKernelEx       ]: 17010
+@call_count[60813, cuLaunchKernel         ]: 111213
+@call_count[60971, cuLaunchKernel         ]: 111217
+@sum_ns[60971, cuLaunchKernelEx       ]: 25442729
+@sum_ns[60813, cuLaunchKernelEx       ]: 25893186
+@sum_ns[60971, cuCtxSynchronize       ]: 151431361
+@sum_ns[60813, cuCtxSynchronize       ]: 155253714
+@sum_ns[60971, cuLaunchKernel         ]: 177513852
+@sum_ns[60813, cuLaunchKernel         ]: 179665598
+@latency_ns[60971, cuCtxSynchronize       ]: 
+[64K, 128K)         1301 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[128K, 256K)           7 |                                                    |
+
+@latency_ns[60813, cuCtxSynchronize       ]: 
+[64K, 128K)         1266 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[128K, 256K)          42 |@                                                   |
+
+@latency_ns[60971, cuLaunchKernelEx       ]: 
+[1K, 2K)           16955 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[2K, 4K)              19 |                                                    |
+[4K, 8K)              20 |                                                    |
+[8K, 16K)             11 |                                                    |
+[16K, 32K)             3 |                                                    |
+
+@latency_ns[60813, cuLaunchKernelEx       ]: 
+[1K, 2K)           16948 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[2K, 4K)              37 |                                                    |
+[4K, 8K)               9 |                                                    |
+[8K, 16K)              9 |                                                    |
+[16K, 32K)             8 |                                                    |
+
+@latency_ns[60813, cuLaunchKernel         ]: 
+[1K, 2K)          110646 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[2K, 4K)             207 |                                                    |
+[4K, 8K)             159 |                                                    |
+[8K, 16K)            107 |                                                    |
+[16K, 32K)            98 |                                                    |
+
+@latency_ns[60971, cuLaunchKernel         ]: 
+[1K, 2K)          110634 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[2K, 4K)             134 |                                                    |
+[4K, 8K)             228 |                                                    |
+[8K, 16K)            122 |                                                    |
+[16K, 32K)           104 |                                                    |
+
+@outer_count[60971, cuCtxSynchronize       ]: 1308
+@outer_count[60813, cuCtxSynchronize       ]: 1308
+@outer_sum_ns[60971, cuCtxSynchronize       ]: 151431361
+@outer_sum_ns[60813, cuCtxSynchronize       ]: 155253714
+
+
+
+
+
+
+EBPF_INTERVAL,2026-12-18T15:20:18+0800
+@call_count[60813, cuCtxSynchronize       ]: 1310
+@call_count[60971, cuCtxSynchronize       ]: 1310
+@call_count[60813, cuLaunchKernelEx       ]: 17021
+@call_count[60971, cuLaunchKernelEx       ]: 17023
+@call_count[60971, cuLaunchKernel         ]: 111310
+@call_count[60813, cuLaunchKernel         ]: 111312
+@sum_ns[60971, cuLaunchKernelEx       ]: 25373715
+@sum_ns[60813, cuLaunchKernelEx       ]: 25884545
+@sum_ns[60971, cuCtxSynchronize       ]: 150355693
+@sum_ns[60813, cuCtxSynchronize       ]: 154657032
+@sum_ns[60971, cuLaunchKernel         ]: 177212902
+@sum_ns[60813, cuLaunchKernel         ]: 179637272
+@latency_ns[60971, cuCtxSynchronize       ]: 
+[64K, 128K)         1299 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[128K, 256K)          11 |                                                    |
+
+@latency_ns[60813, cuCtxSynchronize       ]: 
+[64K, 128K)         1279 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[128K, 256K)          31 |@                                                   |
+
+@latency_ns[60813, cuLaunchKernelEx       ]: 
+[1K, 2K)           16973 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[2K, 4K)              31 |                                                    |
+[4K, 8K)               3 |                                                    |
+[8K, 16K)              7 |                                                    |
+[16K, 32K)             8 |                                                    |
+
+@latency_ns[60971, cuLaunchKernelEx       ]: 
+[1K, 2K)           16975 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[2K, 4K)              19 |                                                    |
+[4K, 8K)              24 |                                                    |
+[8K, 16K)              1 |                                                    |
+[16K, 32K)             4 |                                                    |
+
+@latency_ns[60971, cuLaunchKernel         ]: 
+[1K, 2K)          110824 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[2K, 4K)             103 |                                                    |
+[4K, 8K)             206 |                                                    |
+[8K, 16K)             62 |                                                    |
+[16K, 32K)           119 |                                                    |
+
+@latency_ns[60813, cuLaunchKernel         ]: 
+[1K, 2K)          110806 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[2K, 4K)             237 |                                                    |
+[4K, 8K)              96 |                                                    |
+[8K, 16K)             57 |                                                    |
+[16K, 32K)           118 |                                                    |
+
+@outer_count[60971, cuCtxSynchronize       ]: 1310
+@outer_count[60813, cuCtxSynchronize       ]: 1310
+@outer_sum_ns[60971, cuCtxSynchronize       ]: 150355693
+@outer_sum_ns[60813, cuCtxSynchronize       ]: 154657032
+
+
+
+
+
+
+EBPF_INTERVAL,2026-12-18T15:20:19+0800
+@call_count[60813, cuCtxSynchronize       ]: 1309
+@call_count[60971, cuCtxSynchronize       ]: 1309
+@call_count[60813, cuLaunchKernelEx       ]: 17023
+@call_count[60971, cuLaunchKernelEx       ]: 17024
+@call_count[60813, cuLaunchKernel         ]: 111292
+@call_count[60971, cuLaunchKernel         ]: 111300
+@sum_ns[60971, cuLaunchKernelEx       ]: 25498411
+@sum_ns[60813, cuLaunchKernelEx       ]: 25758333
+@sum_ns[60971, cuCtxSynchronize       ]: 150537922
+@sum_ns[60813, cuCtxSynchronize       ]: 154425386
+@sum_ns[60971, cuLaunchKernel         ]: 176837948
+@sum_ns[60813, cuLaunchKernel         ]: 179386963
+@latency_ns[60971, cuCtxSynchronize       ]: 
+[64K, 128K)         1301 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[128K, 256K)           8 |                                                    |
+
+@latency_ns[60813, cuCtxSynchronize       ]: 
+[64K, 128K)         1269 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[128K, 256K)          40 |@                                                   |
+
+@latency_ns[60813, cuLaunchKernelEx       ]: 
+[1K, 2K)           16973 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[2K, 4K)              32 |                                                    |
+[4K, 8K)              11 |                                                    |
+[8K, 16K)              4 |                                                    |
+[16K, 32K)             2 |                                                    |
+
+@latency_ns[60971, cuLaunchKernelEx       ]: 
+[1K, 2K)           16970 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[2K, 4K)              22 |                                                    |
+[4K, 8K)              24 |                                                    |
+[8K, 16K)              5 |                                                    |
+[16K, 32K)             5 |                                                    |
+
+@latency_ns[60813, cuLaunchKernel         ]: 
+[1K, 2K)          110803 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[2K, 4K)             198 |                                                    |
+[4K, 8K)             117 |                                                    |
+[8K, 16K)             76 |                                                    |
+[16K, 32K)            96 |                                                    |
+
+@latency_ns[60971, cuLaunchKernel         ]: 
+[1K, 2K)          110871 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[2K, 4K)              89 |                                                    |
+[4K, 8K)             180 |                                                    |
+[8K, 16K)             62 |                                                    |
+[16K, 32K)           100 |                                                    |
+
+@outer_count[60971, cuCtxSynchronize       ]: 1309
+@outer_count[60813, cuCtxSynchronize       ]: 1310
+@outer_sum_ns[60971, cuCtxSynchronize       ]: 150537922
+@outer_sum_ns[60813, cuCtxSynchronize       ]: 154540545
+
+
+
+
+
+
+EBPF_INTERVAL,2026-12-18T15:20:20+0800
+@call_count[60813, cuCtxSynchronize       ]: 1308
+@call_count[60971, cuCtxSynchronize       ]: 1308
+@call_count[60971, cuLaunchKernelEx       ]: 17004
+@call_count[60813, cuLaunchKernelEx       ]: 17004
+@call_count[60971, cuLaunchKernel         ]: 111180
+@call_count[60813, cuLaunchKernel         ]: 111181
+@sum_ns[60971, cuLaunchKernelEx       ]: 25522305
+@sum_ns[60813, cuLaunchKernelEx       ]: 25986517
+@sum_ns[60971, cuCtxSynchronize       ]: 151417432
+@sum_ns[60813, cuCtxSynchronize       ]: 155073222
+@sum_ns[60971, cuLaunchKernel         ]: 177196342
+@sum_ns[60813, cuLaunchKernel         ]: 179532761
+@latency_ns[60971, cuCtxSynchronize       ]: 
+[64K, 128K)         1300 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[128K, 256K)           8 |                                                    |
+
+@latency_ns[60813, cuCtxSynchronize       ]: 
+[64K, 128K)         1276 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[128K, 256K)          32 |@                                                   |
+
+@latency_ns[60971, cuLaunchKernelEx       ]: 
+[1K, 2K)           16948 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[2K, 4K)              20 |                                                    |
+[4K, 8K)              22 |                                                    |
+[8K, 16K)              5 |                                                    |
+[16K, 32K)             9 |                                                    |
+
+@latency_ns[60813, cuLaunchKernelEx       ]: 
+[1K, 2K)           16935 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[2K, 4K)              42 |                                                    |
+[4K, 8K)              11 |                                                    |
+[8K, 16K)              2 |                                                    |
+[16K, 32K)            14 |                                                    |
+
+@latency_ns[60971, cuLaunchKernel         ]: 
+[1K, 2K)          110710 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[2K, 4K)              96 |                                                    |
+[4K, 8K)             191 |                                                    |
+[8K, 16K)             46 |                                                    |
+[16K, 32K)           137 |                                                    |
+
+@latency_ns[60813, cuLaunchKernel         ]: 
+[1K, 2K)          110710 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[2K, 4K)             188 |                                                    |
+[4K, 8K)             103 |                                                    |
+[8K, 16K)             53 |                                                    |
+[16K, 32K)           130 |                                                    |
+
+@outer_count[60813, cuCtxSynchronize       ]: 1308
+@outer_count[60971, cuCtxSynchronize       ]: 1309
+@outer_sum_ns[60971, cuCtxSynchronize       ]: 151528711
+@outer_sum_ns[60813, cuCtxSynchronize       ]: 155073222
+
+
+
+
+
+
+EBPF_INTERVAL,2026-12-18T15:20:21+0800
+@call_count[60813, cuCtxSynchronize       ]: 1305
+@call_count[60971, cuCtxSynchronize       ]: 1305
+@call_count[60971, cuLaunchKernelEx       ]: 16970
+@call_count[60813, cuLaunchKernelEx       ]: 16973
+@call_count[60813, cuLaunchKernel         ]: 110963
+@call_count[60971, cuLaunchKernel         ]: 110965
+@sum_ns[60971, cuLaunchKernelEx       ]: 25529805
+@sum_ns[60813, cuLaunchKernelEx       ]: 25731611
+@sum_ns[60971, cuCtxSynchronize       ]: 153246676
+@sum_ns[60813, cuCtxSynchronize       ]: 156215626
+@sum_ns[60971, cuLaunchKernel         ]: 177119020
+@sum_ns[60813, cuLaunchKernel         ]: 179551240
+@latency_ns[60971, cuCtxSynchronize       ]: 
+[64K, 128K)         1297 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[128K, 256K)           8 |                                                    |
+
+@latency_ns[60813, cuCtxSynchronize       ]: 
+[64K, 128K)         1261 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[128K, 256K)          44 |@                                                   |
+
+@latency_ns[60971, cuLaunchKernelEx       ]: 
+[1K, 2K)           16916 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[2K, 4K)              17 |                                                    |
+[4K, 8K)              22 |                                                    |
+[8K, 16K)              5 |                                                    |
+[16K, 32K)            11 |                                                    |
+
+@latency_ns[60813, cuLaunchKernelEx       ]: 
+[1K, 2K)           16925 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[2K, 4K)              33 |                                                    |
+[4K, 8K)               5 |                                                    |
+[8K, 16K)              4 |                                                    |
+[16K, 32K)             7 |                                                    |
+
+@latency_ns[60971, cuLaunchKernel         ]: 
+[1K, 2K)          110478 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[2K, 4K)              96 |                                                    |
+[4K, 8K)             192 |                                                    |
+[8K, 16K)             53 |                                                    |
+[16K, 32K)           147 |                                                    |
+
+@latency_ns[60813, cuLaunchKernel         ]: 
+[1K, 2K)          110488 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[2K, 4K)             171 |                                                    |
+[4K, 8K)             100 |                                                    |
+[8K, 16K)             55 |                                                    |
+[16K, 32K)           153 |                                                    |
+
+@outer_count[60971, cuCtxSynchronize       ]: 1305
+@outer_count[60813, cuCtxSynchronize       ]: 1305
+@outer_sum_ns[60971, cuCtxSynchronize       ]: 153246676
+@outer_sum_ns[60813, cuCtxSynchronize       ]: 156215626
+
+
+
+
+
+
+EBPF_INTERVAL,2026-12-18T15:20:22+0800
+@call_count[60813, cuCtxSynchronize       ]: 1020
+@call_count[60971, cuCtxSynchronize       ]: 1020
+@call_count[60813, cuLaunchKernelEx       ]: 13247
+@call_count[60971, cuLaunchKernelEx       ]: 13251
+@call_count[60813, cuLaunchKernel         ]: 86616
+@call_count[60971, cuLaunchKernel         ]: 86636
+@sum_ns[60971, cuLaunchKernelEx       ]: 20125270
+@sum_ns[60813, cuLaunchKernelEx       ]: 20173976
+@sum_ns[60971, cuCtxSynchronize       ]: 120226244
+@sum_ns[60813, cuCtxSynchronize       ]: 122729901
+@sum_ns[60971, cuLaunchKernel         ]: 139108124
+@sum_ns[60813, cuLaunchKernel         ]: 140812084
+@latency_ns[60971, cuCtxSynchronize       ]: 
+[32K, 64K)             1 |                                                    |
+[64K, 128K)         1009 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[128K, 256K)          10 |                                                    |
+
+@latency_ns[60813, cuCtxSynchronize       ]: 
+[64K, 128K)          987 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[128K, 256K)          33 |@                                                   |
+
+@latency_ns[60813, cuLaunchKernelEx       ]: 
+[1K, 2K)           13201 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[2K, 4K)              27 |                                                    |
+[4K, 8K)               7 |                                                    |
+[8K, 16K)              2 |                                                    |
+[16K, 32K)            10 |                                                    |
+
+@latency_ns[60971, cuLaunchKernelEx       ]: 
+[1K, 2K)           13199 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[2K, 4K)              15 |                                                    |
+[4K, 8K)              17 |                                                    |
+[8K, 16K)              3 |                                                    |
+[16K, 32K)            17 |                                                    |
+
+@latency_ns[60813, cuLaunchKernel         ]: 
+[1K, 2K)           86178 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[2K, 4K)             151 |                                                    |
+[4K, 8K)              93 |                                                    |
+[8K, 16K)             40 |                                                    |
+[16K, 32K)           153 |                                                    |
+
+@latency_ns[60971, cuLaunchKernel         ]: 
+[1K, 2K)           86192 |@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@|
+[2K, 4K)              88 |                                                    |
+[4K, 8K)             163 |                                                    |
+[8K, 16K)             49 |                                                    |
+[16K, 32K)           142 |                                                    |
+
+@outer_count[60971, cuCtxSynchronize       ]: 1020
+@outer_count[60813, cuCtxSynchronize       ]: 1020
+@outer_sum_ns[60971, cuCtxSynchronize       ]: 120226244
+@outer_sum_ns[60813, cuCtxSynchronize       ]: 122729901
+
+
+
+
+
+
+EBPF_INTERVAL,2026-12-18T15:20:23+0800
+
+
+
+
+
+
+
+
+
+
+
+EBPF_INTERVAL,2026-12-18T15:20:24+0800
+
+
+
+
+
+
+
+
+
+
+
+EBPF_INTERVAL,2026-12-18T15:20:25+0800
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

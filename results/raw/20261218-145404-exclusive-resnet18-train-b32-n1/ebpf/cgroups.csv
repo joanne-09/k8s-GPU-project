@@ -1,0 +1,2 @@
+pod_name,pod_index,container_id,cgroup_id,cgroup_path,recorded_at_utc
+gpu-bench-1,1,e1656d186f18c62159bf049af443f32a8ea7667efab9bd41adebfb429238b959,45329,/sys/fs/cgroup/kubepods.slice/kubepods-besteffort.slice/kubepods-besteffort-pod78256db2_6c02_4bd8_8a13_d84ac5da3148.slice/cri-containerd-e1656d186f18c62159bf049af443f32a8ea7667efab9bd41adebfb429238b959.scope,2026-12-18T06:54:06Z

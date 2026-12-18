@@ -1,0 +1,99 @@
+===== 0. preconditions
+54572f7 Document eBPF workflow and validation status
+===== 1. symbol probe
+function,category,available,enabled
+cuCtxSynchronize,sync,1,1
+cuStreamSynchronize,sync,1,1
+cuEventSynchronize,sync,1,1
+cuLaunchKernel,launch,1,1
+cuLaunchKernel_ptsz,launch,1,1
+cuLaunchKernelEx,launch,1,1
+cuMemAlloc_v2,memory,1,1
+cuMemFree_v2,memory,1,1
+Saved symbol inventory in /home/shlin/Desktop/k8s-GPU-project/results/ebpf/20261218-135650-symbol-probe
+===== 2. smoke trace (time-slicing, 2 pods)
+namespace/nvidia-device-plugin configured
+configmap/gpu-sharing-config unchanged
+node/rtx4080-super labeled
+label "nvidia.com/mps.capable" not found.
+node/rtx4080-super not labeled
+daemonset.apps/nvdp restarted
+Waiting for daemon set "nvdp" rollout to finish: 0 out of 1 new pods have been updated...
+Waiting for daemon set "nvdp" rollout to finish: 0 out of 1 new pods have been updated...
+Waiting for daemon set "nvdp" rollout to finish: 0 of 1 updated pods are available...
+daemon set "nvdp" successfully rolled out
+GPU allocation count PASS: 4. Run CUDA smoke test; this alone does not prove MPS execution.
+Tracing smoke to results/ebpf/20261218-135701-smoke (scope=all, pid=26721)
+Processed 33 intervals for 2 cgroups in results/ebpf/20261218-135701-smoke
+Stopped tracing; raw and processed outputs are in results/ebpf/20261218-135701-smoke
+===== 3. memlimit trace (time-slicing, 1 pod)
+Tracing memlimit to results/ebpf/20261218-135736-memlimit (scope=all, pid=28386)
+Processed 3 intervals for 1 cgroups in results/ebpf/20261218-135736-memlimit
+Stopped tracing; raw and processed outputs are in results/ebpf/20261218-135736-memlimit
+===== 4. resnet18 b1 trace (exclusive, 1 pod)
+namespace/nvidia-device-plugin configured
+configmap/gpu-sharing-config unchanged
+node/rtx4080-super labeled
+label "nvidia.com/mps.capable" not found.
+node/rtx4080-super not labeled
+daemonset.apps/nvdp restarted
+Waiting for daemon set "nvdp" rollout to finish: 0 out of 1 new pods have been updated...
+Waiting for daemon set "nvdp" rollout to finish: 0 out of 1 new pods have been updated...
+Waiting for daemon set "nvdp" rollout to finish: 0 of 1 updated pods are available...
+daemon set "nvdp" successfully rolled out
+GPU allocation count PASS: 1. Run CUDA smoke test; this alone does not prove MPS execution.
+Started 1 Pod(s): exclusive-resnet18-infer-b1-n1, measuring from 13:58:20 for 30s
+Tracing exclusive-resnet18-infer-b1-n1 to /home/shlin/Desktop/k8s-GPU-project/results/raw/20261218-135750-exclusive-resnet18-infer-b1-n1/ebpf (scope=all, pid=31188)
+Processed 62 intervals for 1 cgroups in /home/shlin/Desktop/k8s-GPU-project/results/raw/20261218-135750-exclusive-resnet18-infer-b1-n1/ebpf
+Stopped tracing; raw and processed outputs are in /home/shlin/Desktop/k8s-GPU-project/results/raw/20261218-135750-exclusive-resnet18-infer-b1-n1/ebpf
+Appended 1 row(s) to results/bench-ebpf-validate-b1.csv; raw logs in /home/shlin/Desktop/k8s-GPU-project/results/raw/20261218-135750-exclusive-resnet18-infer-b1-n1
+===== REPORT
+--- symbols
+function,category,available,enabled
+cuCtxSynchronize,sync,1,1
+cuStreamSynchronize,sync,1,1
+cuEventSynchronize,sync,1,1
+cuLaunchKernel,launch,1,1
+cuLaunchKernel_ptsz,launch,1,1
+cuLaunchKernelEx,launch,1,1
+cuMemAlloc_v2,memory,1,1
+cuMemFree_v2,memory,1,1
+--- smoke summary (expect 300 launches per pod)
+probe_scope,pod_name,pod_index,cgroup_id,function,count,sum_ns,avg_ns,p50_ns,p99_ns,outer_count,outer_sum_ns,nested_count,alloc_count,alloc_success_count,requested_bytes,allocated_bytes,free_count
+all,gpu-smoke-1,1,15833,cuCtxSynchronize,298,15717895,52744.614,65536,131072,299,15766306,0,0,0,0,0,0
+all,gpu-smoke-1,1,15833,cuEventSynchronize,0,0,,,,0,0,0,0,0,0,0,0
+all,gpu-smoke-1,1,15833,cuLaunchKernel,298,11619095,38990.252,65536,131072,0,0,0,0,0,0,0,0
+all,gpu-smoke-1,1,15833,cuLaunchKernelEx,0,0,,,,0,0,0,0,0,0,0,0
+all,gpu-smoke-1,1,15833,cuLaunchKernel_ptsz,0,0,,,,0,0,0,0,0,0,0,0
+all,gpu-smoke-1,1,15833,cuMemAlloc_v2,0,0,,,,0,0,0,0,0,0,0,0
+all,gpu-smoke-1,1,15833,cuMemFree_v2,1,0,,,,0,0,0,0,0,0,0,1
+all,gpu-smoke-1,1,15833,cuStreamSynchronize,0,0,,,,0,0,0,0,0,0,0,0
+all,gpu-smoke-2,2,15991,cuCtxSynchronize,299,15548102,52000.341,65536,131072,299,15548102,0,0,0,0,0,0
+all,gpu-smoke-2,2,15991,cuEventSynchronize,0,0,,,,0,0,0,0,0,0,0,0
+all,gpu-smoke-2,2,15991,cuLaunchKernel,299,11732591,39239.435,65536,131072,0,0,0,0,0,0,0,0
+all,gpu-smoke-2,2,15991,cuLaunchKernelEx,0,0,,,,0,0,0,0,0,0,0,0
+all,gpu-smoke-2,2,15991,cuLaunchKernel_ptsz,0,0,,,,0,0,0,0,0,0,0,0
+all,gpu-smoke-2,2,15991,cuMemAlloc_v2,0,0,,,,0,0,0,0,0,0,0,0
+all,gpu-smoke-2,2,15991,cuMemFree_v2,1,0,,,,0,0,0,0,0,0,0,1
+all,gpu-smoke-2,2,15991,cuStreamSynchronize,0,0,,,,0,0,0,0,0,0,0,0
+--- memlimit summary vs pod log
+probe_scope,pod_name,pod_index,cgroup_id,function,count,sum_ns,avg_ns,p50_ns,p99_ns,outer_count,outer_sum_ns,nested_count,alloc_count,alloc_success_count,requested_bytes,allocated_bytes,free_count
+all,gpu-smoke-1,1,16228,cuCtxSynchronize,0,0,,,,0,0,0,0,0,0,0,0
+all,gpu-smoke-1,1,16228,cuEventSynchronize,0,0,,,,0,0,0,0,0,0,0,0
+all,gpu-smoke-1,1,16228,cuLaunchKernel,0,0,,,,0,0,0,0,0,0,0,0
+all,gpu-smoke-1,1,16228,cuLaunchKernelEx,0,0,,,,0,0,0,0,0,0,0,0
+all,gpu-smoke-1,1,16228,cuLaunchKernel_ptsz,0,0,,,,0,0,0,0,0,0,0,0
+all,gpu-smoke-1,1,16228,cuMemAlloc_v2,62,0,,,,0,0,0,62,61,16642998272,16374562816,0
+all,gpu-smoke-1,1,16228,cuMemFree_v2,61,0,,,,0,0,0,0,0,0,0,61
+all,gpu-smoke-1,1,16228,cuStreamSynchronize,0,0,,,,0,0,0,0,0,0,0,0
+MEMLIMIT allocated=15616 MiB in 61 chunks
+--- resnet18 pod-summary
+probe_scope,pod_name,pod_index,cgroup_id,elapsed_s,sync_count,sync_avg_ns,sync_p50_ns,sync_p99_ns,sync_api_sum_ns,sync_nested_count,sync_total_ns,sync_wait_ratio,launch_count,launch_rate_per_s,alloc_count,alloc_success_count,alloc_requested_bytes,allocated_bytes,free_count
+all,gpu-bench-1,1,16860,30.0,45911,1863.343,2048,8192,85547925,0,85553346,0.002852,4499590,149986.333,0,0,0,0,0
+--- resnet18 bench row
+mechanism,n_workloads,workload,throughput,p50_ms,p99_ms,pod_index,batch_size,iterations,measured_s,started_at,finished_at,peak_mem_mib,late_start
+exclusive,1,resnet18-infer,1554.1,0.64,0.689,1,1,46623,30.0,2026-12-18T05:58:20.000+00:00,2026-12-18T05:58:50.000+00:00,63,0
+--- leftover bpftrace
+none
+===== VALIDATE DONE
+===== EXIT CODE 0

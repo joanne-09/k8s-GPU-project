@@ -1,0 +1,1 @@
+mps-r2-resnet18-train-b32-n2

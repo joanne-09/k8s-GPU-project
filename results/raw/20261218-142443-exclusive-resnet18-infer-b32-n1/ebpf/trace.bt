@@ -1,0 +1,221 @@
+BEGIN
+{
+  printf("EBPF_START,%s\n", strftime("%Y-%m-%dT%H:%M:%S%z", nsecs));
+}
+uprobe:/usr/lib/x86_64-linux-gnu/libcuda.so.580.196.07:cuCtxSynchronize
+{
+  @start_ns[tid, "cuCtxSynchronize       "] = nsecs;
+  @start_cgroup[tid, "cuCtxSynchronize       "] = cgroup;
+  if (@sync_depth[tid] > 0) {
+    @nested_start[tid, "cuCtxSynchronize       "] = 1;
+    @nested_count[cgroup, "cuCtxSynchronize       "] = count();
+  } else {
+    @nested_start[tid, "cuCtxSynchronize       "] = 0;
+  }
+  @sync_depth[tid] = @sync_depth[tid] + 1;
+}
+uretprobe:/usr/lib/x86_64-linux-gnu/libcuda.so.580.196.07:cuCtxSynchronize
+{
+  if (@start_ns[tid, "cuCtxSynchronize       "]) {
+    $duration = nsecs - @start_ns[tid, "cuCtxSynchronize       "];
+    $cg = @start_cgroup[tid, "cuCtxSynchronize       "];
+    @call_count[$cg, "cuCtxSynchronize       "] = count();
+    @sum_ns[$cg, "cuCtxSynchronize       "] = sum($duration);
+    @latency_ns[$cg, "cuCtxSynchronize       "] = hist($duration);
+    if (!@nested_start[tid, "cuCtxSynchronize       "]) {
+      @outer_count[$cg, "cuCtxSynchronize       "] = count();
+      @outer_sum_ns[$cg, "cuCtxSynchronize       "] = sum($duration);
+    }
+    if (@sync_depth[tid] > 1) {
+      @sync_depth[tid] = @sync_depth[tid] - 1;
+    } else {
+      delete(@sync_depth[tid]);
+    }
+    delete(@start_ns[tid, "cuCtxSynchronize       "]);
+    delete(@start_cgroup[tid, "cuCtxSynchronize       "]);
+    delete(@nested_start[tid, "cuCtxSynchronize       "]);
+  }
+}
+uprobe:/usr/lib/x86_64-linux-gnu/libcuda.so.580.196.07:cuStreamSynchronize
+{
+  @start_ns[tid, "cuStreamSynchronize    "] = nsecs;
+  @start_cgroup[tid, "cuStreamSynchronize    "] = cgroup;
+  if (@sync_depth[tid] > 0) {
+    @nested_start[tid, "cuStreamSynchronize    "] = 1;
+    @nested_count[cgroup, "cuStreamSynchronize    "] = count();
+  } else {
+    @nested_start[tid, "cuStreamSynchronize    "] = 0;
+  }
+  @sync_depth[tid] = @sync_depth[tid] + 1;
+}
+uretprobe:/usr/lib/x86_64-linux-gnu/libcuda.so.580.196.07:cuStreamSynchronize
+{
+  if (@start_ns[tid, "cuStreamSynchronize    "]) {
+    $duration = nsecs - @start_ns[tid, "cuStreamSynchronize    "];
+    $cg = @start_cgroup[tid, "cuStreamSynchronize    "];
+    @call_count[$cg, "cuStreamSynchronize    "] = count();
+    @sum_ns[$cg, "cuStreamSynchronize    "] = sum($duration);
+    @latency_ns[$cg, "cuStreamSynchronize    "] = hist($duration);
+    if (!@nested_start[tid, "cuStreamSynchronize    "]) {
+      @outer_count[$cg, "cuStreamSynchronize    "] = count();
+      @outer_sum_ns[$cg, "cuStreamSynchronize    "] = sum($duration);
+    }
+    if (@sync_depth[tid] > 1) {
+      @sync_depth[tid] = @sync_depth[tid] - 1;
+    } else {
+      delete(@sync_depth[tid]);
+    }
+    delete(@start_ns[tid, "cuStreamSynchronize    "]);
+    delete(@start_cgroup[tid, "cuStreamSynchronize    "]);
+    delete(@nested_start[tid, "cuStreamSynchronize    "]);
+  }
+}
+uprobe:/usr/lib/x86_64-linux-gnu/libcuda.so.580.196.07:cuEventSynchronize
+{
+  @start_ns[tid, "cuEventSynchronize     "] = nsecs;
+  @start_cgroup[tid, "cuEventSynchronize     "] = cgroup;
+  if (@sync_depth[tid] > 0) {
+    @nested_start[tid, "cuEventSynchronize     "] = 1;
+    @nested_count[cgroup, "cuEventSynchronize     "] = count();
+  } else {
+    @nested_start[tid, "cuEventSynchronize     "] = 0;
+  }
+  @sync_depth[tid] = @sync_depth[tid] + 1;
+}
+uretprobe:/usr/lib/x86_64-linux-gnu/libcuda.so.580.196.07:cuEventSynchronize
+{
+  if (@start_ns[tid, "cuEventSynchronize     "]) {
+    $duration = nsecs - @start_ns[tid, "cuEventSynchronize     "];
+    $cg = @start_cgroup[tid, "cuEventSynchronize     "];
+    @call_count[$cg, "cuEventSynchronize     "] = count();
+    @sum_ns[$cg, "cuEventSynchronize     "] = sum($duration);
+    @latency_ns[$cg, "cuEventSynchronize     "] = hist($duration);
+    if (!@nested_start[tid, "cuEventSynchronize     "]) {
+      @outer_count[$cg, "cuEventSynchronize     "] = count();
+      @outer_sum_ns[$cg, "cuEventSynchronize     "] = sum($duration);
+    }
+    if (@sync_depth[tid] > 1) {
+      @sync_depth[tid] = @sync_depth[tid] - 1;
+    } else {
+      delete(@sync_depth[tid]);
+    }
+    delete(@start_ns[tid, "cuEventSynchronize     "]);
+    delete(@start_cgroup[tid, "cuEventSynchronize     "]);
+    delete(@nested_start[tid, "cuEventSynchronize     "]);
+  }
+}
+uprobe:/usr/lib/x86_64-linux-gnu/libcuda.so.580.196.07:cuLaunchKernel
+{
+  @start_ns[tid, "cuLaunchKernel         "] = nsecs;
+  @start_cgroup[tid, "cuLaunchKernel         "] = cgroup;
+}
+uretprobe:/usr/lib/x86_64-linux-gnu/libcuda.so.580.196.07:cuLaunchKernel
+{
+  if (@start_ns[tid, "cuLaunchKernel         "]) {
+    $duration = nsecs - @start_ns[tid, "cuLaunchKernel         "];
+    $cg = @start_cgroup[tid, "cuLaunchKernel         "];
+    @call_count[$cg, "cuLaunchKernel         "] = count();
+    @sum_ns[$cg, "cuLaunchKernel         "] = sum($duration);
+    @latency_ns[$cg, "cuLaunchKernel         "] = hist($duration);
+    delete(@start_ns[tid, "cuLaunchKernel         "]);
+    delete(@start_cgroup[tid, "cuLaunchKernel         "]);
+  }
+}
+uprobe:/usr/lib/x86_64-linux-gnu/libcuda.so.580.196.07:cuLaunchKernel_ptsz
+{
+  @start_ns[tid, "cuLaunchKernel_ptsz    "] = nsecs;
+  @start_cgroup[tid, "cuLaunchKernel_ptsz    "] = cgroup;
+}
+uretprobe:/usr/lib/x86_64-linux-gnu/libcuda.so.580.196.07:cuLaunchKernel_ptsz
+{
+  if (@start_ns[tid, "cuLaunchKernel_ptsz    "]) {
+    $duration = nsecs - @start_ns[tid, "cuLaunchKernel_ptsz    "];
+    $cg = @start_cgroup[tid, "cuLaunchKernel_ptsz    "];
+    @call_count[$cg, "cuLaunchKernel_ptsz    "] = count();
+    @sum_ns[$cg, "cuLaunchKernel_ptsz    "] = sum($duration);
+    @latency_ns[$cg, "cuLaunchKernel_ptsz    "] = hist($duration);
+    delete(@start_ns[tid, "cuLaunchKernel_ptsz    "]);
+    delete(@start_cgroup[tid, "cuLaunchKernel_ptsz    "]);
+  }
+}
+uprobe:/usr/lib/x86_64-linux-gnu/libcuda.so.580.196.07:cuLaunchKernelEx
+{
+  @start_ns[tid, "cuLaunchKernelEx       "] = nsecs;
+  @start_cgroup[tid, "cuLaunchKernelEx       "] = cgroup;
+}
+uretprobe:/usr/lib/x86_64-linux-gnu/libcuda.so.580.196.07:cuLaunchKernelEx
+{
+  if (@start_ns[tid, "cuLaunchKernelEx       "]) {
+    $duration = nsecs - @start_ns[tid, "cuLaunchKernelEx       "];
+    $cg = @start_cgroup[tid, "cuLaunchKernelEx       "];
+    @call_count[$cg, "cuLaunchKernelEx       "] = count();
+    @sum_ns[$cg, "cuLaunchKernelEx       "] = sum($duration);
+    @latency_ns[$cg, "cuLaunchKernelEx       "] = hist($duration);
+    delete(@start_ns[tid, "cuLaunchKernelEx       "]);
+    delete(@start_cgroup[tid, "cuLaunchKernelEx       "]);
+  }
+}
+uprobe:/usr/lib/x86_64-linux-gnu/libcuda.so.580.196.07:cuMemAlloc_v2
+{
+  @alloc_start_bytes[tid] = arg1;
+  @alloc_start_cgroup[tid] = cgroup;
+  @alloc_count[cgroup, "cuMemAlloc_v2          "] = count();
+  @alloc_requested_bytes[cgroup, "cuMemAlloc_v2          "] = sum(arg1);
+}
+uretprobe:/usr/lib/x86_64-linux-gnu/libcuda.so.580.196.07:cuMemAlloc_v2
+{
+  if (@alloc_start_bytes[tid]) {
+    if (retval == 0) {
+      $cg = @alloc_start_cgroup[tid];
+      @alloc_success_count[$cg, "cuMemAlloc_v2          "] = count();
+      @alloc_bytes[$cg, "cuMemAlloc_v2          "] = sum(@alloc_start_bytes[tid]);
+    }
+    delete(@alloc_start_bytes[tid]);
+    delete(@alloc_start_cgroup[tid]);
+  }
+}
+uprobe:/usr/lib/x86_64-linux-gnu/libcuda.so.580.196.07:cuMemFree_v2
+{
+  @free_count[cgroup, "cuMemFree_v2           "] = count();
+}
+interval:s:1
+{
+  printf("EBPF_INTERVAL,%s\n", strftime("%Y-%m-%dT%H:%M:%S%z", nsecs));
+  print(@call_count);
+  print(@sum_ns);
+  print(@latency_ns);
+  print(@outer_count);
+  print(@outer_sum_ns);
+  print(@nested_count);
+  print(@alloc_count);
+  print(@alloc_success_count);
+  print(@alloc_requested_bytes);
+  print(@alloc_bytes);
+  print(@free_count);
+  clear(@call_count);
+  clear(@sum_ns);
+  clear(@latency_ns);
+  clear(@outer_count);
+  clear(@outer_sum_ns);
+  clear(@nested_count);
+  clear(@alloc_count);
+  clear(@alloc_success_count);
+  clear(@alloc_requested_bytes);
+  clear(@alloc_bytes);
+  clear(@free_count);
+}
+END
+{
+  printf("EBPF_INTERVAL,%s\n", strftime("%Y-%m-%dT%H:%M:%S%z", nsecs));
+  print(@call_count);
+  print(@sum_ns);
+  print(@latency_ns);
+  print(@outer_count);
+  print(@outer_sum_ns);
+  print(@nested_count);
+  print(@alloc_count);
+  print(@alloc_success_count);
+  print(@alloc_requested_bytes);
+  print(@alloc_bytes);
+  print(@free_count);
+}

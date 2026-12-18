@@ -1,0 +1,45 @@
+2026-12-17T18:19:58+08:00
+PRETTY_NAME="Ubuntu 24.04.5 LTS"
+NAME="Ubuntu"
+VERSION_ID="24.04"
+VERSION="24.04.5 LTS (Noble Numbat)"
+VERSION_CODENAME=noble
+ID=ubuntu
+ID_LIKE=debian
+HOME_URL="https://www.ubuntu.com/"
+SUPPORT_URL="https://help.ubuntu.com/"
+BUG_REPORT_URL="https://bugs.launchpad.net/ubuntu/"
+PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-policy"
+UBUNTU_CODENAME=noble
+LOGO=ubuntu-logo
+Linux rtx4080-super 6.8.0-155-generic #155-Ubuntu SMP PREEMPT_DYNAMIC Wed Dec  2 12:32:28 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+uid=1000(shlin) gid=1000(shlin) groups=1000(shlin),27(sudo),100(users)
+Filesystem                         Size  Used Avail Use% Mounted on
+/dev/mapper/ubuntu--vg-ubuntu--lv  787G  108G  647G  15% /
+               total        used        free      shared  buff/cache   available
+Mem:            62Gi       3.8Gi        52Gi       185Mi       6.8Gi        58Gi
+Swap:          8.0Gi          0B       8.0Gi
+Thu Dec 17 18:19:58 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 580.196.07             Driver Version: 580.196.07     CUDA Version: 13.0     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA GeForce RTX 4080 ...    Off |   00000000:01:00.0 Off |                  N/A |
+|  0%   37C    P2             38W /  320W |     618MiB /  16376MiB |      1%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|    0   N/A  N/A           90761      G   /usr/bin/gnome-shell                      3MiB |
+|    0   N/A  N/A          173025      G   /usr/bin/gnome-shell                    181MiB |
+|    0   N/A  N/A          173363    C+G   ...c/gnome-remote-desktop-daemon        378MiB |
+|    0   N/A  N/A          173490      G   /usr/bin/Xwayland                         6MiB |
++-----------------------------------------------------------------------------------------+
+PREFLIGHT PASS (does not prove container or Kubernetes GPU support).

@@ -1,0 +1,3 @@
+# torch 2.10.0+cu128, cuda 12.8, cudnn 91002, NVIDIA GeForce RTX 4080 SUPER, workload=hog
+RESULT_HEADER,mechanism,n_workloads,workload,throughput,p50_ms,p99_ms,pod_index,batch_size,iterations,measured_s,started_at,finished_at,peak_mem_mib,late_start
+RESULT_CSV,mps-r2,2,hog,135.96,7.486,7.727,1,0,5439,40.005,2026-12-17T14:50:37.000+00:00,2026-12-17T14:51:17.005+00:00,200,0

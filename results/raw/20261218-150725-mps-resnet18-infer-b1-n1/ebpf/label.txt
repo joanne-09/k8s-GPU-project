@@ -1,0 +1,1 @@
+mps-resnet18-infer-b1-n1

@@ -1,0 +1,45 @@
+[2026-12-17 11:36:06.081 Other    78] Startup
+[2026-12-17 11:36:06.081 Other    78] Connecting to control daemon on socket: /mps/nvidia.com/gpu/pipe/control
+[2026-12-17 11:36:06.081 Other    78] Initializing server process
+[2026-12-17 11:36:06.088 Server    78] Creating server context on device 0 (NVIDIA GeForce RTX 4080 SUPER)
+[2026-12-17 11:36:06.118 Server    78] Created anonymous shared memory region mps.shm.0.78
+[2026-12-17 11:36:06.118 Server    78] CUDA MPS Server for Linux/Unix. Binary version: 13000
+[2026-12-17 11:36:06.118 Server    78] Display Driver version: 580
+[2026-12-17 11:36:06.118 Server    78] Active Threads Percentage set to 50.0
+[2026-12-17 11:36:06.118 Server    78] Device pinned memory limit for device 0 set to 0x1ffc00000 bytes
+[2026-12-17 11:36:06.118 Server    78] Server Priority set to 0
+[2026-12-17 11:36:06.118 Server    78] Server has started
+[2026-12-17 11:36:06.118 Server    78] Received new client request for {PID: -4194304, Context ID: 1}
+[2026-12-17 11:36:06.118 Server    78] Client {PID: 0, Context ID: 0} connected
+[2026-12-17 11:36:06.118 Server    78] Creating worker thread for client {PID: 0, Context ID: 0}
+[2026-12-17 11:36:06.124 Server    78] Server failed to recevie command with status 806, assuming client {PID: 0, Context ID: 0} exit
+[2026-12-17 11:36:06.124 Server    78] Client process 0 disconnected
+[2026-12-17 11:36:06.170 Server    78] Received new client request for {PID: 0, Context ID: 0}
+[2026-12-17 11:36:06.170 Server    78] Client {PID: 0, Context ID: 0} connected
+[2026-12-17 11:36:06.170 Server    78] Creating worker thread for client {PID: 0, Context ID: 0}
+[2026-12-17 11:36:06.175 Server    78] Server failed to recevie command with status 806, assuming client {PID: 0, Context ID: 0} exit
+[2026-12-17 11:36:06.175 Server    78] Client process 0 disconnected
+[2026-12-17 11:36:06.567 Server    78] Received new client request for {PID: 0, Context ID: 0}
+[2026-12-17 11:36:06.567 Server    78] Client {PID: 0, Context ID: 0} connected
+[2026-12-17 11:36:06.567 Server    78] Creating worker thread for client {PID: 0, Context ID: 0}
+[2026-12-17 11:36:06.581 Server    78] Received new client request for {PID: 0, Context ID: 0}
+[2026-12-17 11:36:06.581 Server    78] Client {PID: 0, Context ID: 1} connected
+[2026-12-17 11:36:06.581 Server    78] Creating worker thread for client {PID: 0, Context ID: 1}
+[2026-12-17 11:36:06.581 Server    78] Device NVIDIA GeForce RTX 4080 SUPER (uuid GPU-0561c663-dd8e-fb3a-1790-54307b15e3a7) is associated
+[2026-12-17 11:36:06.581 Server    78] Status of client {PID: 0, Context ID: 1} is ACTIVE
+[2026-12-17 11:36:06.597 Server    78] Received new client request for {PID: 0, Context ID: 1}
+[2026-12-17 11:36:06.598 Server    78] Client {PID: 0, Context ID: 0} connected
+[2026-12-17 11:36:06.598 Server    78] Creating worker thread for client {PID: 0, Context ID: 0}
+[2026-12-17 11:36:06.621 Server    78] Received new client request for {PID: 0, Context ID: 0}
+[2026-12-17 11:36:06.621 Server    78] Client {PID: 0, Context ID: 1} connected
+[2026-12-17 11:36:06.621 Server    78] Creating worker thread for client {PID: 0, Context ID: 1}
+[2026-12-17 11:36:06.621 Server    78] Device NVIDIA GeForce RTX 4080 SUPER (uuid GPU-0561c663-dd8e-fb3a-1790-54307b15e3a7) is associated
+[2026-12-17 11:36:06.621 Server    78] Status of client {PID: 0, Context ID: 1} is ACTIVE
+[2026-12-17 11:36:36.708 Server    78] Server failed to recevie command with status 806, assuming client {PID: 0, Context ID: 1} exit
+[2026-12-17 11:36:36.708 Server    78] Client {PID: 0, Context ID: 1} exiting. Number of active client contexts is 1.
+[2026-12-17 11:36:36.722 Server    78] Server failed to recevie command with status 806, assuming client {PID: 0, Context ID: 0} exit
+[2026-12-17 11:36:36.722 Server    78] Client process 0 disconnected
+[2026-12-17 11:36:36.737 Server    78] Server failed to recevie command with status 806, assuming client {PID: 0, Context ID: 1} exit
+[2026-12-17 11:36:36.737 Server    78] Client {PID: 0, Context ID: 1} exiting. Number of active client contexts is 0.
+[2026-12-17 11:36:36.747 Server    78] Server failed to recevie command with status 806, assuming client {PID: 0, Context ID: 0} exit
+[2026-12-17 11:36:36.747 Server    78] Client process 0 disconnected
