@@ -412,20 +412,22 @@ def read_run_manifest(path):
                 csv_path = path.parent / csv_path
             with csv_path.open(newline="", encoding="utf-8") as data:
                 data_rows = list(csv.DictReader(data))
-            if len(data_rows) != 1:
-                raise ValueError(f"Expected one benchmark row in {csv_path}, found {len(data_rows)}")
-            result = data_rows[0]
-            if result.get("late_start") == "1":
+            if not data_rows:
+                raise ValueError(f"No benchmark rows in {csv_path}")
+            expected = int(data_rows[0].get("n_workloads") or 1)
+            if len(data_rows) != expected:
+                raise ValueError(f"Expected {expected} benchmark row(s) in {csv_path}, found {len(data_rows)}")
+            if any(result.get("late_start") == "1" for result in data_rows):
                 continue
             records.append({
                 "scenario": row["scenario"],
                 "probe_mode": row["probe_mode"],
                 "repeat": int(row["repeat"]),
-                "throughput": float(result["throughput"]),
-                "p50_ms": float(result["p50_ms"]),
-                "p99_ms": float(result["p99_ms"]),
-                "batch_size": result.get("batch_size", ""),
-                "n_workloads": result.get("n_workloads", ""),
+                "throughput": sum(float(result["throughput"]) for result in data_rows),
+                "p50_ms": statistics.mean(float(result["p50_ms"]) for result in data_rows),
+                "p99_ms": max(float(result["p99_ms"]) for result in data_rows),
+                "batch_size": data_rows[0].get("batch_size", ""),
+                "n_workloads": data_rows[0].get("n_workloads", ""),
             })
     return records
 

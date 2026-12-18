@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Trace CUDA driver API calls by cgroup and retain raw bpftrace output.
 source "$(dirname "$0")/common.sh"
+alive() { [[ -e /proc/$1 ]] && ! grep -q '^State:[[:space:]]*Z' "/proc/$1/status" 2>/dev/null; }
 
 usage() {
   cat <<'EOF'
@@ -26,7 +27,7 @@ check_host() {
 
 discover_symbols() {
   local output=$1
-  bpftrace -l "uprobe:$LIBCUDA:cu*" > "$output/probes.list" 2> "$output/bpftrace-list.stderr" ||
+  sudo -n bpftrace -l "uprobe:$LIBCUDA:cu*" > "$output/probes.list" 2> "$output/bpftrace-list.stderr" ||
     die 'bpftrace could not enumerate libcuda uprobe symbols.'
   local scope=${EBPF_SCOPE:-all}
   case "$scope" in
@@ -87,7 +88,7 @@ collect_cgroups() {
 }
 
 write_program() {
-  local output=$1 fn
+  local output=$1 fn key_fn
   cat > "$output/trace.bt" <<'EOF'
 BEGIN
 {
@@ -95,6 +96,7 @@ BEGIN
 }
 EOF
   for fn in "${AVAILABLE_FUNCTIONS[@]}"; do
+    key_fn=$(printf '%-23s' "$fn")
     case "$fn" in
       cuMemAlloc_v2)
         cat >> "$output/trace.bt" <<EOF
@@ -102,16 +104,16 @@ uprobe:$LIBCUDA:$fn
 {
   @alloc_start_bytes[tid] = arg1;
   @alloc_start_cgroup[tid] = cgroup;
-  @alloc_count[cgroup, "$fn"] = count();
-  @alloc_requested_bytes[cgroup, "$fn"] = sum(arg1);
+  @alloc_count[cgroup, "$key_fn"] = count();
+  @alloc_requested_bytes[cgroup, "$key_fn"] = sum(arg1);
 }
 uretprobe:$LIBCUDA:$fn
 {
   if (@alloc_start_bytes[tid]) {
     if (retval == 0) {
       \$cg = @alloc_start_cgroup[tid];
-      @alloc_success_count[\$cg, "$fn"] = count();
-      @alloc_bytes[\$cg, "$fn"] = sum(@alloc_start_bytes[tid]);
+      @alloc_success_count[\$cg, "$key_fn"] = count();
+      @alloc_bytes[\$cg, "$key_fn"] = sum(@alloc_start_bytes[tid]);
     }
     delete(@alloc_start_bytes[tid]);
     delete(@alloc_start_cgroup[tid]);
@@ -123,7 +125,7 @@ EOF
         cat >> "$output/trace.bt" <<EOF
 uprobe:$LIBCUDA:$fn
 {
-  @free_count[cgroup, "$fn"] = count();
+  @free_count[cgroup, "$key_fn"] = count();
 }
 EOF
         ;;
@@ -133,36 +135,36 @@ EOF
             cat >> "$output/trace.bt" <<EOF
 uprobe:$LIBCUDA:$fn
 {
-  @start_ns[tid, "$fn"] = nsecs;
-  @start_cgroup[tid, "$fn"] = cgroup;
+  @start_ns[tid, "$key_fn"] = nsecs;
+  @start_cgroup[tid, "$key_fn"] = cgroup;
   if (@sync_depth[tid] > 0) {
-    @nested_start[tid, "$fn"] = 1;
-    @nested_count[cgroup, "$fn"] = count();
+    @nested_start[tid, "$key_fn"] = 1;
+    @nested_count[cgroup, "$key_fn"] = count();
   } else {
-    @nested_start[tid, "$fn"] = 0;
+    @nested_start[tid, "$key_fn"] = 0;
   }
   @sync_depth[tid] = @sync_depth[tid] + 1;
 }
 uretprobe:$LIBCUDA:$fn
 {
-  if (@start_ns[tid, "$fn"]) {
-    \$duration = nsecs - @start_ns[tid, "$fn"];
-    \$cg = @start_cgroup[tid, "$fn"];
-    @call_count[\$cg, "$fn"] = count();
-    @sum_ns[\$cg, "$fn"] = sum(\$duration);
-    @latency_ns[\$cg, "$fn"] = hist(\$duration);
-    if (!@nested_start[tid, "$fn"]) {
-      @outer_count[\$cg, "$fn"] = count();
-      @outer_sum_ns[\$cg, "$fn"] = sum(\$duration);
+  if (@start_ns[tid, "$key_fn"]) {
+    \$duration = nsecs - @start_ns[tid, "$key_fn"];
+    \$cg = @start_cgroup[tid, "$key_fn"];
+    @call_count[\$cg, "$key_fn"] = count();
+    @sum_ns[\$cg, "$key_fn"] = sum(\$duration);
+    @latency_ns[\$cg, "$key_fn"] = hist(\$duration);
+    if (!@nested_start[tid, "$key_fn"]) {
+      @outer_count[\$cg, "$key_fn"] = count();
+      @outer_sum_ns[\$cg, "$key_fn"] = sum(\$duration);
     }
     if (@sync_depth[tid] > 1) {
       @sync_depth[tid] = @sync_depth[tid] - 1;
     } else {
       delete(@sync_depth[tid]);
     }
-    delete(@start_ns[tid, "$fn"]);
-    delete(@start_cgroup[tid, "$fn"]);
-    delete(@nested_start[tid, "$fn"]);
+    delete(@start_ns[tid, "$key_fn"]);
+    delete(@start_cgroup[tid, "$key_fn"]);
+    delete(@nested_start[tid, "$key_fn"]);
   }
 }
 EOF
@@ -171,19 +173,19 @@ EOF
             cat >> "$output/trace.bt" <<EOF
 uprobe:$LIBCUDA:$fn
 {
-  @start_ns[tid, "$fn"] = nsecs;
-  @start_cgroup[tid, "$fn"] = cgroup;
+  @start_ns[tid, "$key_fn"] = nsecs;
+  @start_cgroup[tid, "$key_fn"] = cgroup;
 }
 uretprobe:$LIBCUDA:$fn
 {
-  if (@start_ns[tid, "$fn"]) {
-    \$duration = nsecs - @start_ns[tid, "$fn"];
-    \$cg = @start_cgroup[tid, "$fn"];
-    @call_count[\$cg, "$fn"] = count();
-    @sum_ns[\$cg, "$fn"] = sum(\$duration);
-    @latency_ns[\$cg, "$fn"] = hist(\$duration);
-    delete(@start_ns[tid, "$fn"]);
-    delete(@start_cgroup[tid, "$fn"]);
+  if (@start_ns[tid, "$key_fn"]) {
+    \$duration = nsecs - @start_ns[tid, "$key_fn"];
+    \$cg = @start_cgroup[tid, "$key_fn"];
+    @call_count[\$cg, "$key_fn"] = count();
+    @sum_ns[\$cg, "$key_fn"] = sum(\$duration);
+    @latency_ns[\$cg, "$key_fn"] = hist(\$duration);
+    delete(@start_ns[tid, "$key_fn"]);
+    delete(@start_cgroup[tid, "$key_fn"]);
   }
 }
 EOF
@@ -192,49 +194,30 @@ EOF
         ;;
     esac
   done
-  cat >> "$output/trace.bt" <<'EOF'
-interval:s:1
-{
-  printf("EBPF_INTERVAL,%s\n", strftime("%Y-%m-%dT%H:%M:%S%z", nsecs));
-  print(@call_count);
-  print(@sum_ns);
-  print(@latency_ns);
-  print(@outer_count);
-  print(@outer_sum_ns);
-  print(@nested_count);
-  print(@alloc_count);
-  print(@alloc_success_count);
-  print(@alloc_requested_bytes);
-  print(@alloc_bytes);
-  print(@free_count);
-  clear(@call_count);
-  clear(@sum_ns);
-  clear(@latency_ns);
-  clear(@outer_count);
-  clear(@outer_sum_ns);
-  clear(@nested_count);
-  clear(@alloc_count);
-  clear(@alloc_success_count);
-  clear(@alloc_requested_bytes);
-  clear(@alloc_bytes);
-  clear(@free_count);
-}
-END
-{
-  printf("EBPF_INTERVAL,%s\n", strftime("%Y-%m-%dT%H:%M:%S%z", nsecs));
-  print(@call_count);
-  print(@sum_ns);
-  print(@latency_ns);
-  print(@outer_count);
-  print(@outer_sum_ns);
-  print(@nested_count);
-  print(@alloc_count);
-  print(@alloc_success_count);
-  print(@alloc_requested_bytes);
-  print(@alloc_bytes);
-  print(@free_count);
-}
-EOF
+  local maps=(call_count sum_ns latency_ns) m has_sync=0 has_alloc=0 has_free=0
+  for fn in "${AVAILABLE_FUNCTIONS[@]}"; do
+    case "$fn" in
+      cuCtxSynchronize|cuStreamSynchronize|cuEventSynchronize) has_sync=1 ;;
+      cuMemAlloc_v2) has_alloc=1 ;;
+      cuMemFree_v2) has_free=1 ;;
+    esac
+  done
+  if (( has_sync )); then maps+=(outer_count outer_sum_ns nested_count); fi
+  if (( has_alloc )); then maps+=(alloc_count alloc_success_count alloc_requested_bytes alloc_bytes); fi
+  if (( has_free )); then maps+=(free_count); fi
+  {
+    echo 'interval:s:1'
+    echo '{'
+    echo '  printf("EBPF_INTERVAL,%s\n", strftime("%Y-%m-%dT%H:%M:%S%z", nsecs));'
+    for m in "${maps[@]}"; do echo "  print(@$m);"; done
+    for m in "${maps[@]}"; do echo "  clear(@$m);"; done
+    echo '}'
+    echo 'END'
+    echo '{'
+    echo '  printf("EBPF_INTERVAL,%s\n", strftime("%Y-%m-%dT%H:%M:%S%z", nsecs));'
+    for m in "${maps[@]}"; do echo "  print(@$m);"; done
+    echo '}'
+  } >> "$output/trace.bt"
 }
 
 start_trace() {
@@ -265,14 +248,14 @@ start_trace() {
   for ((i=0;i<30;i++)); do
     if [[ -s $pidfile ]]; then
       pid=$(cat "$pidfile")
-      if kill -0 "$pid" 2>/dev/null; then
+      if alive "$pid"; then
         printf '%s\n' "$launcher_pid" > "$output/launcher.pid"
         printf 'running\n' > "$output/status"
         echo "Tracing $label to $output (scope=${EBPF_SCOPE:-all}, pid=$pid)"
         return 0
       fi
     fi
-    if ! kill -0 "$launcher_pid" 2>/dev/null; then
+    if ! alive "$launcher_pid"; then
       wait "$launcher_pid" 2>/dev/null || true
       break
     fi
@@ -289,16 +272,16 @@ stop_trace() {
   state=$(cat "$output/status")
   [[ $state == running ]] || die "Trace is not running (state: $state)."
   pid=$(cat "$output/bpftrace.pid")
-  kill -0 "$pid" 2>/dev/null || {
+  alive "$pid" || {
     cat "$output/bpftrace.stderr" >&2
     die "bpftrace PID $pid exited before an orderly stop."
   }
   sudo -n kill -INT "$pid" || die "Could not send SIGINT to bpftrace PID $pid."
   for ((i=0;i<100;i++)); do
-    kill -0 "$pid" 2>/dev/null || break
+    alive "$pid" || break
     sleep 0.1
   done
-  if kill -0 "$pid" 2>/dev/null; then
+  if alive "$pid"; then
     die "bpftrace PID $pid did not exit after SIGINT; it was left running for diagnosis."
   fi
   if [[ -s $output/launcher.pid ]]; then
