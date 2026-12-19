@@ -265,3 +265,61 @@
   font-size: 13px;
   color: var(--muted);
 }
+
+/* Experiment figures and source labels */
+.slidev-layout .result-chart,
+.slidev-layout .tall-chart {
+  display: block;
+  max-width: 100%;
+  width: auto;
+  height: auto;
+  margin: 0 auto;
+  object-fit: contain;
+}
+
+.slidev-layout .result-chart {
+  max-height: 306px;
+}
+
+.slidev-layout .tall-chart {
+  max-height: 372px;
+}
+
+.slidev-layout .result-note {
+  font-size: 16px;
+  font-weight: 700;
+  margin-top: 12px;
+}
+
+.slidev-layout .source {
+  color: #626262;
+  font-size: 12px;
+  line-height: 1.4;
+  margin-top: 12px;
+}
+
+.slidev-layout .flow {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr;
+  gap: 10px;
+  align-items: center;
+  margin: 8px 0 28px;
+}
+
+.slidev-layout .flow > div {
+  padding: 16px 8px;
+  border: 1px solid #c9c9c9;
+  background: var(--panel);
+  text-align: center;
+  font-weight: 700;
+}
+
+.slidev-layout .flow small {
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.slidev-layout .flow > span {
+  color: var(--muted);
+  font-size: 24px;
+}

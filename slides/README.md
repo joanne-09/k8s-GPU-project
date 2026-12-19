@@ -17,9 +17,17 @@ npx playwright install chromium   # 只有匯出 PDF 才需要，第一次執行
 ## 編輯
 
 - 所有投影片都在 `slides.md`，每頁用一行 `---` 分隔。
-- 圖片放在 `public/`，在投影片中用 `![](/圖檔.png)` 引用；E 的圖表可直接輸出到這裡。
+- 圖片放在 `public/`，E 的正式實驗圖表位於 `public/figures/`。
 - 講者備註寫在每頁最後的 `<!-- -->` 中，只在簡報者模式顯示。
-- 標 `TODO（成員）` 的頁面等該成員的結果補上。
+
+圖表可在 repo 根目錄執行以下指令更新，無需 GPU：
+
+```bash
+python -m pip install matplotlib
+python scripts/14-plot-results.py
+```
+
+正式資料來源、統計口徑與完整分析見 [E_exp.md](../docx/E_exp.md)。
 
 ## 版面與樣式
 
@@ -46,4 +54,4 @@ Time-slicing 下任一 Pod 都能吃光整張卡。
 </div>
 ```
 
-報告限時 10 分鐘，目前 17 頁（含 4 張章節頁）。
+報告限時 10 分鐘，主體 16 頁（講者備註約 9 分 30 秒），第 17–20 頁為附錄與參考資料。
