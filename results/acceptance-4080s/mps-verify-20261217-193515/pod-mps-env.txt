@@ -1,0 +1,4 @@
+gpu-smoke-1: /mps/nvidia.com/gpu/pipe
+gpu-smoke-2: /mps/nvidia.com/gpu/pipe
+gpu-smoke-3: /mps/nvidia.com/gpu/pipe
+gpu-smoke-4: /mps/nvidia.com/gpu/pipe

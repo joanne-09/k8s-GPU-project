@@ -1,0 +1,4 @@
+[2026-12-17 11:34:57.257 Control    70] Starting control daemon using socket /mps/nvidia.com/gpu/pipe/control
+[2026-12-17 11:34:57.259 Control    70] Cmd:set_default_device_pinned_mem_limit 0 4094M
+[2026-12-17 11:34:57.259 Control    70] set_default_device_pinned_mem_limit 0 4094M.
+[2026-12-17 11:34:57.262 Control    70] Cmd:set_default_active_thread_percentage 25

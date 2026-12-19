@@ -1,0 +1,3 @@
+# torch 2.10.0+cu128, cuda 12.8, cudnn 91002, NVIDIA GeForce RTX 4080 SUPER, workload=resnet18-train
+RESULT_HEADER,mechanism,n_workloads,workload,throughput,p50_ms,p99_ms,pod_index,batch_size,iterations,measured_s,started_at,finished_at,peak_mem_mib,late_start
+RESULT_CSV,time-slicing,4,resnet18-train,408.17,78.325,78.82,1,32,383,30.026,2026-12-17T13:28:35.000+00:00,2026-12-17T13:29:05.026+00:00,860,0

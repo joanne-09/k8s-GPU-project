@@ -1,0 +1,32 @@
+CUDA compute PASS; holding context for overlap check
+CUDA smoke PASS
+CUDA compute PASS; holding context for overlap check
+CUDA smoke PASS
+CUDA compute PASS; holding context for overlap check
+CUDA smoke PASS
+CUDA compute PASS; holding context for overlap check
+CUDA smoke PASS
+Container execution overlap: 30.0s
+PASS: CUDA completed. Container overlap does not prove simultaneous GPU kernels or MPS usage.
+[2026-12-17 11:34:57.257 Control    70] Starting control daemon using socket /mps/nvidia.com/gpu/pipe/control
+[2026-12-17 11:34:57.259 Control    70] Cmd:set_default_device_pinned_mem_limit 0 4094M
+[2026-12-17 11:34:57.259 Control    70] set_default_device_pinned_mem_limit 0 4094M.
+[2026-12-17 11:34:57.262 Control    70] Cmd:set_default_active_thread_percentage 25
+gpu-smoke-1: /mps/nvidia.com/gpu/pipe
+gpu-smoke-2: /mps/nvidia.com/gpu/pipe
+gpu-smoke-3: /mps/nvidia.com/gpu/pipe
+gpu-smoke-4: /mps/nvidia.com/gpu/pipe
+[2026-12-17 11:35:17.747 Server    77] Status of client {PID: 0, Context ID: 1} is ACTIVE
+[2026-12-17 11:35:17.789 Server    77] Status of client {PID: 0, Context ID: 1} is ACTIVE
+[2026-12-17 11:35:17.905 Server    77] Status of client {PID: 0, Context ID: 1} is ACTIVE
+[2026-12-17 11:35:17.998 Server    77] Status of client {PID: 0, Context ID: 1} is ACTIVE
+[2026-12-17 11:35:47.836 Server    77] Client {PID: 0, Context ID: 1} exiting. Number of active client contexts is 3.
+[2026-12-17 11:35:47.876 Server    77] Client {PID: 0, Context ID: 1} exiting. Number of active client contexts is 2.
+[2026-12-17 11:35:48.007 Server    77] Client {PID: 0, Context ID: 1} exiting. Number of active client contexts is 1.
+[2026-12-17 11:35:48.092 Server    77] Client {PID: 0, Context ID: 1} exiting. Number of active client contexts is 0.
+|    0   N/A  N/A          210423    M+C   /tmp/smoke                               82MiB |
+|    0   N/A  N/A          210516      C   nvidia-cuda-mps-server                   30MiB |
+|    0   N/A  N/A          210581    M+C   /tmp/smoke                               82MiB |
+|    0   N/A  N/A          210762    M+C   /tmp/smoke                               82MiB |
+|    0   N/A  N/A          210895    M+C   /tmp/smoke                               82MiB |
+MPS client PASS: 4 ACTIVE clients in server log, 4 Pods with CUDA_MPS_PIPE_DIRECTORY. Saved /home/shlin/Desktop/k8s-GPU-project/validation/mps-verify-20261217-193515

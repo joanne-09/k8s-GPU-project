@@ -1,0 +1,11 @@
+namespace/nvidia-device-plugin configured
+configmap/gpu-sharing-config unchanged
+node/rtx4080-super labeled
+label "nvidia.com/mps.capable" not found.
+node/rtx4080-super not labeled
+daemonset.apps/nvdp restarted
+Waiting for daemon set "nvdp" rollout to finish: 0 out of 1 new pods have been updated...
+Waiting for daemon set "nvdp" rollout to finish: 0 out of 1 new pods have been updated...
+Waiting for daemon set "nvdp" rollout to finish: 0 of 1 updated pods are available...
+daemon set "nvdp" successfully rolled out
+GPU allocation count PASS: 4. Run CUDA smoke test; this alone does not prove MPS execution.

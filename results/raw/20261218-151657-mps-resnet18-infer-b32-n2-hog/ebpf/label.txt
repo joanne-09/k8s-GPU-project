@@ -1,0 +1,1 @@
+mps-resnet18-infer-b32-n2-hog

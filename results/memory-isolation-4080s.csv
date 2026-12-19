@@ -1,0 +1,5 @@
+mechanism,hog_mem_mib,pod,role,outcome,throughput,peak_mem_mib,detail
+time-slicing,15000,1,hog,completed,247.54,15200,held 15200 MiB for 40 s
+time-slicing,15000,2,victim resnet18-infer b32,CUDA OOM,,,only 21.25 MiB free when allocating 98 MiB in batch_norm
+mps,15000,1,hog,CUDA OOM,,,tried 14.65 GiB but only 3.79 GiB free under per-client cap
+mps,15000,2,victim resnet18-infer b32,completed,2438.38,268,same as mps 1 Pod alone (2439.4)

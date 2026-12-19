@@ -1,0 +1,225 @@
+namespace/nvidia-device-plugin configured
+configmap/gpu-sharing-config unchanged
+node/rtx4080-super not labeled
+label "nvidia.com/mps.capable" not found.
+node/rtx4080-super not labeled
+daemonset.apps/nvdp restarted
+Waiting for daemon set "nvdp" rollout to finish: 0 out of 1 new pods have been updated...
+Waiting for daemon set "nvdp" rollout to finish: 0 out of 1 new pods have been updated...
+Waiting for daemon set "nvdp" rollout to finish: 0 of 1 updated pods are available...
+daemon set "nvdp" successfully rolled out
+GPU allocation count PASS: 1. Run CUDA smoke test; this alone does not prove MPS execution.
+=== exclusive repeat 1/1
+# torch 2.10.0+cu128, cuda 12.8, cudnn 91002, NVIDIA GeForce RTX 4080 SUPER, workload=resnet18-infer
+baremetal,1,resnet18-infer,1865.53,0.533,0.57,1,1,55966,30.0,2026-12-18T06:48:42.133+00:00,2026-12-18T06:49:12.133+00:00,63,0
+# torch 2.10.0+cu128, cuda 12.8, cudnn 91002, NVIDIA GeForce RTX 4080 SUPER, workload=resnet18-infer
+docker,1,resnet18-infer,1862.75,0.534,0.57,1,1,55883,30.0,2026-12-18T06:49:15.076+00:00,2026-12-18T06:49:45.076+00:00,63,0
+# torch 2.10.0+cu128, cuda 12.8, cudnn 91002, NVIDIA GeForce RTX 4080 SUPER, workload=resnet18-infer
+baremetal,1,resnet18-infer,6280.59,5.091,5.117,1,32,5889,30.005,2026-12-18T06:49:48.651+00:00,2026-12-18T06:50:18.656+00:00,268,0
+# torch 2.10.0+cu128, cuda 12.8, cudnn 91002, NVIDIA GeForce RTX 4080 SUPER, workload=resnet18-infer
+docker,1,resnet18-infer,6282.35,5.092,5.113,1,32,5890,30.002,2026-12-18T06:50:20.900+00:00,2026-12-18T06:50:50.901+00:00,268,0
+# torch 2.10.0+cu128, cuda 12.8, cudnn 91002, NVIDIA GeForce RTX 4080 SUPER, workload=resnet18-train
+baremetal,1,resnet18-train,1736.63,18.425,18.456,1,32,1629,30.017,2026-12-18T06:50:54.556+00:00,2026-12-18T06:51:24.573+00:00,860,0
+# torch 2.10.0+cu128, cuda 12.8, cudnn 91002, NVIDIA GeForce RTX 4080 SUPER, workload=resnet18-train
+docker,1,resnet18-train,1736.84,18.423,18.455,1,32,1629,30.013,2026-12-18T06:51:27.192+00:00,2026-12-18T06:51:57.205+00:00,860,0
+Started 1 Pod(s): exclusive-resnet18-infer-b1-n1, measuring from 14:52:28 for 30s
+Tracing exclusive-resnet18-infer-b1-n1 to /home/shlin/Desktop/k8s-GPU-project/results/raw/20261218-145158-exclusive-resnet18-infer-b1-n1/ebpf (scope=all, pid=130509)
+Processed 61 intervals for 1 cgroups in /home/shlin/Desktop/k8s-GPU-project/results/raw/20261218-145158-exclusive-resnet18-infer-b1-n1/ebpf
+Stopped tracing; raw and processed outputs are in /home/shlin/Desktop/k8s-GPU-project/results/raw/20261218-145158-exclusive-resnet18-infer-b1-n1/ebpf
+Appended 1 row(s) to results/bench-4080s-ebpf-20261218.csv; raw logs in /home/shlin/Desktop/k8s-GPU-project/results/raw/20261218-145158-exclusive-resnet18-infer-b1-n1
+Started 1 Pod(s): exclusive-resnet18-infer-b32-n1, measuring from 14:53:31 for 30s
+Tracing exclusive-resnet18-infer-b32-n1 to /home/shlin/Desktop/k8s-GPU-project/results/raw/20261218-145301-exclusive-resnet18-infer-b32-n1/ebpf (scope=all, pid=131917)
+Processed 60 intervals for 1 cgroups in /home/shlin/Desktop/k8s-GPU-project/results/raw/20261218-145301-exclusive-resnet18-infer-b32-n1/ebpf
+Stopped tracing; raw and processed outputs are in /home/shlin/Desktop/k8s-GPU-project/results/raw/20261218-145301-exclusive-resnet18-infer-b32-n1/ebpf
+Appended 1 row(s) to results/bench-4080s-ebpf-20261218.csv; raw logs in /home/shlin/Desktop/k8s-GPU-project/results/raw/20261218-145301-exclusive-resnet18-infer-b32-n1
+Started 1 Pod(s): exclusive-resnet18-train-b32-n1, measuring from 14:54:34 for 30s
+Tracing exclusive-resnet18-train-b32-n1 to /home/shlin/Desktop/k8s-GPU-project/results/raw/20261218-145404-exclusive-resnet18-train-b32-n1/ebpf (scope=all, pid=133387)
+Processed 60 intervals for 1 cgroups in /home/shlin/Desktop/k8s-GPU-project/results/raw/20261218-145404-exclusive-resnet18-train-b32-n1/ebpf
+Stopped tracing; raw and processed outputs are in /home/shlin/Desktop/k8s-GPU-project/results/raw/20261218-145404-exclusive-resnet18-train-b32-n1/ebpf
+Appended 1 row(s) to results/bench-4080s-ebpf-20261218.csv; raw logs in /home/shlin/Desktop/k8s-GPU-project/results/raw/20261218-145404-exclusive-resnet18-train-b32-n1
+namespace/nvidia-device-plugin configured
+configmap/gpu-sharing-config unchanged
+node/rtx4080-super labeled
+label "nvidia.com/mps.capable" not found.
+node/rtx4080-super not labeled
+daemonset.apps/nvdp restarted
+Waiting for daemon set "nvdp" rollout to finish: 0 out of 1 new pods have been updated...
+Waiting for daemon set "nvdp" rollout to finish: 0 out of 1 new pods have been updated...
+Waiting for daemon set "nvdp" rollout to finish: 0 of 1 updated pods are available...
+daemon set "nvdp" successfully rolled out
+GPU allocation count PASS: 4. Run CUDA smoke test; this alone does not prove MPS execution.
+=== time-slicing repeat 1/1
+Started 1 Pod(s): time-slicing-resnet18-infer-b1-n1, measuring from 14:55:52 for 30s
+Tracing time-slicing-resnet18-infer-b1-n1 to /home/shlin/Desktop/k8s-GPU-project/results/raw/20261218-145522-time-slicing-resnet18-infer-b1-n1/ebpf (scope=all, pid=136210)
+Processed 62 intervals for 1 cgroups in /home/shlin/Desktop/k8s-GPU-project/results/raw/20261218-145522-time-slicing-resnet18-infer-b1-n1/ebpf
+Stopped tracing; raw and processed outputs are in /home/shlin/Desktop/k8s-GPU-project/results/raw/20261218-145522-time-slicing-resnet18-infer-b1-n1/ebpf
+Appended 1 row(s) to results/bench-4080s-ebpf-20261218.csv; raw logs in /home/shlin/Desktop/k8s-GPU-project/results/raw/20261218-145522-time-slicing-resnet18-infer-b1-n1
+Started 1 Pod(s): time-slicing-resnet18-infer-b32-n1, measuring from 14:56:55 for 30s
+Tracing time-slicing-resnet18-infer-b32-n1 to /home/shlin/Desktop/k8s-GPU-project/results/raw/20261218-145625-time-slicing-resnet18-infer-b32-n1/ebpf (scope=all, pid=137638)
+Processed 61 intervals for 1 cgroups in /home/shlin/Desktop/k8s-GPU-project/results/raw/20261218-145625-time-slicing-resnet18-infer-b32-n1/ebpf
+Stopped tracing; raw and processed outputs are in /home/shlin/Desktop/k8s-GPU-project/results/raw/20261218-145625-time-slicing-resnet18-infer-b32-n1/ebpf
+Appended 1 row(s) to results/bench-4080s-ebpf-20261218.csv; raw logs in /home/shlin/Desktop/k8s-GPU-project/results/raw/20261218-145625-time-slicing-resnet18-infer-b32-n1
+Started 1 Pod(s): time-slicing-resnet18-train-b32-n1, measuring from 14:57:58 for 30s
+Tracing time-slicing-resnet18-train-b32-n1 to /home/shlin/Desktop/k8s-GPU-project/results/raw/20261218-145728-time-slicing-resnet18-train-b32-n1/ebpf (scope=all, pid=139076)
+Processed 60 intervals for 1 cgroups in /home/shlin/Desktop/k8s-GPU-project/results/raw/20261218-145728-time-slicing-resnet18-train-b32-n1/ebpf
+Stopped tracing; raw and processed outputs are in /home/shlin/Desktop/k8s-GPU-project/results/raw/20261218-145728-time-slicing-resnet18-train-b32-n1/ebpf
+Appended 1 row(s) to results/bench-4080s-ebpf-20261218.csv; raw logs in /home/shlin/Desktop/k8s-GPU-project/results/raw/20261218-145728-time-slicing-resnet18-train-b32-n1
+Started 2 Pod(s): time-slicing-resnet18-infer-b1-n2, measuring from 14:59:02 for 30s
+Tracing time-slicing-resnet18-infer-b1-n2 to /home/shlin/Desktop/k8s-GPU-project/results/raw/20261218-145832-time-slicing-resnet18-infer-b1-n2/ebpf (scope=all, pid=140837)
+Processed 61 intervals for 2 cgroups in /home/shlin/Desktop/k8s-GPU-project/results/raw/20261218-145832-time-slicing-resnet18-infer-b1-n2/ebpf
+Stopped tracing; raw and processed outputs are in /home/shlin/Desktop/k8s-GPU-project/results/raw/20261218-145832-time-slicing-resnet18-infer-b1-n2/ebpf
+Appended 2 row(s) to results/bench-4080s-ebpf-20261218.csv; raw logs in /home/shlin/Desktop/k8s-GPU-project/results/raw/20261218-145832-time-slicing-resnet18-infer-b1-n2
+Started 2 Pod(s): time-slicing-resnet18-infer-b32-n2, measuring from 15:00:05 for 30s
+Tracing time-slicing-resnet18-infer-b32-n2 to /home/shlin/Desktop/k8s-GPU-project/results/raw/20261218-145935-time-slicing-resnet18-infer-b32-n2/ebpf (scope=all, pid=142755)
+Processed 61 intervals for 2 cgroups in /home/shlin/Desktop/k8s-GPU-project/results/raw/20261218-145935-time-slicing-resnet18-infer-b32-n2/ebpf
+Stopped tracing; raw and processed outputs are in /home/shlin/Desktop/k8s-GPU-project/results/raw/20261218-145935-time-slicing-resnet18-infer-b32-n2/ebpf
+Appended 2 row(s) to results/bench-4080s-ebpf-20261218.csv; raw logs in /home/shlin/Desktop/k8s-GPU-project/results/raw/20261218-145935-time-slicing-resnet18-infer-b32-n2
+Started 2 Pod(s): time-slicing-resnet18-train-b32-n2, measuring from 15:01:08 for 30s
+Tracing time-slicing-resnet18-train-b32-n2 to /home/shlin/Desktop/k8s-GPU-project/results/raw/20261218-150038-time-slicing-resnet18-train-b32-n2/ebpf (scope=all, pid=144713)
+Processed 61 intervals for 2 cgroups in /home/shlin/Desktop/k8s-GPU-project/results/raw/20261218-150038-time-slicing-resnet18-train-b32-n2/ebpf
+Stopped tracing; raw and processed outputs are in /home/shlin/Desktop/k8s-GPU-project/results/raw/20261218-150038-time-slicing-resnet18-train-b32-n2/ebpf
+Appended 2 row(s) to results/bench-4080s-ebpf-20261218.csv; raw logs in /home/shlin/Desktop/k8s-GPU-project/results/raw/20261218-150038-time-slicing-resnet18-train-b32-n2
+Started 4 Pod(s): time-slicing-resnet18-infer-b1-n4, measuring from 15:02:11 for 30s
+Tracing time-slicing-resnet18-infer-b1-n4 to /home/shlin/Desktop/k8s-GPU-project/results/raw/20261218-150141-time-slicing-resnet18-infer-b1-n4/ebpf (scope=all, pid=147353)
+Processed 61 intervals for 4 cgroups in /home/shlin/Desktop/k8s-GPU-project/results/raw/20261218-150141-time-slicing-resnet18-infer-b1-n4/ebpf
+Stopped tracing; raw and processed outputs are in /home/shlin/Desktop/k8s-GPU-project/results/raw/20261218-150141-time-slicing-resnet18-infer-b1-n4/ebpf
+Appended 4 row(s) to results/bench-4080s-ebpf-20261218.csv; raw logs in /home/shlin/Desktop/k8s-GPU-project/results/raw/20261218-150141-time-slicing-resnet18-infer-b1-n4
+Started 4 Pod(s): time-slicing-resnet18-infer-b32-n4, measuring from 15:03:15 for 30s
+Tracing time-slicing-resnet18-infer-b32-n4 to /home/shlin/Desktop/k8s-GPU-project/results/raw/20261218-150245-time-slicing-resnet18-infer-b32-n4/ebpf (scope=all, pid=150580)
+Processed 61 intervals for 4 cgroups in /home/shlin/Desktop/k8s-GPU-project/results/raw/20261218-150245-time-slicing-resnet18-infer-b32-n4/ebpf
+Stopped tracing; raw and processed outputs are in /home/shlin/Desktop/k8s-GPU-project/results/raw/20261218-150245-time-slicing-resnet18-infer-b32-n4/ebpf
+Appended 4 row(s) to results/bench-4080s-ebpf-20261218.csv; raw logs in /home/shlin/Desktop/k8s-GPU-project/results/raw/20261218-150245-time-slicing-resnet18-infer-b32-n4
+Started 4 Pod(s): time-slicing-resnet18-train-b32-n4, measuring from 15:04:19 for 30s
+Tracing time-slicing-resnet18-train-b32-n4 to /home/shlin/Desktop/k8s-GPU-project/results/raw/20261218-150349-time-slicing-resnet18-train-b32-n4/ebpf (scope=all, pid=153701)
+Processed 61 intervals for 4 cgroups in /home/shlin/Desktop/k8s-GPU-project/results/raw/20261218-150349-time-slicing-resnet18-train-b32-n4/ebpf
+Stopped tracing; raw and processed outputs are in /home/shlin/Desktop/k8s-GPU-project/results/raw/20261218-150349-time-slicing-resnet18-train-b32-n4/ebpf
+Appended 4 row(s) to results/bench-4080s-ebpf-20261218.csv; raw logs in /home/shlin/Desktop/k8s-GPU-project/results/raw/20261218-150349-time-slicing-resnet18-train-b32-n4
+Started 2 Pod(s): time-slicing-resnet18-infer-b32-n2-hog, measuring from 15:05:23 for 30s
+Tracing time-slicing-resnet18-infer-b32-n2-hog to /home/shlin/Desktop/k8s-GPU-project/results/raw/20261218-150453-time-slicing-resnet18-infer-b32-n2-hog/ebpf (scope=all, pid=156269)
+Processed 66 intervals for 2 cgroups in /home/shlin/Desktop/k8s-GPU-project/results/raw/20261218-150453-time-slicing-resnet18-infer-b32-n2-hog/ebpf
+Stopped tracing; raw and processed outputs are in /home/shlin/Desktop/k8s-GPU-project/results/raw/20261218-150453-time-slicing-resnet18-infer-b32-n2-hog/ebpf
+Appended 2 row(s) to results/bench-4080s-ebpf-20261218.csv; raw logs in /home/shlin/Desktop/k8s-GPU-project/results/raw/20261218-150453-time-slicing-resnet18-infer-b32-n2-hog
+Started 4 Pod(s): time-slicing-resnet18-infer-b32-n4-hog, measuring from 15:06:32 for 30s
+Tracing time-slicing-resnet18-infer-b32-n4-hog to /home/shlin/Desktop/k8s-GPU-project/results/raw/20261218-150602-time-slicing-resnet18-infer-b32-n4-hog/ebpf (scope=all, pid=159286)
+Processed 66 intervals for 4 cgroups in /home/shlin/Desktop/k8s-GPU-project/results/raw/20261218-150602-time-slicing-resnet18-infer-b32-n4-hog/ebpf
+Stopped tracing; raw and processed outputs are in /home/shlin/Desktop/k8s-GPU-project/results/raw/20261218-150602-time-slicing-resnet18-infer-b32-n4-hog/ebpf
+Appended 4 row(s) to results/bench-4080s-ebpf-20261218.csv; raw logs in /home/shlin/Desktop/k8s-GPU-project/results/raw/20261218-150602-time-slicing-resnet18-infer-b32-n4-hog
+namespace/nvidia-device-plugin configured
+configmap/gpu-sharing-config unchanged
+node/rtx4080-super labeled
+node/rtx4080-super labeled
+daemonset.apps/nvdp-mps-control-daemon restarted
+Waiting for daemon set "nvdp-mps-control-daemon" rollout to finish: 0 out of 1 new pods have been updated...
+Waiting for daemon set "nvdp-mps-control-daemon" rollout to finish: 0 out of 1 new pods have been updated...
+Waiting for daemon set "nvdp-mps-control-daemon" rollout to finish: 0 of 1 updated pods are available...
+daemon set "nvdp-mps-control-daemon" successfully rolled out
+daemonset.apps/nvdp restarted
+Waiting for daemon set "nvdp" rollout to finish: 0 out of 1 new pods have been updated...
+Waiting for daemon set "nvdp" rollout to finish: 0 out of 1 new pods have been updated...
+Waiting for daemon set "nvdp" rollout to finish: 0 of 1 updated pods are available...
+daemon set "nvdp" successfully rolled out
+MPS limit PASS: 25% SM per client.
+GPU allocation count PASS: 4. Run CUDA smoke test; this alone does not prove MPS execution.
+=== mps repeat 1/1
+Started 1 Pod(s): mps-resnet18-infer-b1-n1, measuring from 15:07:55 for 30s
+Tracing mps-resnet18-infer-b1-n1 to /home/shlin/Desktop/k8s-GPU-project/results/raw/20261218-150725-mps-resnet18-infer-b1-n1/ebpf (scope=all, pid=163483)
+Processed 60 intervals for 1 cgroups in /home/shlin/Desktop/k8s-GPU-project/results/raw/20261218-150725-mps-resnet18-infer-b1-n1/ebpf
+Stopped tracing; raw and processed outputs are in /home/shlin/Desktop/k8s-GPU-project/results/raw/20261218-150725-mps-resnet18-infer-b1-n1/ebpf
+Appended 1 row(s) to results/bench-4080s-ebpf-20261218.csv; raw logs in /home/shlin/Desktop/k8s-GPU-project/results/raw/20261218-150725-mps-resnet18-infer-b1-n1
+Started 1 Pod(s): mps-resnet18-infer-b32-n1, measuring from 15:08:58 for 30s
+Tracing mps-resnet18-infer-b32-n1 to /home/shlin/Desktop/k8s-GPU-project/results/raw/20261218-150828-mps-resnet18-infer-b32-n1/ebpf (scope=all, pid=165091)
+Processed 61 intervals for 1 cgroups in /home/shlin/Desktop/k8s-GPU-project/results/raw/20261218-150828-mps-resnet18-infer-b32-n1/ebpf
+Stopped tracing; raw and processed outputs are in /home/shlin/Desktop/k8s-GPU-project/results/raw/20261218-150828-mps-resnet18-infer-b32-n1/ebpf
+Appended 1 row(s) to results/bench-4080s-ebpf-20261218.csv; raw logs in /home/shlin/Desktop/k8s-GPU-project/results/raw/20261218-150828-mps-resnet18-infer-b32-n1
+Started 1 Pod(s): mps-resnet18-train-b32-n1, measuring from 15:10:01 for 30s
+Tracing mps-resnet18-train-b32-n1 to /home/shlin/Desktop/k8s-GPU-project/results/raw/20261218-150931-mps-resnet18-train-b32-n1/ebpf (scope=all, pid=166534)
+Processed 61 intervals for 1 cgroups in /home/shlin/Desktop/k8s-GPU-project/results/raw/20261218-150931-mps-resnet18-train-b32-n1/ebpf
+Stopped tracing; raw and processed outputs are in /home/shlin/Desktop/k8s-GPU-project/results/raw/20261218-150931-mps-resnet18-train-b32-n1/ebpf
+Appended 1 row(s) to results/bench-4080s-ebpf-20261218.csv; raw logs in /home/shlin/Desktop/k8s-GPU-project/results/raw/20261218-150931-mps-resnet18-train-b32-n1
+Started 2 Pod(s): mps-resnet18-infer-b1-n2, measuring from 15:11:04 for 30s
+Tracing mps-resnet18-infer-b1-n2 to /home/shlin/Desktop/k8s-GPU-project/results/raw/20261218-151034-mps-resnet18-infer-b1-n2/ebpf (scope=all, pid=168326)
+Processed 60 intervals for 2 cgroups in /home/shlin/Desktop/k8s-GPU-project/results/raw/20261218-151034-mps-resnet18-infer-b1-n2/ebpf
+Stopped tracing; raw and processed outputs are in /home/shlin/Desktop/k8s-GPU-project/results/raw/20261218-151034-mps-resnet18-infer-b1-n2/ebpf
+Appended 2 row(s) to results/bench-4080s-ebpf-20261218.csv; raw logs in /home/shlin/Desktop/k8s-GPU-project/results/raw/20261218-151034-mps-resnet18-infer-b1-n2
+Started 2 Pod(s): mps-resnet18-infer-b32-n2, measuring from 15:12:07 for 30s
+Tracing mps-resnet18-infer-b32-n2 to /home/shlin/Desktop/k8s-GPU-project/results/raw/20261218-151137-mps-resnet18-infer-b32-n2/ebpf (scope=all, pid=170379)
+Processed 61 intervals for 2 cgroups in /home/shlin/Desktop/k8s-GPU-project/results/raw/20261218-151137-mps-resnet18-infer-b32-n2/ebpf
+Stopped tracing; raw and processed outputs are in /home/shlin/Desktop/k8s-GPU-project/results/raw/20261218-151137-mps-resnet18-infer-b32-n2/ebpf
+Appended 2 row(s) to results/bench-4080s-ebpf-20261218.csv; raw logs in /home/shlin/Desktop/k8s-GPU-project/results/raw/20261218-151137-mps-resnet18-infer-b32-n2
+Started 2 Pod(s): mps-resnet18-train-b32-n2, measuring from 15:13:10 for 30s
+Tracing mps-resnet18-train-b32-n2 to /home/shlin/Desktop/k8s-GPU-project/results/raw/20261218-151240-mps-resnet18-train-b32-n2/ebpf (scope=all, pid=172461)
+Processed 61 intervals for 2 cgroups in /home/shlin/Desktop/k8s-GPU-project/results/raw/20261218-151240-mps-resnet18-train-b32-n2/ebpf
+Stopped tracing; raw and processed outputs are in /home/shlin/Desktop/k8s-GPU-project/results/raw/20261218-151240-mps-resnet18-train-b32-n2/ebpf
+Appended 2 row(s) to results/bench-4080s-ebpf-20261218.csv; raw logs in /home/shlin/Desktop/k8s-GPU-project/results/raw/20261218-151240-mps-resnet18-train-b32-n2
+Started 4 Pod(s): mps-resnet18-infer-b1-n4, measuring from 15:14:14 for 30s
+Tracing mps-resnet18-infer-b1-n4 to /home/shlin/Desktop/k8s-GPU-project/results/raw/20261218-151344-mps-resnet18-infer-b1-n4/ebpf (scope=all, pid=175060)
+Processed 62 intervals for 4 cgroups in /home/shlin/Desktop/k8s-GPU-project/results/raw/20261218-151344-mps-resnet18-infer-b1-n4/ebpf
+Stopped tracing; raw and processed outputs are in /home/shlin/Desktop/k8s-GPU-project/results/raw/20261218-151344-mps-resnet18-infer-b1-n4/ebpf
+Appended 4 row(s) to results/bench-4080s-ebpf-20261218.csv; raw logs in /home/shlin/Desktop/k8s-GPU-project/results/raw/20261218-151344-mps-resnet18-infer-b1-n4
+Started 4 Pod(s): mps-resnet18-infer-b32-n4, measuring from 15:15:18 for 30s
+Tracing mps-resnet18-infer-b32-n4 to /home/shlin/Desktop/k8s-GPU-project/results/raw/20261218-151448-mps-resnet18-infer-b32-n4/ebpf (scope=all, pid=178111)
+Processed 61 intervals for 4 cgroups in /home/shlin/Desktop/k8s-GPU-project/results/raw/20261218-151448-mps-resnet18-infer-b32-n4/ebpf
+Stopped tracing; raw and processed outputs are in /home/shlin/Desktop/k8s-GPU-project/results/raw/20261218-151448-mps-resnet18-infer-b32-n4/ebpf
+Appended 4 row(s) to results/bench-4080s-ebpf-20261218.csv; raw logs in /home/shlin/Desktop/k8s-GPU-project/results/raw/20261218-151448-mps-resnet18-infer-b32-n4
+Started 4 Pod(s): mps-resnet18-train-b32-n4, measuring from 15:16:23 for 30s
+Tracing mps-resnet18-train-b32-n4 to /home/shlin/Desktop/k8s-GPU-project/results/raw/20261218-151553-mps-resnet18-train-b32-n4/ebpf (scope=all, pid=181232)
+Processed 62 intervals for 4 cgroups in /home/shlin/Desktop/k8s-GPU-project/results/raw/20261218-151553-mps-resnet18-train-b32-n4/ebpf
+Stopped tracing; raw and processed outputs are in /home/shlin/Desktop/k8s-GPU-project/results/raw/20261218-151553-mps-resnet18-train-b32-n4/ebpf
+Appended 4 row(s) to results/bench-4080s-ebpf-20261218.csv; raw logs in /home/shlin/Desktop/k8s-GPU-project/results/raw/20261218-151553-mps-resnet18-train-b32-n4
+Started 2 Pod(s): mps-resnet18-infer-b32-n2-hog, measuring from 15:17:27 for 30s
+Tracing mps-resnet18-infer-b32-n2-hog to /home/shlin/Desktop/k8s-GPU-project/results/raw/20261218-151657-mps-resnet18-infer-b32-n2-hog/ebpf (scope=all, pid=184011)
+Processed 65 intervals for 2 cgroups in /home/shlin/Desktop/k8s-GPU-project/results/raw/20261218-151657-mps-resnet18-infer-b32-n2-hog/ebpf
+Stopped tracing; raw and processed outputs are in /home/shlin/Desktop/k8s-GPU-project/results/raw/20261218-151657-mps-resnet18-infer-b32-n2-hog/ebpf
+Appended 2 row(s) to results/bench-4080s-ebpf-20261218.csv; raw logs in /home/shlin/Desktop/k8s-GPU-project/results/raw/20261218-151657-mps-resnet18-infer-b32-n2-hog
+Started 4 Pod(s): mps-resnet18-infer-b32-n4-hog, measuring from 15:18:35 for 30s
+Tracing mps-resnet18-infer-b32-n4-hog to /home/shlin/Desktop/k8s-GPU-project/results/raw/20261218-151805-mps-resnet18-infer-b32-n4-hog/ebpf (scope=all, pid=186984)
+Processed 65 intervals for 4 cgroups in /home/shlin/Desktop/k8s-GPU-project/results/raw/20261218-151805-mps-resnet18-infer-b32-n4-hog/ebpf
+Stopped tracing; raw and processed outputs are in /home/shlin/Desktop/k8s-GPU-project/results/raw/20261218-151805-mps-resnet18-infer-b32-n4-hog/ebpf
+Appended 4 row(s) to results/bench-4080s-ebpf-20261218.csv; raw logs in /home/shlin/Desktop/k8s-GPU-project/results/raw/20261218-151805-mps-resnet18-infer-b32-n4-hog
+namespace/nvidia-device-plugin configured
+configmap/gpu-sharing-config unchanged
+node/rtx4080-super labeled
+node/rtx4080-super not labeled
+daemonset.apps/nvdp-mps-control-daemon restarted
+Waiting for daemon set "nvdp-mps-control-daemon" rollout to finish: 0 out of 1 new pods have been updated...
+Waiting for daemon set "nvdp-mps-control-daemon" rollout to finish: 0 out of 1 new pods have been updated...
+Waiting for daemon set "nvdp-mps-control-daemon" rollout to finish: 0 of 1 updated pods are available...
+daemon set "nvdp-mps-control-daemon" successfully rolled out
+daemonset.apps/nvdp restarted
+Waiting for daemon set "nvdp" rollout to finish: 0 out of 1 new pods have been updated...
+Waiting for daemon set "nvdp" rollout to finish: 0 of 1 updated pods are available...
+daemon set "nvdp" successfully rolled out
+MPS limit PASS: 50% SM per client.
+GPU allocation count PASS: 2. Run CUDA smoke test; this alone does not prove MPS execution.
+=== mps-r2 repeat 1/1
+Started 2 Pod(s): mps-r2-resnet18-infer-b1-n2, measuring from 15:19:52 for 30s
+Tracing mps-r2-resnet18-infer-b1-n2 to /home/shlin/Desktop/k8s-GPU-project/results/raw/20261218-151922-mps-r2-resnet18-infer-b1-n2/ebpf (scope=all, pid=191586)
+Processed 61 intervals for 2 cgroups in /home/shlin/Desktop/k8s-GPU-project/results/raw/20261218-151922-mps-r2-resnet18-infer-b1-n2/ebpf
+Stopped tracing; raw and processed outputs are in /home/shlin/Desktop/k8s-GPU-project/results/raw/20261218-151922-mps-r2-resnet18-infer-b1-n2/ebpf
+Appended 2 row(s) to results/bench-4080s-ebpf-20261218.csv; raw logs in /home/shlin/Desktop/k8s-GPU-project/results/raw/20261218-151922-mps-r2-resnet18-infer-b1-n2
+Started 2 Pod(s): mps-r2-resnet18-infer-b32-n2, measuring from 15:20:55 for 30s
+Tracing mps-r2-resnet18-infer-b32-n2 to /home/shlin/Desktop/k8s-GPU-project/results/raw/20261218-152025-mps-r2-resnet18-infer-b32-n2/ebpf (scope=all, pid=193747)
+Processed 61 intervals for 2 cgroups in /home/shlin/Desktop/k8s-GPU-project/results/raw/20261218-152025-mps-r2-resnet18-infer-b32-n2/ebpf
+Stopped tracing; raw and processed outputs are in /home/shlin/Desktop/k8s-GPU-project/results/raw/20261218-152025-mps-r2-resnet18-infer-b32-n2/ebpf
+Appended 2 row(s) to results/bench-4080s-ebpf-20261218.csv; raw logs in /home/shlin/Desktop/k8s-GPU-project/results/raw/20261218-152025-mps-r2-resnet18-infer-b32-n2
+Started 2 Pod(s): mps-r2-resnet18-train-b32-n2, measuring from 15:21:59 for 30s
+Tracing mps-r2-resnet18-train-b32-n2 to /home/shlin/Desktop/k8s-GPU-project/results/raw/20261218-152129-mps-r2-resnet18-train-b32-n2/ebpf (scope=all, pid=195698)
+Processed 62 intervals for 2 cgroups in /home/shlin/Desktop/k8s-GPU-project/results/raw/20261218-152129-mps-r2-resnet18-train-b32-n2/ebpf
+Stopped tracing; raw and processed outputs are in /home/shlin/Desktop/k8s-GPU-project/results/raw/20261218-152129-mps-r2-resnet18-train-b32-n2/ebpf
+Appended 2 row(s) to results/bench-4080s-ebpf-20261218.csv; raw logs in /home/shlin/Desktop/k8s-GPU-project/results/raw/20261218-152129-mps-r2-resnet18-train-b32-n2
+Started 2 Pod(s): mps-r2-resnet18-infer-b32-n2-hog, measuring from 15:23:03 for 30s
+Tracing mps-r2-resnet18-infer-b32-n2-hog to /home/shlin/Desktop/k8s-GPU-project/results/raw/20261218-152233-mps-r2-resnet18-infer-b32-n2-hog/ebpf (scope=all, pid=197631)
+Processed 66 intervals for 2 cgroups in /home/shlin/Desktop/k8s-GPU-project/results/raw/20261218-152233-mps-r2-resnet18-infer-b32-n2-hog/ebpf
+Stopped tracing; raw and processed outputs are in /home/shlin/Desktop/k8s-GPU-project/results/raw/20261218-152233-mps-r2-resnet18-infer-b32-n2-hog/ebpf
+Appended 2 row(s) to results/bench-4080s-ebpf-20261218.csv; raw logs in /home/shlin/Desktop/k8s-GPU-project/results/raw/20261218-152233-mps-r2-resnet18-infer-b32-n2-hog
+namespace/nvidia-device-plugin configured
+configmap/gpu-sharing-config unchanged
+node/rtx4080-super labeled
+node/rtx4080-super unlabeled
+daemonset.apps/nvdp restarted
+Waiting for daemon set "nvdp" rollout to finish: 0 out of 1 new pods have been updated...
+Waiting for daemon set "nvdp" rollout to finish: 0 out of 1 new pods have been updated...
+Waiting for daemon set "nvdp" rollout to finish: 0 of 1 updated pods are available...
+daemon set "nvdp" successfully rolled out
+GPU allocation count PASS: 1. Run CUDA smoke test; this alone does not prove MPS execution.
+Matrix done: results/bench-4080s-ebpf-20261218.csv

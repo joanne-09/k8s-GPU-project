@@ -1,0 +1,15 @@
+namespace/gpu-lab configured
+configmap/gpu-smoke-source configured
+pod/gpu-smoke-1 created
+pod/gpu-smoke-2 created
+pod/gpu-smoke-1 condition met
+cudaMemGetInfo free=4014 MiB total=15943 MiB
+MEMLIMIT allocated=3840 MiB in 15 chunks
+CUDA smoke PASS
+pod/gpu-smoke-2 condition met
+cudaMemGetInfo free=4014 MiB total=15943 MiB
+MEMLIMIT allocated=3840 MiB in 15 chunks
+CUDA smoke PASS
+Container execution overlap: 0.0s
+No observed overlap. Pre-pull image and repeat before claiming concurrent validation.
+Failed at line 54; stop here and inspect the error.

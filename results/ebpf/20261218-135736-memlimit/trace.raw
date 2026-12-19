@@ -1,0 +1,56 @@
+EBPF_START,2026-12-18T13:57:38+0800
+EBPF_INTERVAL,2026-12-18T13:57:39+0800
+
+
+
+
+
+
+@alloc_count[16228, cuMemAlloc_v2          ]: 62
+@alloc_success_count[16228, cuMemAlloc_v2          ]: 61
+@alloc_requested_bytes[16228, cuMemAlloc_v2          ]: 16642998272
+@alloc_bytes[16228, cuMemAlloc_v2          ]: 16374562816
+@free_count[16228, cuMemFree_v2           ]: 61
+EBPF_INTERVAL,2026-12-18T13:57:40+0800
+
+
+
+
+
+
+
+
+
+
+
+EBPF_INTERVAL,2026-12-18T13:57:41+0800
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

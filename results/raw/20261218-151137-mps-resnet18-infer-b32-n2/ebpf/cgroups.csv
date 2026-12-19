@@ -1,0 +1,3 @@
+pod_name,pod_index,container_id,cgroup_id,cgroup_path,recorded_at_utc
+gpu-bench-1,1,fed16f85b333cdb11c437c867e028ddec3456c74305bd77c07f97dcab2756a89,54730,/sys/fs/cgroup/kubepods.slice/kubepods-besteffort.slice/kubepods-besteffort-pod08613c15_5560_434a_9926_f852da01eb2d.slice/cri-containerd-fed16f85b333cdb11c437c867e028ddec3456c74305bd77c07f97dcab2756a89.scope,2026-12-18T07:11:39Z
+gpu-bench-2,2,fa6c5fecc5ad8246ae61f05f52474c1d869ed13dfb5d6bb8982975a0b5cbd715,54888,/sys/fs/cgroup/kubepods.slice/kubepods-besteffort.slice/kubepods-besteffort-podcecd6322_1786_4045_8c0b_b94584011134.slice/cri-containerd-fa6c5fecc5ad8246ae61f05f52474c1d869ed13dfb5d6bb8982975a0b5cbd715.scope,2026-12-18T07:11:39Z

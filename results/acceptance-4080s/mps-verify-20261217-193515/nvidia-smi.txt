@@ -1,0 +1,28 @@
+Thu Dec 17 19:35:19 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 580.196.07             Driver Version: 580.196.07     CUDA Version: 13.0     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA GeForce RTX 4080 ...    Off |   00000000:01:00.0 Off |                  N/A |
+|  0%   38C    P2             38W /  320W |     990MiB /  16376MiB |      2%   E. Process |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|    0   N/A  N/A           90761      G   /usr/bin/gnome-shell                      3MiB |
+|    0   N/A  N/A          173025      G   /usr/bin/gnome-shell                    188MiB |
+|    0   N/A  N/A          173363    C+G   ...c/gnome-remote-desktop-daemon        378MiB |
+|    0   N/A  N/A          173490      G   /usr/bin/Xwayland                         6MiB |
+|    0   N/A  N/A          210423    M+C   /tmp/smoke                               82MiB |
+|    0   N/A  N/A          210516      C   nvidia-cuda-mps-server                   30MiB |
+|    0   N/A  N/A          210581    M+C   /tmp/smoke                               82MiB |
+|    0   N/A  N/A          210762    M+C   /tmp/smoke                               82MiB |
+|    0   N/A  N/A          210895    M+C   /tmp/smoke                               82MiB |
++-----------------------------------------------------------------------------------------+

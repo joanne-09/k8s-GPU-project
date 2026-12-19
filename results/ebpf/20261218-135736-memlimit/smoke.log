@@ -1,0 +1,9 @@
+namespace/gpu-lab configured
+configmap/gpu-smoke-source configured
+pod/gpu-smoke-1 created
+pod/gpu-smoke-1 condition met
+cudaMemGetInfo free=15651 MiB total=15943 MiB
+MEMLIMIT allocated=15616 MiB in 61 chunks
+CUDA smoke PASS
+Container execution overlap: 1.0s
+PASS: CUDA completed. Container overlap does not prove simultaneous GPU kernels or MPS usage.

@@ -1,0 +1,2 @@
+pod_name,pod_index,container_id,cgroup_id,cgroup_path,recorded_at_utc
+gpu-smoke-1,1,5b81a273f1aa3f8f3152345ec9a84d127f954133c8a4720322447f34ef157f6e,16228,/sys/fs/cgroup/kubepods.slice/kubepods-besteffort.slice/kubepods-besteffort-podd529b5da_7ed5_4b96_a569_a19c9f2feeda.slice/cri-containerd-5b81a273f1aa3f8f3152345ec9a84d127f954133c8a4720322447f34ef157f6e.scope,2026-12-18T05:57:38Z
