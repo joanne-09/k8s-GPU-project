@@ -1,0 +1,214 @@
+# 補做實驗：分工與步驟
+
+日期：2026-12-20
+報告日期：12/22。投影片為 `slides/slides.md`。
+
+## 1. 為什麼要補
+
+目前的報告有兩個弱點：
+
+1. 隔離性只量了算力與記憶體，結論容易寫成「MPS 隔離較好」。NVIDIA 文件提到 MPS 有另一面：一個 client 發生致命 GPU 錯誤時，會通知同一張 GPU 上的所有 client，這些 client 都必須結束（[When to Use MPS](https://docs.nvidia.com/deploy/mps/when-to-use-mps.html)，"Memory Protection and Error Containment" 一節）。我們沒有驗證過。
+2. 有兩個結果只跑了一次：記憶體隔離（第 16 頁）與 eBPF 矩陣（第 19 頁）。另外，第 19 頁的圖是在全部掛 probe 時量的，而 exclusive batch 1 正是 overhead −15.7% 的情境。
+
+## 2. 總覽
+
+| 優先 | 實驗 | 負責 | 佔用主機 | 產出 | 更新投影片 |
+|---|---|---|---|---|---|
+| 1 | MPS 錯誤隔離 | A | 約 30 分鐘 | `results/fault-isolation-4080s.csv` | 第 16、21 頁 |
+| 2 | eBPF batch 1 只掛同步，3 輪 | C 跑，D 整理 | 約 40 分鐘 | `results/ebpf-sync-summary-4080s.csv` | 第 19 頁 |
+| 3 | 記憶體隔離再跑 2 次 | C | 約 30 分鐘 | `results/memory-isolation-4080s.csv` 追加列 | 第 16 頁 |
+| — | 重畫圖、更新投影片 | — | 不需要 | `slides/public/figures/`、`slides/slides.md` | 第 16、19、21 頁 |
+
+只跑現有腳本不夠，以下程式要先寫好，都不需要 GPU 主機，可以和實驗同時進行：
+
+| 要寫的程式 | 誰 | 用在 |
+|---|---|---|
+| `cuda/fault.cu`（規格見 4.2） | A | 實驗 1 |
+| 把多個 run 的 `pod-summary.csv` 彙整成平均 ± 標準差。`ebpf_process.py` 目前只有 `process` 與 `overhead` 兩個子命令，沒有跨 run 的彙整；原本的 `ebpf-matrix-summary-4080s.csv` 也沒有腳本可以重新產生 | D | 實驗 2 |
+| `scripts/14-plot-results.py` 的 `build_ebpf` 改為讀新的 summary 並畫誤差線 | E | 實驗 2 |
+
+## 3. 開始前檢查（每次登入主機都做）
+
+```bash
+git pull
+sudo true                             # 輸入密碼，先快取 sudo
+sudo k3s kubectl get pods -A          # 除了 kube-system、nvidia-device-plugin 以外不能有 Pod
+pgrep -a nvidia-cuda-mps              # 目前不是 MPS 模式時，不能有輸出
+nvidia-smi --query-compute-apps=pid,process_name --format=csv,noheader   # 應為空
+```
+
+有別人的 Pod 或 GPU 程序就停下來，在群組確認後再開始。跑完一律執行 `bash scripts/03-mode.sh exclusive`。
+
+**實驗 2 需要整段都能免密碼 sudo。** `12-ebpf-trace.sh` 用 `sudo -n` 啟動 bpftrace，sudo 快取預設約 15 分鐘就過期，但實驗 2 要跑約 40 分鐘，過期後會在中途停下，出現 `Passwordless sudo is required`。主機若沒有設定 NOPASSWD，開始前在同一個終端機執行：
+
+```bash
+sudo true
+while true; do sudo -n true; sleep 60; kill -0 "$$" 2>/dev/null || exit; done 2>/dev/null &
+keepalive=$!
+# …實驗結束後
+kill "$keepalive"
+```
+
+## 4. 實驗 1：MPS 錯誤隔離（A）
+
+### 4.1 要回答的問題
+
+一個 Pod 發生致命 GPU 錯誤時，同一張 GPU 上的另一個 Pod 會不會跟著失敗？在 time-slicing 和 MPS r=4 下各測一次。
+
+依 NVIDIA 文件，MPS 下鄰居應該也會收到錯誤；time-slicing 下鄰居使用自己的 context，預期不受影響。**這只是預期，以實測為準；結果和預期不同就照實記錄。**
+
+### 4.2 程式規格：新增 `cuda/fault.cu`
+
+沿用 `scripts/04-smoke.sh`，它會在每個 Pod 裡用 `nvcc` 編譯並執行同一支程式。Pod 名稱就是 hostname（`gpu-smoke-1`、`gpu-smoke-2`），程式依此決定角色：
+
+| 角色 | Pod | 行為 |
+|---|---|---|
+| faulter | `gpu-smoke-1` | 先正常跑 20 秒小 kernel，再啟動一個寫入非法位址的 kernel（例如寫入 null 指標），印出 `cudaDeviceSynchronize()` 回傳的錯誤 |
+| neighbor | 其他 Pod | 連續 60 秒反覆執行「小 kernel + `cudaDeviceSynchronize()`」，每次檢查錯誤；遇到第一個錯誤就結束 |
+
+要求：
+
+1. 每一行輸出都加上 **UTC 絕對時間**（到毫秒，例如用 `clock_gettime(CLOCK_REALTIME)`）。兩個 Pod 是各自啟動的，不能用「程式啟動後幾秒」互相對照。
+2. neighbor 開始迴圈時印出 `NEIGHBOR start <時間>`；結束時印出 `NEIGHBOR ok <時間> iterations=<n>`，或 `NEIGHBOR error <時間> err=<cudaGetErrorString>`。
+3. faulter 印出 `FAULT injected <時間> err=<錯誤字串>`。
+4. **兩個角色都要 `return 0`。** `04-smoke.sh` 用 `kubectl wait` 等 Pod 變成 Succeeded；程式回傳非 0 時，會等到 600 秒逾時才中止。回傳 0 才能讓兩個 Pod 的 log 都正常保存。結果看 log 內容判斷，不看 exit code。
+5. 時間抓得比較寬：`04-smoke.sh` 依序建立 Pod，每個 Pod 都要先用 `nvcc` 編譯，啟動時間會差好幾秒。判讀時先確認 `FAULT injected` 的時間落在 `NEIGHBOR start` 之後、neighbor 結束之前；不是的話，這次不算，重跑一次。
+6. 遇到錯誤就結束，是因為 MPS 在發生致命錯誤後，要等所有受影響的 client 都結束才會恢復。
+
+### 4.3 步驟
+
+```bash
+bash scripts/03-mode.sh time-slicing
+bash scripts/04-smoke.sh 2 fault
+mkdir -p results/fault-isolation/time-slicing
+cp validation/fault-2-*.txt results/fault-isolation/time-slicing/
+sudo dmesg -T | grep -i xid | tail -5 > results/fault-isolation/time-slicing/xid.txt
+sudo k3s kubectl delete pods -n gpu-lab -l app=gpu-smoke --wait=true
+
+bash scripts/03-mode.sh mps
+bash scripts/04-smoke.sh 2 fault
+mkdir -p results/fault-isolation/mps
+cp validation/fault-2-*.txt results/fault-isolation/mps/
+sudo dmesg -T | grep -i xid | tail -5 > results/fault-isolation/mps/xid.txt
+sudo tail -50 /run/nvidia/mps/nvidia.com/gpu/log/server.log > results/fault-isolation/mps/server-log.txt
+sudo k3s kubectl delete pods -n gpu-lab -l app=gpu-smoke --wait=true
+bash scripts/07-mps-verify.sh         # 確認 MPS server 恢復正常；會再跑一組 smoke Pod
+sudo k3s kubectl delete pods -n gpu-lab -l app=gpu-smoke --wait=true   # 07 不會刪 Pod，不刪的話下一行會失敗
+
+bash scripts/03-mode.sh exclusive
+```
+
+注意：
+
+- `validation/` 不進 git，所以要把結果複製到 `results/fault-isolation/`。
+- `dmesg` 可能包含以前的 Xid 紀錄，要用 `-T` 顯示的時間對照這次實驗。
+- 如果 MPS server 卡住、新的 Pod 起不來，重新執行 `bash scripts/03-mode.sh mps` 會重啟 daemon，並把這件事記到結果裡，因為這本身就是一個發現。
+- `04-smoke.sh` 最後的 overlap 檢查必須通過，代表兩個 Pod 確實同時執行。
+
+### 4.4 結果格式：`results/fault-isolation-4080s.csv`
+
+欄位比照 `memory-isolation-4080s.csv`：
+
+```
+mechanism,pod,role,outcome,detail
+time-slicing,1,faulter,<結果>,<錯誤字串與時間>
+time-slicing,2,neighbor,<completed 或 error>,<iterations 或錯誤字串與時間>
+mps,1,faulter,...
+mps,2,neighbor,...
+```
+
+完成後在群組貼出這 4 列，並說明 MPS server log 裡有沒有 fault 的紀錄。
+
+## 5. 實驗 2：eBPF batch 1 只掛同步，3 輪（C 跑、D 整理）
+
+### 5.1 目的
+
+讓第 19 頁的同步等待比例有 3 輪的平均與標準差，並改用 overhead 小於 1% 的 sync-only 模式量測。launch rate 需要全部掛 probe，所以那半張圖維持原本的單輪數據，在圖上註明。
+
+### 5.2 步驟（C）
+
+情境和原圖相同：exclusive 1 Pod；time-slicing、MPS r=4 各 1、2、4 Pods；MPS r=2 2 Pods。共 8 種情境，各 3 輪，約 40 分鐘。
+
+```bash
+OUT=results/bench-ebpf-sync-4080s.csv
+bench() { EBPF=1 EBPF_SCOPE=sync BATCH_SIZE=1 OUT=$OUT bash scripts/09-run-workload.sh resnet18-infer "$1"; }
+
+bash scripts/03-mode.sh exclusive;    for r in 1 2 3; do bench 1; done
+bash scripts/03-mode.sh time-slicing; for r in 1 2 3; do for n in 1 2 4; do bench $n; done; done
+bash scripts/03-mode.sh mps;          for r in 1 2 3; do for n in 1 2 4; do bench $n; done; done
+bash scripts/03-mode.sh mps-r2;       for r in 1 2 3; do bench 2; done
+bash scripts/03-mode.sh exclusive
+pgrep -a bpftrace || echo none        # 確認沒有殘留的 bpftrace
+```
+
+每次執行的 eBPF 結果在 `results/raw/<時間>-<情境>/ebpf/pod-summary.csv`。完成後 commit `results/bench-ebpf-sync-4080s.csv`，以及這 24 個 run 的 `results/raw/` 目錄。
+
+### 5.3 整理（D）
+
+需要寫一個小程式（見第 2 節），例如在 `ebpf_process.py` 加一個子命令：
+
+1. 讀取每個 run 的 `results/raw/<時間>-<模式>-resnet18-infer-b1-n<n>/ebpf/pod-summary.csv`，模式與 Pod 數從目錄名稱取得（`mps-r2` 本身含有 `-`，解析時要注意）。
+2. `09` 呼叫 `ebpf_process.py process --bench-csv` 時，已經排除 `late_start=1` 的 Pod。確認每個 run 的 Pod 數和目錄名稱的 n 一致，不一致就在群組回報。
+3. 每個 run：取各 Pod `sync_wait_ratio` 的平均。
+4. 每種情境：取 3 個 run 的平均與樣本標準差（ddof=1）。
+5. 輸出 `results/ebpf-sync-summary-4080s.csv`，欄位為 `mode,n,repeats,sync_wait_ratio_mean,sync_wait_ratio_sd`。
+6. 和原本 all-probes 的單輪數值並列比較，在群組說明差異。例如 exclusive 的 0.28% 有沒有改變、time-slicing 4 Pods 是否仍約 70%。
+
+## 6. 實驗 3：記憶體隔離再跑 2 次（C）
+
+做法和 12/18 相同（見 `results/supp-mem-20261218.log`），time-slicing 與 MPS r=4 各再跑 2 次：
+
+```bash
+bash scripts/03-mode.sh time-slicing
+HOG_MEM_MIB=15000 OUT=results/bench-mem-repeat.csv bash scripts/09-run-workload.sh resnet18-infer 2 --hog
+sudo k3s kubectl delete pods -n gpu-lab -l app=gpu-bench --wait=true
+# 再跑一次上面兩行
+
+bash scripts/03-mode.sh mps
+# 同樣的兩行跑兩次
+bash scripts/03-mode.sh exclusive
+```
+
+注意：
+
+- 有 Pod OOM 時，`09-run-workload.sh` 會印 `ERROR ... Pods kept for diagnosis` 並中止。這是預期行為，每次都要手動刪除 Pod 才能跑下一次。
+- **每次約 6–7 分鐘，中途不要按 Ctrl-C。** `09` 用 `kubectl wait` 等 Pod 變成 Succeeded，OOM 的 Pod 不會變成 Succeeded，要等 `START_DELAY + DURATION + 300` 秒（360 秒）逾時，之後才會保存所有 Pod 的 log。12/18 的兩次也是相隔約 7 分鐘。
+- 失敗的那一輪不會寫入 `OUT`，結果要從 `results/raw/<run>/pod-1.log`、`pod-2.log` 讀取，和 12/18 一樣。
+- 在 `results/memory-isolation-4080s.csv` 加一欄 `repeat`：原有 4 列填 1，新的填 2、3。
+
+## 7. 實驗結果要放的位置（E）
+
+`slides/slides.md` 已經預留好位置，以淡灰色的「待補」「待更新」標示（`class="todo"`）。在檔案裡搜尋 `todo` 就能全部找到（第 16、19、21 頁，共 14 個標示）。結果出來後，把文字換成實際數據，並拿掉 `todo`。
+
+| 頁 | 預留的位置 | 填入什麼 | 來源 |
+|---|---|---|---|
+| 16 記憶體與錯誤隔離 | 表格「3 次中鄰居 OOM 的次數」那列 | time-slicing 與 MPS r=4 各自 3 次中鄰居 OOM 幾次 | 實驗 3 |
+| 16 | 表格「發生致命錯誤的 Pod 的鄰居」那列 | 鄰居是否收到錯誤、錯誤字串（簡短） | 實驗 1 |
+| 16 | 來源欄的「3 次（待補，目前 1 次）」與 `fault-isolation-4080s.csv` | 實際次數與檔名 | 實驗 1、3 |
+| 16 | 結論句後面的「待補：加上錯誤隔離的結果」 | 一句話說明錯誤隔離的結果 | 實驗 1 |
+| 16 | 「待補：把標題改成結論句」 | 依結果寫標題，例如「time-slicing 的鄰居 OOM，MPS 的鄰居跟著出錯」（照實測寫），然後刪掉這行 | 實驗 1、3 |
+| 19 eBPF 同步等待 | 圖下方的待補說明 | 重畫 `ebpf-sync.png`，左半張改用 sync-only 3 輪平均 ± 標準差；更新粗體結論句的數字與來源欄，右半張 launch rate 註明「all probes、單輪」，然後刪掉這行 | 實驗 2 |
+| 21 結論 | 「代價：錯誤隔離」那列 | 兩種機制的錯誤隔離結果，一句話 | 實驗 1 |
+| 21 | 「差異從哪來」那列的「待更新」 | 換成 sync-only 的平均值 | 實驗 2 |
+| 21 | 限制欄的「記憶體壓力與 eBPF 矩陣各只跑一次」 | 補跑完成的就刪掉 | 實驗 2、3 |
+
+講者備註裡也標了「待補」「待更新」（第 16、20、21 頁），請一起改。第 16 頁加了兩列，C 的時間會多約 10 秒，彩排時確認總長。
+
+`scripts/14-plot-results.py` 的 `build_ebpf` 目前只讀 `ebpf-matrix-summary-4080s.csv`，沒有誤差線。要改成：同步等待比例讀新的 summary 並畫誤差線，launch rate 維持讀舊檔。改完執行 `python scripts/14-plot-results.py`。
+
+### 備案（來不及完成時）
+
+| 沒完成的實驗 | 投影片怎麼改 |
+|---|---|
+| 1 錯誤隔離 | 刪掉第 16 頁與第 21 頁的錯誤隔離那列、第 16 頁開頭「錯誤：一個 Pod 故意存取非法記憶體。」那句、結論句後的待補，以及來源欄的 `fault-isolation-4080s.csv`；第 16 頁標題改回「記憶體隔離：time-slicing 的鄰居 OOM」；第 21 頁限制欄加一句：「MPS 的錯誤隔離較弱：依 NVIDIA 文件，一個 client 的致命錯誤會通知同一張 GPU 上的所有 client」 |
+| 2 eBPF | 刪掉第 19 頁的待補說明與第 21 頁的「待更新」，其餘維持現狀 |
+| 3 記憶體 | 刪掉第 16 頁「3 次中鄰居 OOM 的次數」那列，來源欄改回「單次案例」 |
+
+不論哪一項沒完成，第 21 頁限制欄都只刪掉已補跑的部分；沒補跑的保留原文，只拿掉淡灰色的 `todo`。講者備註裡對應的「待補」也要刪掉。
+
+## 8. 共通規則
+
+- 只有一台 GPU 主機，同一時間只能有一個人跑實驗。
+- 不估算、不補值。結果和預期不同就照實記錄，失敗的 run 也要保留 log。
+- 原始 log 與 CSV 都要 commit 到 `results/`，主機名稱與 IP 要先遮掉。
+- 跑完在群組回報：做了哪些、產出檔名、有沒有異常。
