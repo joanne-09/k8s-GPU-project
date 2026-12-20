@@ -45,12 +45,47 @@
 | `scripts/08-build-workload.sh`～`11-run-matrix.sh` | B 的 workload 映像與量測腳本，見 [workload/README.md](workload/README.md) |
 | `scripts/12-ebpf-trace.sh`、`scripts/ebpf_process.py` | bpftrace CUDA uprobe 與 tidy CSV 後處理，見下方〈給 D〉 |
 | `scripts/13-ebpf-overhead.sh` | 比較 no-probe、sync-only、all-probe 的 benchmark overhead |
+| `scripts/15-supplementary-experiments.sh` | 補跑效能重複測量、compute hog 隔離、記憶體壓力與整卡 GPU 取樣 |
+| `scripts/16-gpu-utilization-analysis.py` | 按 workload 量測時間分析既有整卡 GPU samples，並與正式 throughput 摘要合併 |
 | `cuda/smoke.cu` | 300 次小 kernel，保留 context 約 30 秒 |
 | `cuda/memlimit.cu` | 每次 256 MiB 配置到失敗，量出單一 Pod 可用的 GPU 記憶體 |
 | `configs/sharing-configmap.yaml` | 各模式的 device plugin 設定：time-slicing 與 `mps` 為 replicas 4，`mps-r2` 為 replicas 2 |
 | `manifests/plugin-helmchart.yaml` | 透過 K3s 內建 Helm controller 安裝 device plugin |
 
-所有結果寫入 `validation/`，該目錄已在 `.gitignore`。
+環境驗收結果寫入 `validation/`；B benchmark 與補充實驗資料寫入 `results/`。兩者均已加入 `.gitignore`。
+
+### 補充實驗（原生 Linux GPU 主機）
+
+`15-supplementary-experiments.sh` 將補測輸出集中在新的 `results/supplementary-<時間>/` 目錄；benchmark 原始 Pod log 和 GPU samples 也會保留。預設 `all` 會執行 5 輪效能矩陣、3 輪 batch 1 compute hog 隔離測試，以及 time-slicing/MPS 各 3 輪記憶體壓力測試。完整流程耗時較長。
+
+```bash
+# 執行完整補測
+bash scripts/15-supplementary-experiments.sh
+
+# 只跑指定階段
+bash scripts/15-supplementary-experiments.sh matrix
+bash scripts/15-supplementary-experiments.sh isolation
+bash scripts/15-supplementary-experiments.sh memory
+
+# 調整次數、batch、測試時間與 hog 額外顯存
+REPEATS=5 INFER_BATCHES="1 32" ISOLATION_REPEATS=3 MEMORY_REPEATS=3 \
+MEM_HOG_MIB=12000 DURATION=30 WARMUP=20 START_DELAY=30 \
+bash scripts/15-supplementary-experiments.sh all
+```
+
+此腳本包含 MPS，因此只可在已驗證的原生 Linux GPU 主機執行，不能在 WSL2 使用。記憶體壓力預設額外配置 12,000 MiB，適用於 16 GB GPU；較小顯存請降低 `MEM_HOG_MIB`。記憶體測試中的 OOM 會保留狀態、Pod 描述與 log，再清除實驗 Pod 以繼續下一輪。整卡 GPU 取樣不代表 per-Pod 利用率；每輪 benchmark 也會自行保存整卡 samples。
+
+### 分析既有 GPU utilization samples
+
+`16-gpu-utilization-analysis.py` 不啟動 GPU workload；它分析 `results/raw/` 中既有的 `gpu-samples.csv`，只取所有 Pod 共同的 `started_at`–`finished_at` 量測區間。預設用正式 benchmark CSV 篩掉 pilot／診斷 run，並排除 `ebpf/` 目錄下有 tracing overhead 的 run。輸出包含逐輪 `per-run.csv`、分組 `summary.csv` 與 `analysis.md`。
+
+```bash
+python scripts/16-gpu-utilization-analysis.py --device "RTX 4080 SUPER"
+# 若 nvidia-smi 的 timestamp 不是台北時區，指定 GPU 主機當時的時區
+python scripts/16-gpu-utilization-analysis.py --timezone Asia/Taipei --device "RTX 4080 SUPER"
+```
+
+預設結果寫入 `results/gpu-utilization-<時間>/`。報告會同時列 throughput 與整卡 GPU busy-time；`utilization.gpu` 表示取樣期間至少有一個 kernel 執行的時間比例，不是 SM occupancy，也無法分到每個 Pod。需要分析含 eBPF 的 run 時可加 `--include-ebpf`，但要和無 probe 正式效能分開解讀。
 
 ## 1. 前置條件
 

@@ -9,6 +9,7 @@
 
 1. 隔離性只量了算力與記憶體，結論容易寫成「MPS 隔離較好」。NVIDIA 文件提到 MPS 有另一面：一個 client 發生致命 GPU 錯誤時，會通知同一張 GPU 上的所有 client，這些 client 都必須結束（[When to Use MPS](https://docs.nvidia.com/deploy/mps/when-to-use-mps.html)，"Memory Protection and Error Containment" 一節）。我們沒有驗證過。
 2. 有兩個結果只跑了一次：記憶體隔離（第 16 頁）與 eBPF 矩陣（第 19 頁）。另外，第 19 頁的圖是在全部掛 probe 時量的，而 exclusive batch 1 正是 overhead −15.7% 的情境。
+3. 報告尚未整理每個 workload 量測區間內的 GPU utilization samples，無法把小 batch 的 throughput 結果與整卡 kernel-active time 並列。`09-run-workload.sh` 已保存整卡 samples，可從既有 raw runs 分析，不必新增 GPU workload。
 
 ## 2. 總覽
 
@@ -17,6 +18,7 @@
 | 1 | MPS 錯誤隔離 | A | 約 30 分鐘 | `results/fault-isolation-4080s.csv` | 第 16、21 頁 |
 | 2 | eBPF batch 1 只掛同步，3 輪 | C 跑，D 整理 | 約 40 分鐘 | `results/ebpf-sync-summary-4080s.csv` | 第 19 頁 |
 | 3 | 記憶體隔離再跑 2 次 | C | 約 30 分鐘 | `results/memory-isolation-4080s.csv` 追加列 | 第 16 頁 |
+| 4 | GPU utilization samples 分析 | E | 不佔 GPU 主機（分析既有資料） | `results/gpu-utilization-analysis/` | 動機、擴展性與結論頁 |
 | — | 重畫圖、更新投影片 | — | 不需要 | `slides/public/figures/`、`slides/slides.md` | 第 16、19、21 頁 |
 
 只跑現有腳本不夠，以下程式要先寫好，都不需要 GPU 主機，可以和實驗同時進行：
@@ -212,3 +214,59 @@ bash scripts/03-mode.sh exclusive
 - 不估算、不補值。結果和預期不同就照實記錄，失敗的 run 也要保留 log。
 - 原始 log 與 CSV 都要 commit 到 `results/`，主機名稱與 IP 要先遮掉。
 - 跑完在群組回報：做了哪些、產出檔名、有沒有異常。
+
+## 9. 實驗 4：GPU utilization samples 分析（E）
+
+### 9.1 要回答的問題
+
+1. Exclusive 單 Pod 的小 batch inference 是否比較常出現沒有 kernel 執行的取樣區間？
+2. 增加 Pod 後整卡 kernel-active time 是否改變？這個改變是否伴隨合計 throughput 增加？
+3. `nvidia-smi` 的整卡 utilization 能支持到什麼程度的「GPU 使用率低」判斷？
+
+此分析使用既有 `results/raw/<run>/gpu-samples.csv` 與 Pod log，不重跑 workload。它是整卡資料，無法指出是哪個 Pod 使用 GPU。
+
+### 9.2 執行分析
+
+在 `k8s-GPU-project` repo 根目錄執行；可在 Windows 或 Linux 上用 Python 分析已保存資料，不需要連 GPU 主機：
+
+```bash
+python scripts/16-gpu-utilization-analysis.py \
+  --timezone Asia/Taipei \
+  --device "RTX 4080 SUPER"
+```
+
+預設參考 `results/bench-4080s-20261217.csv` 與 `results/supp-4080s-20261218.csv`，只保留對應正式 benchmark 的 run，並排除含 `ebpf/` 子目錄的 tracing runs。若取樣時間戳記不是台北時區，請將 `--timezone` 改成 GPU 主機當時的時區。
+
+輸出預設在 `results/gpu-utilization-<時間>/`：
+
+| 檔案 | 內容 |
+|---|---|
+| `per-run.csv` | 每輪量測區間內的 utilization、顯存與功耗摘要，並附 benchmark throughput 欄位 |
+| `summary.csv` | 依 GPU、模式、workload、batch 與 Pod 數彙整跨輪平均、標準差及範圍 |
+| `analysis.md` | 主要情境表格、資料範圍及解讀限制 |
+
+腳本會用每輪所有 Pod `started_at`／`finished_at` 的交集篩選 GPU samples，排除暖機、Pod 建立與結束後的取樣。也會依 GPU 型號分組，避免 RTX 5070 Ti pilot 與 RTX 4080 SUPER 正式資料混在一起。
+
+### 9.3 目前結果
+
+使用本 repo 目前保存的 RTX 4080 SUPER 正式 raw data，主要 inference 情境如下。GPU busy-time 為每輪平均後再取三輪平均；SD 是三輪 run-mean 的樣本標準差。throughput 相對 exclusive 的百分比取正式 benchmark summary。
+
+| 情境 | 整卡 GPU busy-time 平均 ± SD | 三輪平均範圍 | 合計 throughput 相對 exclusive |
+|---|---:|---:|---:|
+| Exclusive，1 Pod，batch 1 | 86.4% ± 3.2 個百分點 | 82.7–88.6% | 基準 |
+| Exclusive，1 Pod，batch 8 | 97.9% ± 1.9 個百分點 | 95.7–99.0% | 基準 |
+| Exclusive，1 Pod，batch 32 | 98.9% ± 1.9 個百分點 | 96.7–100.0% | 基準 |
+| Time-slicing，4 Pods，batch 1 | 97.8% ± 1.9 個百分點 | 96.7–100.0% | −1.0% |
+| MPS r=4，4 Pods，batch 1 | 98.9% ± 1.9 個百分點 | 96.7–100.0% | +72.4% |
+
+正式 benchmark 中 batch 1 exclusive 的整卡 busy-time 低於 batch 8／32；與 MPS 4 Pod 的 throughput 增幅合看，結果支持「小 batch workload 可能留下可共享的時間空檔」。Time-slicing 4 Pod 的 busy-time 上升、throughput 卻約持平，表示 GPU busy-time 增加本身不保證完成更多工作。
+
+### 9.4 解讀限制
+
+- NVIDIA `utilization.gpu` 表示過去取樣期間內至少一個 kernel 在 GPU 上執行的時間比例；它不是 SM occupancy，也不是算力使用百分比。參考 [NVIDIA nvidia-smi 文件](https://docs.nvidia.com/deploy/nvidia-smi/)。
+- MPS r=4 單 Pod 受 25% active-thread 上限時，整卡 busy-time 仍接近 98%；這正說明 kernel-active time 不能當作 GPU 算力用量。
+- 取樣約每秒一次，無法解析短於取樣週期的 kernel 閒置／執行細節。
+- 整卡 samples 不能拆成 per-Pod utilization，也不能證明多個 GPU kernels 同時執行。Pod 級 GPU 指標及 kernel overlap 仍需額外 profiler／instrumentation 實驗。
+- 本次原始資料有 123 個符合參考資料的有效 raw runs；其中每個列出的主要 inference 情境均有三輪。eBPF run 預設排除，因 tracing overhead 會改變測試條件。
+
+本實驗能補充對整卡 kernel-active time 的觀察，但不把「GPU 使用率低」擴大解讀成 SM 算力未充分使用。對假設的判斷應與 throughput、latency 及更直接的 GPU profiling 證據一併呈現。
