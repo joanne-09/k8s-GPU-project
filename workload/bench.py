@@ -20,7 +20,7 @@ COLUMNS = [
     # Agreed with E first; extra columns follow.
     'mechanism', 'n_workloads', 'workload', 'throughput', 'p50_ms', 'p99_ms',
     'pod_index', 'batch_size', 'iterations', 'measured_s', 'started_at', 'finished_at',
-    'peak_mem_mib', 'late_start',
+    'peak_mem_mib', 'late_start', 'precision',
 ]
 WORKLOADS = ('resnet18-infer', 'resnet18-train', 'hog')
 
@@ -33,6 +33,8 @@ def parse_args():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--workload', default=env('WORKLOAD', 'resnet18-infer'), choices=WORKLOADS)
     p.add_argument('--batch-size', type=int, default=int(env('BATCH_SIZE', 32)))
+    p.add_argument('--precision', choices=('fp32', 'fp16'), default=env('PRECISION', 'fp32'),
+                   help='inference precision; fp16 uses CUDA autocast')
     p.add_argument('--warmup', type=int, default=int(env('WARMUP', 20)), help='warm-up iterations, not measured')
     p.add_argument('--duration', type=float, default=float(env('DURATION', 30)), help='measured seconds')
     p.add_argument('--start-at', type=float, default=float(env('START_AT', 0)),
@@ -44,7 +46,10 @@ def parse_args():
     p.add_argument('--hog-mem-mib', type=int, default=int(env('HOG_MEM_MIB', 0)),
                    help='hog only: extra GPU memory to hold')
     p.add_argument('--csv', default=env('CSV_OUT', ''), help='append the row to this file as well')
-    return p.parse_args()
+    args = p.parse_args()
+    if args.precision == 'fp16' and args.workload != 'resnet18-infer':
+        p.error('--precision fp16 is currently supported for resnet18-infer only')
+    return args
 
 
 def percentile(sorted_vals, q):
@@ -76,7 +81,9 @@ def build_step(args, device):
 
         def step():
             with torch.inference_mode():
-                model(x)
+                with torch.autocast(device_type='cuda', dtype=torch.float16,
+                                    enabled=args.precision == 'fp16'):
+                    model(x)
         return step, args.batch_size
 
     y = torch.randint(0, 1000, (args.batch_size,), device=device)
@@ -149,6 +156,7 @@ def main():
         'finished_at': iso(finished),
         'peak_mem_mib': round(torch.cuda.max_memory_allocated() / 2**20),
         'late_start': late,
+        'precision': args.precision,
     }
     buf = io.StringIO()
     csv.DictWriter(buf, COLUMNS, lineterminator='').writerow(row)

@@ -96,16 +96,16 @@ def number(row: dict[str, str], key: str) -> float | None:
         return None
 
 
-def load_throughput(path: Path) -> dict[tuple[str, int, str, int, int], dict[str, str]]:
+def load_throughput(path: Path) -> dict[tuple[str, int, str, int, int, str], dict[str, str]]:
     if not path.exists():
         return {}
-    data: dict[tuple[str, int, str, int, int], dict[str, str]] = {}
+    data: dict[tuple[str, int, str, int, int, str], dict[str, str]] = {}
     with path.open("r", encoding="utf-8-sig", newline="") as handle:
         for row in csv.DictReader(handle):
             try:
                 key = (
                     row["mechanism"], int(row["n_workloads"]), row["workload"],
-                    int(row["batch_size"]), int(row["hog"]),
+                    int(row["batch_size"]), int(row["hog"]), row.get("precision", "fp32"),
                 )
                 data[key] = row
             except (KeyError, ValueError):
@@ -273,7 +273,12 @@ def main() -> int:
             skipped.append((run_dir.name, "no valid GPU samples inside common measurement window"))
             continue
 
-        key = (mode, n_pods, workload, batch, hog)
+        precisions = {record.get("precision", "fp32").strip() or "fp32" for record in pod_records}
+        if len(precisions) != 1:
+            skipped.append((run_dir.name, "Pods used mixed precision settings"))
+            continue
+        precision = precisions.pop()
+        key = (mode, n_pods, workload, batch, hog, precision)
         # The checked-in throughput summary is for RTX 4080 SUPER only.
         bench = throughput.get(key, {}) if "RTX 4080 SUPER" in device else {}
         per_run.append({
@@ -283,6 +288,7 @@ def main() -> int:
             "n_pods": n_pods,
             "workload": workload,
             "batch_size": batch,
+            "precision": precision,
             "hog": hog,
             "window_start_utc": start.isoformat(),
             "window_end_utc": end.isoformat(),
@@ -306,24 +312,26 @@ def main() -> int:
     per_run_fields = list(per_run[0].keys())
     write_csv(out_dir / "per-run.csv", per_run, per_run_fields)
 
-    grouped: dict[tuple[str, str, int, str, int, int], list[dict[str, object]]] = defaultdict(list)
+    grouped: dict[tuple[str, str, int, str, int, str, int], list[dict[str, object]]] = defaultdict(list)
     for row in per_run:
         grouped[(str(row["device"]), str(row["mode"]), int(row["n_pods"]), str(row["workload"]),
-                 int(row["batch_size"]), int(row["hog"]))].append(row)
+                 int(row["batch_size"]), str(row["precision"]), int(row["hog"]))].append(row)
     summary_rows: list[dict[str, object]] = []
     for key, runs in sorted(grouped.items()):
-        device, mode, n_pods, workload, batch, hog = key
+        device, mode, n_pods, workload, batch, precision, hog = key
         means = [float(row["gpu_util_mean_pct"]) for row in runs]
         lows = [float(row["samples_below_threshold_pct"]) for row in runs]
         medians = [float(row["gpu_util_median_pct"]) for row in runs]
         p95s = [float(row["gpu_util_p95_pct"]) for row in runs]
-        bench = throughput.get((mode, n_pods, workload, batch, hog), {})
+        # The checked-in throughput summary is for RTX 4080 SUPER only.
+        bench = throughput.get((mode, n_pods, workload, batch, hog, precision), {}) if "RTX 4080 SUPER" in device else {}
         summary_rows.append({
             "device": device,
             "mode": mode,
             "n_pods": n_pods,
             "workload": workload,
             "batch_size": batch,
+            "precision": precision,
             "hog": hog,
             "valid_repeats": len(runs),
             "gpu_util_mean_pct": statistics.mean(means),
@@ -344,7 +352,7 @@ def main() -> int:
 
     key_rows = [
         row for row in summary_rows
-        if row["workload"] == "resnet18-infer" and row["batch_size"] in (1, 8, 32)
+        if row["workload"] == "resnet18-infer" and row["batch_size"] in (1, 2, 4, 8, 16, 32)
         and row["hog"] == 0 and (
             (row["mode"] == "exclusive" and row["n_pods"] == 1)
             or (row["mode"] == "time-slicing" and row["n_pods"] in (1, 2, 4))
@@ -365,8 +373,8 @@ def main() -> int:
         "",
         "## Selected inference scenarios",
         "",
-        "| GPU | Mode | Pods | Batch | Runs | GPU busy-time mean ± between-run SD | Run-mean range | Below-threshold samples | Throughput mean | vs exclusive |",
-        "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|",
+        "| GPU | Mode | Pods | Batch | Precision | Runs | GPU busy-time mean ± between-run SD | Run-mean range | Below-threshold samples | Throughput mean | vs exclusive |",
+        "|---|---|---:|---:|---|---:|---:|---:|---:|---:|---:|",
     ]
     for row in key_rows:
         sd = row["gpu_util_between_run_sd_pct"]
@@ -374,7 +382,7 @@ def main() -> int:
         throughput_text = f"{float(row['throughput_mean_images_s']):.1f}" if row["throughput_mean_images_s"] != "" else "n/a"
         vs_text = f"{float(row['vs_exclusive_pct']):+.1f}%" if row["vs_exclusive_pct"] != "" else "n/a"
         lines.append(
-            f"| {row['device']} | {row['mode']} | {row['n_pods']} | {row['batch_size']} | {row['valid_repeats']} | "
+            f"| {row['device']} | {row['mode']} | {row['n_pods']} | {row['batch_size']} | {row['precision']} | {row['valid_repeats']} | "
             f"{float(row['gpu_util_mean_pct']):.1f}% ± {sd_text} pp | "
             f"{float(row['run_mean_min_pct']):.1f}–{float(row['run_mean_max_pct']):.1f}% | "
             f"{float(row['samples_below_threshold_mean_pct']):.1f}% | {throughput_text} images/s | {vs_text} |"

@@ -47,6 +47,7 @@
 | `scripts/13-ebpf-overhead.sh` | 比較 no-probe、sync-only、all-probe 的 benchmark overhead |
 | `scripts/15-supplementary-experiments.sh` | 補跑效能重複測量、compute hog 隔離、記憶體壓力與整卡 GPU 取樣 |
 | `scripts/16-gpu-utilization-analysis.py` | 按 workload 量測時間分析既有整卡 GPU samples，並與正式 throughput 摘要合併 |
+| `scripts/17-throughput-optimization.sh` | 比較 batch 16 的 Pod 擴展與 FP32／FP16 inference throughput |
 | `cuda/smoke.cu` | 300 次小 kernel，保留 context 約 30 秒 |
 | `cuda/memlimit.cu` | 每次 256 MiB 配置到失敗，量出單一 Pod 可用的 GPU 記憶體 |
 | `configs/sharing-configmap.yaml` | 各模式的 device plugin 設定：time-slicing 與 `mps` 為 replicas 4，`mps-r2` 為 replicas 2 |

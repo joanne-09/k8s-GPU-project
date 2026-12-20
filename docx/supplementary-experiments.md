@@ -19,6 +19,7 @@
 | 2 | eBPF batch 1 只掛同步，3 輪 | C 跑，D 整理 | 約 40 分鐘 | `results/ebpf-sync-summary-4080s.csv` | 第 19 頁 |
 | 3 | 記憶體隔離再跑 2 次 | C | 約 30 分鐘 | `results/memory-isolation-4080s.csv` 追加列 | 第 16 頁 |
 | 4 | GPU utilization samples 分析 | E | 不佔 GPU 主機（分析既有資料） | `results/gpu-utilization-analysis/` | 動機、擴展性與結論頁 |
+| 5 | Throughput optimization: batch 16 scaling and FP16 | A/B | WSL2 RTX 4050 or native Linux GPU | `results/exploratory-optimization-*/` | GPU efficiency and tuning conclusions |
 | — | 重畫圖、更新投影片 | — | 不需要 | `slides/public/figures/`、`slides/slides.md` | 第 16、19、21 頁 |
 
 只跑現有腳本不夠，以下程式要先寫好，都不需要 GPU 主機，可以和實驗同時進行：
@@ -270,3 +271,46 @@ python scripts/16-gpu-utilization-analysis.py \
 - 本次原始資料有 123 個符合參考資料的有效 raw runs；其中每個列出的主要 inference 情境均有三輪。eBPF run 預設排除，因 tracing overhead 會改變測試條件。
 
 本實驗能補充對整卡 kernel-active time 的觀察，但不把「GPU 使用率低」擴大解讀成 SM 算力未充分使用。對假設的判斷應與 throughput、latency 及更直接的 GPU profiling 證據一併呈現。
+
+## 10. 實驗 5：Throughput optimization（batch scaling 與 FP16）
+
+### 10.1 實驗問題
+
+本機 WSL2 RTX 4050 的探索資料顯示，單 Pod batch 16 約 1,622 images/s，高於 batch 8 的約 1,503；batch 32 約 1,459。batch 2／4／8 增加到 2／4 Pods 時總 throughput 下降，因此本實驗補測 batch 16 的 Pod scaling，並另測 FP16 autocast。這些本機結果只用來提出下一個測試，不列入正式報告。
+
+1. batch 16 的 ResNet-18 inference 在 time-slicing 下，1、2、4 Pods 的總 throughput、每 Pod throughput 與延遲如何變化？
+2. 固定 exclusive 單 Pod 與 batch 16 時，FP16 autocast 是否比 FP32 提高 throughput，增加多少顯存？
+3. throughput 提升是否伴隨 batch iteration latency 上升，或出現 OOM／晚啟動？
+
+### 10.2 執行方式
+
+`workload/bench.py` 新增 `--precision fp32|fp16`；FP16 僅用於 inference，透過 CUDA autocast 執行。參考 [PyTorch AMP 文件](https://docs.pytorch.org/docs/stable/amp.html)。修改 workload 後先重新建置並匯入 K3s image，再執行腳本：
+
+```bash
+sudo bash scripts/08-build-workload.sh
+REPEATS=3 BATCH_SIZE=16 DURATION=30 WARMUP=20 START_DELAY=30 \
+  bash scripts/17-throughput-optimization.sh all
+```
+
+分段執行時，可指定 `scaling` 或 `precision`：
+
+```bash
+REPEATS=3 BATCH_SIZE=16 bash scripts/17-throughput-optimization.sh scaling
+REPEATS=3 BATCH_SIZE=16 bash scripts/17-throughput-optimization.sh precision
+```
+
+`all` 會先在 time-slicing 下測 batch 16、1／2／4 Pods，再切到 exclusive 單 Pod，交錯測 FP32 與 FP16，降低測試順序、時脈與溫度漂移造成的偏差。預設各做三輪。WSL2 可執行這兩項測試；本腳本不啟用 MPS。
+
+結果輸出至 `results/exploratory-optimization-<時間>/`：`batch16-pod-scaling.csv`、`precision.csv`、`session.log`，以及各輪 `results/raw/<run>/` 的 Pod log 和 GPU samples。`precision` 欄位會在 benchmark CSV 明確記錄 FP32 或 FP16。
+
+### 10.3 判讀方式
+
+- concurrent Pods 的總 throughput 要把同一輪各 Pod 的 `throughput` 相加；不要把每 Pod 平均 throughput 當成整卡總 throughput。
+- 將 batch 16 scaling 與 FP32／FP16 分開比較。先看吞吐，再看 p50／p99 batch iteration 時間、`peak_mem_mib`、是否 OOM 與 `late_start`。
+- 若 FP16 throughput 提升，表示此模型與 GPU 可從混合精度執行獲益；不能由此推論實際模型精度已符合需求。
+- p50／p99 是每次 batch iteration 的計算時間，不是線上服務每筆請求的延遲。此 benchmark 使用隨機初始化權重（`weights=None`）及 GPU 上的合成輸入，只驗證執行效能，不驗證模型準確率或資料管線效能。
+- 整卡 GPU samples 無法歸因到個別 Pod；GPU busy-time 接近 100% 也不代表 SM occupancy 或有效算力已滿。
+
+### 10.4 限制
+
+本測試是單機探索性 microbenchmark，結果依賴 GPU、PyTorch、CUDA 與 WSL／Linux 環境。若要得出可用於服務部署的結論，需以實際模型與固定驗證資料檢查 FP16 數值品質，再以請求到達率、動態 batching 與端到端 p50／p99 latency 重測。與原生 Linux 或其他 GPU 的結果分開報告。

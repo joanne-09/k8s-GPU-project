@@ -49,6 +49,7 @@
 | `started_at`、`finished_at` | 量測區間（UTC） |
 | `peak_mem_mib` | PyTorch 配置的 GPU 記憶體峰值，不含 CUDA context |
 | `late_start` | 1 代表沒趕上共同起點 |
+| `precision` | `fp32` 為預設；inference 可用 `fp16` 啟用 CUDA autocast |
 
 ## 用法
 
