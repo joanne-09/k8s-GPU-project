@@ -1,0 +1,16 @@
+namespace/gpu-lab configured
+configmap/gpu-smoke-source configured
+pod/gpu-smoke-1 created
+pod/gpu-smoke-2 created
+pod/gpu-smoke-1 condition met
+POD gpu-smoke-1
+FAULTER start 2026-12-21T09:34:27.748Z
+FAULTER normal-phase-done 2026-12-21T09:34:47.752Z iterations=1963
+FAULT injected 2026-12-21T09:34:47.760Z err=an illegal memory access was encountered (cudaErrorIllegalAddress)
+pod/gpu-smoke-2 condition met
+POD gpu-smoke-2
+NEIGHBOR start 2026-12-21T09:34:27.781Z
+NEIGHBOR ok 2026-12-21T09:35:27.781Z iterations=56232
+Container execution overlap: 20.0s
+PASS: CUDA completed. Container overlap does not prove simultaneous GPU kernels or MPS usage.
+smoke exit=0

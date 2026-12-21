@@ -1,0 +1,46 @@
+[2026-12-21 09:37:40.626 Server    80] Received new client request for {PID: 0, Context ID: 1}
+[2026-12-21 09:37:40.626 Server    80] Client {PID: 0, Context ID: 0} connected
+[2026-12-21 09:37:40.626 Server    80] Creating worker thread for client {PID: 0, Context ID: 0}
+[2026-12-21 09:37:40.635 Server    80] Server failed to recevie command with status 806, assuming client {PID: 0, Context ID: 0} exit
+[2026-12-21 09:37:40.635 Server    80] Client process 0 disconnected
+[2026-12-21 09:37:40.695 Server    80] Received new client request for {PID: 0, Context ID: 0}
+[2026-12-21 09:37:40.695 Server    80] Client {PID: 0, Context ID: 0} connected
+[2026-12-21 09:37:40.695 Server    80] Creating worker thread for client {PID: 0, Context ID: 0}
+[2026-12-21 09:37:40.703 Server    80] Server failed to recevie command with status 806, assuming client {PID: 0, Context ID: 0} exit
+[2026-12-21 09:37:40.703 Server    80] Client process 0 disconnected
+[2026-12-21 09:37:41.095 Server    80] Received new client request for {PID: 0, Context ID: 0}
+[2026-12-21 09:37:41.095 Server    80] Client {PID: 0, Context ID: 0} connected
+[2026-12-21 09:37:41.095 Server    80] Creating worker thread for client {PID: 0, Context ID: 0}
+[2026-12-21 09:37:41.113 Server    80] Received new client request for {PID: 0, Context ID: 0}
+[2026-12-21 09:37:41.113 Server    80] Client {PID: 0, Context ID: 1} connected
+[2026-12-21 09:37:41.113 Server    80] Creating worker thread for client {PID: 0, Context ID: 1}
+[2026-12-21 09:37:41.113 Server    80] Device NVIDIA GeForce RTX 4080 SUPER (uuid GPU-0561c663-dd8e-fb3a-1790-54307b15e3a7) is associated
+[2026-12-21 09:37:41.113 Server    80] Status of client {PID: 0, Context ID: 1} is ACTIVE
+[2026-12-21 09:37:41.156 Server    80] Received new client request for {PID: 0, Context ID: 1}
+[2026-12-21 09:37:41.157 Server    80] Client {PID: 0, Context ID: 0} connected
+[2026-12-21 09:37:41.157 Server    80] Creating worker thread for client {PID: 0, Context ID: 0}
+[2026-12-21 09:37:41.165 Server    80] Received new client request for {PID: 0, Context ID: 0}
+[2026-12-21 09:37:41.165 Server    80] Client {PID: 0, Context ID: 1} connected
+[2026-12-21 09:37:41.165 Server    80] Creating worker thread for client {PID: 0, Context ID: 1}
+[2026-12-21 09:37:41.165 Server    80] Device NVIDIA GeForce RTX 4080 SUPER (uuid GPU-0561c663-dd8e-fb3a-1790-54307b15e3a7) is associated
+[2026-12-21 09:37:41.165 Server    80] Status of client {PID: 0, Context ID: 1} is ACTIVE
+[2026-12-21 09:38:01.187 Server    80] Client {PID: 0, Context: 1} encountered a fatal GPU error.
+[2026-12-21 09:38:01.187 Server    80] Server is handling a fatal GPU error.
+[2026-12-21 09:38:01.187 Server    80] Client {PID: 0, Context ID: 1} on device 0 to be torn down
+[2026-12-21 09:38:01.187 Server    80] Client {PID: 0, Context ID: 1} on device 0 to be torn down
+[2026-12-21 09:38:01.187 Server    80] All clients belonging to error trigging process 0 will be torn down
+[2026-12-21 09:38:01.187 Server    80] Client {PID: 0, Context ID: 1} on the error-trigging process 0 to be torn down
+[2026-12-21 09:38:01.187 Server    80] Client {PID: 0, Context ID: 1} on the error-trigging process 0 to be torn down
+[2026-12-21 09:38:01.187 Server    80] The following devices will be reset:
+[2026-12-21 09:38:01.187 Server    80] 0
+[2026-12-21 09:38:01.187 Server    80] The following client process have a sticky error set:
+[2026-12-21 09:38:01.187 Server    80] 0
+[2026-12-21 09:38:01.194 Server    80] Server failed to recevie command with status 806, assuming client {PID: 0, Context ID: 1} exit
+[2026-12-21 09:38:01.194 Server    80] Client {PID: 0, Context ID: 1} exiting. Number of active client contexts is 1.
+[2026-12-21 09:38:01.196 Server    80] Server failed to recevie command with status 806, assuming client {PID: 0, Context ID: 1} exit
+[2026-12-21 09:38:01.196 Server    80] Client {PID: 0, Context ID: 1} exiting. Number of active client contexts is 0.
+[2026-12-21 09:38:01.196 Server    80] Destroy server context on device 0 (NVIDIA GeForce RTX 4080 SUPER)
+[2026-12-21 09:38:01.215 Server    80] Server failed to recevie command with status 806, assuming client {PID: 0, Context ID: 0} exit
+[2026-12-21 09:38:01.218 Server    80] Server failed to recevie command with status 806, assuming client {PID: 0, Context ID: 0} exit
+[2026-12-21 09:38:01.255 Server    80] Client process 0 disconnected
+[2026-12-21 09:38:01.255 Server    80] Client process 0 disconnected

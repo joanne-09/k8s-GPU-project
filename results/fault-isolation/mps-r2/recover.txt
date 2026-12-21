@@ -1,0 +1,21 @@
+CUDA compute PASS; holding context for overlap check
+CUDA smoke PASS
+CUDA compute PASS; holding context for overlap check
+CUDA smoke PASS
+Container execution overlap: 31.0s
+PASS: CUDA completed. Container overlap does not prove simultaneous GPU kernels or MPS usage.
+[2026-12-21 09:35:34.677 Control    73] Starting control daemon using socket /mps/nvidia.com/gpu/pipe/control
+[2026-12-21 09:35:34.681 Control    73] Cmd:set_default_device_pinned_mem_limit 0 4094M
+[2026-12-21 09:35:34.681 Control    73] set_default_device_pinned_mem_limit 0 4094M.
+[2026-12-21 09:35:34.684 Control    73] Cmd:set_default_active_thread_percentage 25
+gpu-smoke-1: /mps/nvidia.com/gpu/pipe
+gpu-smoke-2: /mps/nvidia.com/gpu/pipe
+[2026-12-21 09:37:06.446 Server    80] Status of client {PID: 0, Context ID: 1} is ACTIVE
+[2026-12-21 09:37:06.457 Server    80] Status of client {PID: 0, Context ID: 1} is ACTIVE
+[2026-12-21 09:37:36.561 Server    80] Client {PID: 0, Context ID: 1} exiting. Number of active client contexts is 1.
+[2026-12-21 09:37:36.568 Server    80] Client {PID: 0, Context ID: 1} exiting. Number of active client contexts is 0.
+|    0   N/A  N/A          616218      C   nvidia-cuda-mps-server                   30MiB |
+|    0   N/A  N/A          621784    M+C   /tmp/smoke                               82MiB |
+|    0   N/A  N/A          621883    M+C   /tmp/smoke                               82MiB |
+MPS client PASS: 2 ACTIVE clients in server log, 2 Pods with CUDA_MPS_PIPE_DIRECTORY. Saved /home/shlin/Desktop/k8s-GPU-project/validation/mps-verify-20261221-173704
+MPS recovery: PASS

@@ -1,0 +1,120 @@
+===== preconditions 2026-12-21T17:32:02+08:00
+5708cbd Document execution layer comparison
+namespace/nvidia-device-plugin configured
+configmap/gpu-sharing-config unchanged
+node/gpu-host labeled
+label "nvidia.com/mps.capable" not found.
+node/gpu-host not labeled
+daemonset.apps/nvdp restarted
+Waiting for daemon set "nvdp" rollout to finish: 0 out of 1 new pods have been updated...
+Waiting for daemon set "nvdp" rollout to finish: 0 out of 1 new pods have been updated...
+Waiting for daemon set "nvdp" rollout to finish: 0 of 1 updated pods are available...
+daemon set "nvdp" successfully rolled out
+GPU allocation count PASS: 4. Run CUDA smoke test; this alone does not prove MPS execution.
+--- time-slicing repeat 1 2026-12-21T17:32:17+08:00
+Container execution overlap: 21.0s
+PASS: CUDA completed. Container overlap does not prove simultaneous GPU kernels or MPS usage.
+smoke exit=0
+FAULTER start 2026-12-21T09:32:19.089Z
+FAULTER normal-phase-done 2026-12-21T09:32:39.096Z iterations=1962
+FAULT injected 2026-12-21T09:32:39.103Z err=an illegal memory access was encountered (cudaErrorIllegalAddress)
+NEIGHBOR start 2026-12-21T09:32:19.101Z
+NEIGHBOR ok 2026-12-21T09:33:19.101Z iterations=56219
+xid lines: 1
+--- time-slicing repeat 2 2026-12-21T17:33:21+08:00
+Container execution overlap: 21.0s
+PASS: CUDA completed. Container overlap does not prove simultaneous GPU kernels or MPS usage.
+smoke exit=0
+FAULTER start 2026-12-21T09:33:23.514Z
+FAULTER normal-phase-done 2026-12-21T09:33:43.520Z iterations=1964
+FAULT injected 2026-12-21T09:33:43.527Z err=an illegal memory access was encountered (cudaErrorIllegalAddress)
+NEIGHBOR start 2026-12-21T09:33:23.520Z
+NEIGHBOR ok 2026-12-21T09:34:23.521Z iterations=56216
+xid lines: 1
+--- time-slicing repeat 3 2026-12-21T17:34:25+08:00
+Container execution overlap: 20.0s
+PASS: CUDA completed. Container overlap does not prove simultaneous GPU kernels or MPS usage.
+smoke exit=0
+FAULTER start 2026-12-21T09:34:27.748Z
+FAULTER normal-phase-done 2026-12-21T09:34:47.752Z iterations=1963
+FAULT injected 2026-12-21T09:34:47.760Z err=an illegal memory access was encountered (cudaErrorIllegalAddress)
+NEIGHBOR start 2026-12-21T09:34:27.781Z
+NEIGHBOR ok 2026-12-21T09:35:27.781Z iterations=56232
+xid lines: 1
+namespace/nvidia-device-plugin configured
+configmap/gpu-sharing-config unchanged
+node/gpu-host labeled
+node/gpu-host labeled
+daemonset.apps/nvdp-mps-control-daemon restarted
+Waiting for daemon set "nvdp-mps-control-daemon" rollout to finish: 0 out of 1 new pods have been updated...
+Waiting for daemon set "nvdp-mps-control-daemon" rollout to finish: 0 out of 1 new pods have been updated...
+Waiting for daemon set "nvdp-mps-control-daemon" rollout to finish: 0 of 1 updated pods are available...
+daemon set "nvdp-mps-control-daemon" successfully rolled out
+daemonset.apps/nvdp restarted
+Waiting for daemon set "nvdp" rollout to finish: 0 out of 1 new pods have been updated...
+Waiting for daemon set "nvdp" rollout to finish: 0 out of 1 new pods have been updated...
+Waiting for daemon set "nvdp" rollout to finish: 0 of 1 updated pods are available...
+daemon set "nvdp" successfully rolled out
+MPS limit PASS: 25% SM per client.
+GPU allocation count PASS: 4. Run CUDA smoke test; this alone does not prove MPS execution.
+--- mps repeat 1 2026-12-21T17:35:40+08:00
+Container execution overlap: 21.0s
+PASS: CUDA completed. Container overlap does not prove simultaneous GPU kernels or MPS usage.
+smoke exit=0
+FAULTER start 2026-12-21T09:35:42.532Z
+FAULTER normal-phase-done 2026-12-21T09:36:02.537Z iterations=1976
+FAULT injected 2026-12-21T09:36:02.544Z err=an illegal memory access was encountered (cudaErrorIllegalAddress)
+NEIGHBOR start 2026-12-21T09:35:42.540Z
+NEIGHBOR error 2026-12-21T09:36:02.545Z iterations=18765 err=an illegal memory access was encountered (cudaErrorIllegalAddress)
+xid lines: 1
+MPS recovery: PASS
+--- mps repeat 2 2026-12-21T17:36:40+08:00
+Container execution overlap: 20.0s
+PASS: CUDA completed. Container overlap does not prove simultaneous GPU kernels or MPS usage.
+smoke exit=0
+FAULTER start 2026-12-21T09:36:41.927Z
+FAULTER normal-phase-done 2026-12-21T09:37:01.932Z iterations=1975
+FAULT injected 2026-12-21T09:37:01.940Z err=an illegal memory access was encountered (cudaErrorIllegalAddress)
+NEIGHBOR start 2026-12-21T09:36:41.997Z
+NEIGHBOR error 2026-12-21T09:37:01.939Z iterations=18712 err=an illegal memory access was encountered (cudaErrorIllegalAddress)
+xid lines: 1
+MPS recovery: PASS
+--- mps repeat 3 2026-12-21T17:37:39+08:00
+Container execution overlap: 21.0s
+PASS: CUDA completed. Container overlap does not prove simultaneous GPU kernels or MPS usage.
+smoke exit=0
+FAULTER start 2026-12-21T09:37:41.179Z
+FAULTER normal-phase-done 2026-12-21T09:38:01.185Z iterations=1973
+FAULT injected 2026-12-21T09:38:01.193Z err=an illegal memory access was encountered (cudaErrorIllegalAddress)
+NEIGHBOR start 2026-12-21T09:37:41.206Z
+NEIGHBOR error 2026-12-21T09:38:01.193Z iterations=18777 err=an illegal memory access was encountered (cudaErrorIllegalAddress)
+xid lines: 1
+MPS recovery: PASS
+namespace/nvidia-device-plugin configured
+configmap/gpu-sharing-config unchanged
+node/gpu-host labeled
+node/gpu-host unlabeled
+daemonset.apps/nvdp restarted
+Waiting for daemon set "nvdp" rollout to finish: 0 out of 1 new pods have been updated...
+Waiting for daemon set "nvdp" rollout to finish: 0 out of 1 new pods have been updated...
+Waiting for daemon set "nvdp" rollout to finish: 0 of 1 updated pods are available...
+daemon set "nvdp" successfully rolled out
+GPU allocation count PASS: 1. Run CUDA smoke test; this alone does not prove MPS execution.
+===== SUMMARY
+mps | 1 | 1 | faulter | fault injected | err=an illegal memory access was encountered (cudaErrorIllegalAddress) at 2026-12-21T09:36:02.544Z | yes
+mps | 1 | 2 | neighbor | error | iterations=18765 err=an illegal memory access was encountered (cudaErrorIllegalAddress) at 2026-12-21T09:36:02.545Z | yes
+mps | 2 | 1 | faulter | fault injected | err=an illegal memory access was encountered (cudaErrorIllegalAddress) at 2026-12-21T09:37:01.940Z | yes
+mps | 2 | 2 | neighbor | error | iterations=18712 err=an illegal memory access was encountered (cudaErrorIllegalAddress) at 2026-12-21T09:37:01.939Z | yes
+mps | 3 | 1 | faulter | fault injected | err=an illegal memory access was encountered (cudaErrorIllegalAddress) at 2026-12-21T09:38:01.193Z | yes
+mps | 3 | 2 | neighbor | error | iterations=18777 err=an illegal memory access was encountered (cudaErrorIllegalAddress) at 2026-12-21T09:38:01.193Z | yes
+time-slicing | 1 | 1 | faulter | fault injected | err=an illegal memory access was encountered (cudaErrorIllegalAddress) at 2026-12-21T09:32:39.103Z | yes
+time-slicing | 1 | 2 | neighbor | completed | iterations=56219 until 2026-12-21T09:33:19.101Z | yes
+time-slicing | 2 | 1 | faulter | fault injected | err=an illegal memory access was encountered (cudaErrorIllegalAddress) at 2026-12-21T09:33:43.527Z | yes
+time-slicing | 2 | 2 | neighbor | completed | iterations=56216 until 2026-12-21T09:34:23.521Z | yes
+time-slicing | 3 | 1 | faulter | fault injected | err=an illegal memory access was encountered (cudaErrorIllegalAddress) at 2026-12-21T09:34:47.760Z | yes
+time-slicing | 3 | 2 | neighbor | completed | iterations=56232 until 2026-12-21T09:35:27.781Z | yes
+wrote results/fault-isolation-4080s.csv
+results/fault-isolation/mps-r1: MPS recovery: PASS
+results/fault-isolation/mps-r2: MPS recovery: PASS
+results/fault-isolation/mps-r3: MPS recovery: PASS
+===== ALL DONE 2026-12-21T17:38:46+08:00

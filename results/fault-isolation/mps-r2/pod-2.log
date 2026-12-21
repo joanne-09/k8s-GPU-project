@@ -1,0 +1,3 @@
+POD gpu-smoke-2
+NEIGHBOR start 2026-12-21T09:36:41.997Z
+NEIGHBOR error 2026-12-21T09:37:01.939Z iterations=18712 err=an illegal memory access was encountered (cudaErrorIllegalAddress)
