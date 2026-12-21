@@ -1,0 +1,443 @@
+Dynamic batching results: /home/shlin/Desktop/k8s-GPU-project/results/dynamic-batching-20261221-181450
+GPU: NVIDIA GeForce RTX 4080 SUPER, 16376 MiB
+Rates: 100 400 800 1600; repeats=3 duration=30 max_batch=8 max_wait_ms=5
+namespace/nvidia-device-plugin configured
+configmap/gpu-sharing-config unchanged
+node/gpu-host not labeled
+label "nvidia.com/mps.capable" not found.
+node/gpu-host not labeled
+daemonset.apps/nvdp restarted
+Waiting for daemon set "nvdp" rollout to finish: 0 out of 1 new pods have been updated...
+Waiting for daemon set "nvdp" rollout to finish: 0 of 1 updated pods are available...
+daemon set "nvdp" successfully rolled out
+GPU allocation count PASS: 1. Run CUDA smoke test; this alone does not prove MPS execution.
+=== repeat=1 max_batch=1 max_wait_ms=0 ===
+pod/gpu-dynamic-batch condition met
+curl: (7) Failed to connect to 127.0.0.1 port 18080 after 0 ms: Couldn't connect to server
+--- offered load 100 requests/s ---
+{
+  "repeat": 1,
+  "max_batch": 1,
+  "max_wait_ms": 0.0,
+  "request_rate_rps": 100.0,
+  "duration_s": 30.0,
+  "scheduled_requests": 3000,
+  "submitted_requests": 3000,
+  "completed_requests": 3000,
+  "failed_requests": 0,
+  "dropped_requests": 0,
+  "throughput_rps": 100.0,
+  "p50_request_ms": 9.356158319860697,
+  "p99_request_ms": 11.460195910185577,
+  "mean_batch_size": 1
+}
+--- offered load 400 requests/s ---
+{
+  "repeat": 1,
+  "max_batch": 1,
+  "max_wait_ms": 0.0,
+  "request_rate_rps": 400.0,
+  "duration_s": 30.0,
+  "scheduled_requests": 12000,
+  "submitted_requests": 1152,
+  "completed_requests": 1152,
+  "failed_requests": 0,
+  "dropped_requests": 10848,
+  "throughput_rps": 38.4,
+  "p50_request_ms": 2138.525845890399,
+  "p99_request_ms": 14340.794887579978,
+  "mean_batch_size": 1
+}
+--- offered load 800 requests/s ---
+{
+  "repeat": 1,
+  "max_batch": 1,
+  "max_wait_ms": 0.0,
+  "request_rate_rps": 800.0,
+  "duration_s": 30.0,
+  "scheduled_requests": 24001,
+  "submitted_requests": 669,
+  "completed_requests": 669,
+  "failed_requests": 0,
+  "dropped_requests": 23332,
+  "throughput_rps": 22.3,
+  "p50_request_ms": 7155.811182921752,
+  "p99_request_ms": 13936.67211194757,
+  "mean_batch_size": 1
+}
+--- offered load 1600 requests/s ---
+{
+  "repeat": 1,
+  "max_batch": 1,
+  "max_wait_ms": 0.0,
+  "request_rate_rps": 1600.0,
+  "duration_s": 30.0,
+  "scheduled_requests": 48001,
+  "submitted_requests": 874,
+  "completed_requests": 874,
+  "failed_requests": 0,
+  "dropped_requests": 47127,
+  "throughput_rps": 29.133333333333333,
+  "p50_request_ms": 5519.060181657551,
+  "p99_request_ms": 13218.69710703264,
+  "mean_batch_size": 1
+}
+=== repeat=1 max_batch=8 max_wait_ms=5 ===
+pod/gpu-dynamic-batch condition met
+curl: (7) Failed to connect to 127.0.0.1 port 18080 after 0 ms: Couldn't connect to server
+--- offered load 100 requests/s ---
+{
+  "repeat": 1,
+  "max_batch": 8,
+  "max_wait_ms": 5.0,
+  "request_rate_rps": 100.0,
+  "duration_s": 30.0,
+  "scheduled_requests": 3000,
+  "submitted_requests": 3000,
+  "completed_requests": 3000,
+  "failed_requests": 0,
+  "dropped_requests": 0,
+  "throughput_rps": 100.0,
+  "p50_request_ms": 14.927216339856386,
+  "p99_request_ms": 21.37893752777018,
+  "mean_batch_size": 1.0166666666666666
+}
+--- offered load 400 requests/s ---
+{
+  "repeat": 1,
+  "max_batch": 8,
+  "max_wait_ms": 5.0,
+  "request_rate_rps": 400.0,
+  "duration_s": 30.0,
+  "scheduled_requests": 12000,
+  "submitted_requests": 12000,
+  "completed_requests": 12000,
+  "failed_requests": 0,
+  "dropped_requests": 0,
+  "throughput_rps": 400.0,
+  "p50_request_ms": 17.246979579795152,
+  "p99_request_ms": 34.53093462390826,
+  "mean_batch_size": 4.477333333333333
+}
+--- offered load 800 requests/s ---
+{
+  "repeat": 1,
+  "max_batch": 8,
+  "max_wait_ms": 5.0,
+  "request_rate_rps": 800.0,
+  "duration_s": 30.0,
+  "scheduled_requests": 24001,
+  "submitted_requests": 887,
+  "completed_requests": 887,
+  "failed_requests": 0,
+  "dropped_requests": 23114,
+  "throughput_rps": 29.566666666666666,
+  "p50_request_ms": 5110.953114170115,
+  "p99_request_ms": 15303.142884603003,
+  "mean_batch_size": 5.86358511837655
+}
+--- offered load 1600 requests/s ---
+{
+  "repeat": 1,
+  "max_batch": 8,
+  "max_wait_ms": 5.0,
+  "request_rate_rps": 1600.0,
+  "duration_s": 30.0,
+  "scheduled_requests": 48001,
+  "submitted_requests": 861,
+  "completed_requests": 861,
+  "failed_requests": 0,
+  "dropped_requests": 47140,
+  "throughput_rps": 28.7,
+  "p50_request_ms": 5505.290678702295,
+  "p99_request_ms": 11579.781390621793,
+  "mean_batch_size": 6.114982578397212
+}
+=== repeat=2 max_batch=8 max_wait_ms=5 ===
+pod/gpu-dynamic-batch condition met
+curl: (7) Failed to connect to 127.0.0.1 port 18080 after 0 ms: Couldn't connect to server
+--- offered load 100 requests/s ---
+{
+  "repeat": 2,
+  "max_batch": 8,
+  "max_wait_ms": 5.0,
+  "request_rate_rps": 100.0,
+  "duration_s": 30.0,
+  "scheduled_requests": 3000,
+  "submitted_requests": 3000,
+  "completed_requests": 3000,
+  "failed_requests": 0,
+  "dropped_requests": 0,
+  "throughput_rps": 100.0,
+  "p50_request_ms": 15.27438557241112,
+  "p99_request_ms": 19.81671903980896,
+  "mean_batch_size": 1.0106666666666666
+}
+--- offered load 400 requests/s ---
+{
+  "repeat": 2,
+  "max_batch": 8,
+  "max_wait_ms": 5.0,
+  "request_rate_rps": 400.0,
+  "duration_s": 30.0,
+  "scheduled_requests": 12000,
+  "submitted_requests": 12000,
+  "completed_requests": 12000,
+  "failed_requests": 0,
+  "dropped_requests": 0,
+  "throughput_rps": 400.0,
+  "p50_request_ms": 16.889239399461076,
+  "p99_request_ms": 40.441768387681826,
+  "mean_batch_size": 4.411666666666667
+}
+--- offered load 800 requests/s ---
+{
+  "repeat": 2,
+  "max_batch": 8,
+  "max_wait_ms": 5.0,
+  "request_rate_rps": 800.0,
+  "duration_s": 30.0,
+  "scheduled_requests": 24001,
+  "submitted_requests": 897,
+  "completed_requests": 897,
+  "failed_requests": 0,
+  "dropped_requests": 23104,
+  "throughput_rps": 29.9,
+  "p50_request_ms": 5928.410525491927,
+  "p99_request_ms": 11254.690252125729,
+  "mean_batch_size": 5.874024526198439
+}
+--- offered load 1600 requests/s ---
+{
+  "repeat": 2,
+  "max_batch": 8,
+  "max_wait_ms": 5.0,
+  "request_rate_rps": 1600.0,
+  "duration_s": 30.0,
+  "scheduled_requests": 48001,
+  "submitted_requests": 827,
+  "completed_requests": 827,
+  "failed_requests": 0,
+  "dropped_requests": 47174,
+  "throughput_rps": 27.566666666666666,
+  "p50_request_ms": 5220.264997333288,
+  "p99_request_ms": 14331.667454666458,
+  "mean_batch_size": 5.989117291414752
+}
+=== repeat=2 max_batch=1 max_wait_ms=0 ===
+pod/gpu-dynamic-batch condition met
+curl: (7) Failed to connect to 127.0.0.1 port 18080 after 0 ms: Couldn't connect to server
+--- offered load 100 requests/s ---
+{
+  "repeat": 2,
+  "max_batch": 1,
+  "max_wait_ms": 0.0,
+  "request_rate_rps": 100.0,
+  "duration_s": 30.0,
+  "scheduled_requests": 3000,
+  "submitted_requests": 3000,
+  "completed_requests": 3000,
+  "failed_requests": 0,
+  "dropped_requests": 0,
+  "throughput_rps": 100.0,
+  "p50_request_ms": 9.817316895350814,
+  "p99_request_ms": 11.898200323921643,
+  "mean_batch_size": 1
+}
+--- offered load 400 requests/s ---
+{
+  "repeat": 2,
+  "max_batch": 1,
+  "max_wait_ms": 0.0,
+  "request_rate_rps": 400.0,
+  "duration_s": 30.0,
+  "scheduled_requests": 12000,
+  "submitted_requests": 907,
+  "completed_requests": 907,
+  "failed_requests": 0,
+  "dropped_requests": 11093,
+  "throughput_rps": 30.233333333333334,
+  "p50_request_ms": 4196.778463781811,
+  "p99_request_ms": 16466.306360566523,
+  "mean_batch_size": 1
+}
+--- offered load 800 requests/s ---
+{
+  "repeat": 2,
+  "max_batch": 1,
+  "max_wait_ms": 0.0,
+  "request_rate_rps": 800.0,
+  "duration_s": 30.0,
+  "scheduled_requests": 24001,
+  "submitted_requests": 674,
+  "completed_requests": 674,
+  "failed_requests": 0,
+  "dropped_requests": 23327,
+  "throughput_rps": 22.466666666666665,
+  "p50_request_ms": 5803.628265595762,
+  "p99_request_ms": 28108.609383336145,
+  "mean_batch_size": 1
+}
+--- offered load 1600 requests/s ---
+{
+  "repeat": 2,
+  "max_batch": 1,
+  "max_wait_ms": 0.0,
+  "request_rate_rps": 1600.0,
+  "duration_s": 30.0,
+  "scheduled_requests": 48001,
+  "submitted_requests": 821,
+  "completed_requests": 821,
+  "failed_requests": 0,
+  "dropped_requests": 47180,
+  "throughput_rps": 27.366666666666667,
+  "p50_request_ms": 5970.6372887594625,
+  "p99_request_ms": 14691.165241971612,
+  "mean_batch_size": 1
+}
+=== repeat=3 max_batch=1 max_wait_ms=0 ===
+pod/gpu-dynamic-batch condition met
+curl: (7) Failed to connect to 127.0.0.1 port 18080 after 0 ms: Couldn't connect to server
+--- offered load 100 requests/s ---
+{
+  "repeat": 3,
+  "max_batch": 1,
+  "max_wait_ms": 0.0,
+  "request_rate_rps": 100.0,
+  "duration_s": 30.0,
+  "scheduled_requests": 3000,
+  "submitted_requests": 3000,
+  "completed_requests": 3000,
+  "failed_requests": 0,
+  "dropped_requests": 0,
+  "throughput_rps": 100.0,
+  "p50_request_ms": 9.52348075225018,
+  "p99_request_ms": 11.545432166894905,
+  "mean_batch_size": 1
+}
+--- offered load 400 requests/s ---
+{
+  "repeat": 3,
+  "max_batch": 1,
+  "max_wait_ms": 0.0,
+  "request_rate_rps": 400.0,
+  "duration_s": 30.0,
+  "scheduled_requests": 12000,
+  "submitted_requests": 1118,
+  "completed_requests": 1118,
+  "failed_requests": 0,
+  "dropped_requests": 10882,
+  "throughput_rps": 37.266666666666666,
+  "p50_request_ms": 3105.395941878669,
+  "p99_request_ms": 13194.17554593179,
+  "mean_batch_size": 1
+}
+--- offered load 800 requests/s ---
+{
+  "repeat": 3,
+  "max_batch": 1,
+  "max_wait_ms": 0.0,
+  "request_rate_rps": 800.0,
+  "duration_s": 30.0,
+  "scheduled_requests": 24001,
+  "submitted_requests": 635,
+  "completed_requests": 635,
+  "failed_requests": 0,
+  "dropped_requests": 23366,
+  "throughput_rps": 21.166666666666668,
+  "p50_request_ms": 7103.068292140961,
+  "p99_request_ms": 21708.89512441702,
+  "mean_batch_size": 1
+}
+--- offered load 1600 requests/s ---
+{
+  "repeat": 3,
+  "max_batch": 1,
+  "max_wait_ms": 0.0,
+  "request_rate_rps": 1600.0,
+  "duration_s": 30.0,
+  "scheduled_requests": 48001,
+  "submitted_requests": 821,
+  "completed_requests": 821,
+  "failed_requests": 0,
+  "dropped_requests": 47180,
+  "throughput_rps": 27.366666666666667,
+  "p50_request_ms": 6140.334510360844,
+  "p99_request_ms": 13121.593518415466,
+  "mean_batch_size": 1
+}
+=== repeat=3 max_batch=8 max_wait_ms=5 ===
+pod/gpu-dynamic-batch condition met
+curl: (7) Failed to connect to 127.0.0.1 port 18080 after 0 ms: Couldn't connect to server
+--- offered load 100 requests/s ---
+{
+  "repeat": 3,
+  "max_batch": 8,
+  "max_wait_ms": 5.0,
+  "request_rate_rps": 100.0,
+  "duration_s": 30.0,
+  "scheduled_requests": 3000,
+  "submitted_requests": 3000,
+  "completed_requests": 3000,
+  "failed_requests": 0,
+  "dropped_requests": 0,
+  "throughput_rps": 100.0,
+  "p50_request_ms": 14.918375760316849,
+  "p99_request_ms": 20.7940126711037,
+  "mean_batch_size": 1.0106666666666666
+}
+--- offered load 400 requests/s ---
+{
+  "repeat": 3,
+  "max_batch": 8,
+  "max_wait_ms": 5.0,
+  "request_rate_rps": 400.0,
+  "duration_s": 30.0,
+  "scheduled_requests": 12000,
+  "submitted_requests": 12000,
+  "completed_requests": 12000,
+  "failed_requests": 0,
+  "dropped_requests": 0,
+  "throughput_rps": 400.0,
+  "p50_request_ms": 16.96157018886879,
+  "p99_request_ms": 34.24080531345682,
+  "mean_batch_size": 4.375166666666667
+}
+--- offered load 800 requests/s ---
+{
+  "repeat": 3,
+  "max_batch": 8,
+  "max_wait_ms": 5.0,
+  "request_rate_rps": 800.0,
+  "duration_s": 30.0,
+  "scheduled_requests": 24001,
+  "submitted_requests": 807,
+  "completed_requests": 807,
+  "failed_requests": 0,
+  "dropped_requests": 23194,
+  "throughput_rps": 26.9,
+  "p50_request_ms": 6130.187103641219,
+  "p99_request_ms": 13794.104679852042,
+  "mean_batch_size": 5.961586121437422
+}
+--- offered load 1600 requests/s ---
+{
+  "repeat": 3,
+  "max_batch": 8,
+  "max_wait_ms": 5.0,
+  "request_rate_rps": 1600.0,
+  "duration_s": 30.0,
+  "scheduled_requests": 48001,
+  "submitted_requests": 869,
+  "completed_requests": 869,
+  "failed_requests": 0,
+  "dropped_requests": 47132,
+  "throughput_rps": 28.966666666666665,
+  "p50_request_ms": 5940.891299745999,
+  "p99_request_ms": 10429.46896629641,
+  "mean_batch_size": 5.704257767548907
+}
+Summary: /home/shlin/Desktop/k8s-GPU-project/results/dynamic-batching-20261221-181450/summary.md
+Completed. Request results: /home/shlin/Desktop/k8s-GPU-project/results/dynamic-batching-20261221-181450/requests.csv
+Summary: /home/shlin/Desktop/k8s-GPU-project/results/dynamic-batching-20261221-181450/summary.md
+Whole-device GPU samples: /home/shlin/Desktop/k8s-GPU-project/results/dynamic-batching-20261221-181450/gpu-samples.csv
