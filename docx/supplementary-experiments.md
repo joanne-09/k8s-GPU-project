@@ -20,6 +20,7 @@
 | 3 | 記憶體隔離再跑 2 次 | C | 約 30 分鐘 | `results/memory-isolation-4080s.csv` 追加列 | 第 16 頁 |
 | 4 | GPU utilization samples 分析 | E | 不佔 GPU 主機（分析既有資料） | `results/gpu-utilization-analysis/` | 動機、擴展性與結論頁 |
 | 5 | Throughput optimization: batch 16 scaling and FP16 | A/B | WSL2 RTX 4050 or native Linux GPU | `results/exploratory-optimization-*/` | GPU efficiency and tuning conclusions |
+| 6 | Dynamic batching HTTP service | B/E | WSL2 RTX 4050 or native Linux GPU | `results/dynamic-batching-*/` | Request throughput and p50/p99 latency |
 | — | 重畫圖、更新投影片 | — | 不需要 | `slides/public/figures/`、`slides/slides.md` | 第 16、19、21 頁 |
 
 只跑現有腳本不夠，以下程式要先寫好，都不需要 GPU 主機，可以和實驗同時進行：
@@ -288,29 +289,85 @@ python scripts/16-gpu-utilization-analysis.py \
 
 ```bash
 sudo bash scripts/08-build-workload.sh
-REPEATS=3 BATCH_SIZE=16 DURATION=30 WARMUP=20 START_DELAY=30 \
+REPEATS=5 PRECISION_REPEATS=3 OPT_REPEATS=3 BATCH_SIZE=16 DURATION=30 WARMUP=20 START_DELAY=30 \
   bash scripts/17-throughput-optimization.sh all
 ```
 
 分段執行時，可指定 `scaling` 或 `precision`：
 
 ```bash
-REPEATS=3 BATCH_SIZE=16 bash scripts/17-throughput-optimization.sh scaling
-REPEATS=3 BATCH_SIZE=16 bash scripts/17-throughput-optimization.sh precision
+REPEATS=5 BATCH_SIZE=16 bash scripts/17-throughput-optimization.sh scaling
+PRECISION_REPEATS=3 BATCH_SIZE=16 bash scripts/17-throughput-optimization.sh precision
+OPT_REPEATS=3 BATCH_SIZE=16 bash scripts/17-throughput-optimization.sh backend
+PYTHON=/path/to/torch/python OPT_REPEATS=3 BATCH_SIZE=16 bash scripts/17-throughput-optimization.sh layers
 ```
 
-`all` 會先在 time-slicing 下測 batch 16、1／2／4 Pods，再切到 exclusive 單 Pod，交錯測 FP32 與 FP16，降低測試順序、時脈與溫度漂移造成的偏差。預設各做三輪。WSL2 可執行這兩項測試；本腳本不啟用 MPS。
+`all` 會先在 time-slicing 下以 batch 16 測 1／2／4 Pods（預設五輪），再以 exclusive 單 Pod 交錯測 FP32／FP16（預設三輪），並比較 cuDNN autotune 與 `torch.compile` 的 2×2 組合，最後跑 bare-metal／Docker／Kubernetes 對照。backend 與跨層對照預設各三輪。WSL2 可執行 scaling、precision 與 backend；`layers` 需要主機 Python 有 torch／torchvision，Docker 能用 GPU。腳本不啟用 MPS。
 
-結果輸出至 `results/exploratory-optimization-<時間>/`：`batch16-pod-scaling.csv`、`precision.csv`、`session.log`，以及各輪 `results/raw/<run>/` 的 Pod log 和 GPU samples。`precision` 欄位會在 benchmark CSV 明確記錄 FP32 或 FP16。
+結果輸出至 `results/exploratory-optimization-<時間>/`：`batch16-pod-scaling.csv`、`precision.csv`、`backend-ab.csv`、`execution-layers.csv`、`session.log`，以及各輪 `results/raw/<run>/` 的 Pod log 和 GPU samples。CSV 會記錄 `precision`、`cudnn_benchmark`、`compiled`、FP16 相對 FP32 的輸出誤差與 top-1 類別一致率。
 
 ### 10.3 判讀方式
 
 - concurrent Pods 的總 throughput 要把同一輪各 Pod 的 `throughput` 相加；不要把每 Pod 平均 throughput 當成整卡總 throughput。
-- 將 batch 16 scaling 與 FP32／FP16 分開比較。先看吞吐，再看 p50／p99 batch iteration 時間、`peak_mem_mib`、是否 OOM 與 `late_start`。
-- 若 FP16 throughput 提升，表示此模型與 GPU 可從混合精度執行獲益；不能由此推論實際模型精度已符合需求。
+- 將 batch 16 scaling、FP32／FP16 與 backend A/B 分開比較。先看吞吐，再看 p50／p99 batch iteration 時間、`peak_mem_mib`、是否 OOM 與 `late_start`。
+- FP16 誤差與 top-1 一致率欄位量同一模型與輸入下的 FP32／FP16 輸出差；這是數值一致性檢查，不等於真實模型 accuracy 驗證。
+- `torch.compile` 的首次編譯會在 warmup 期發生。若 `late_start=1`，提高 `COMPILE_WARMUP` 或 `COMPILE_START_DELAY` 後重跑；穩態 throughput 不包含編譯耗時，冷啟動成本應另行記錄。
+- `layers` 需使用 `PYTHON=/path/to/python` 指定含 torch／torchvision 的主機 Python；Docker GPU runtime 不通時，這一 stage 會停止，其他 stage 可分開執行。
 - p50／p99 是每次 batch iteration 的計算時間，不是線上服務每筆請求的延遲。此 benchmark 使用隨機初始化權重（`weights=None`）及 GPU 上的合成輸入，只驗證執行效能，不驗證模型準確率或資料管線效能。
 - 整卡 GPU samples 無法歸因到個別 Pod；GPU busy-time 接近 100% 也不代表 SM occupancy 或有效算力已滿。
 
 ### 10.4 限制
 
-本測試是單機探索性 microbenchmark，結果依賴 GPU、PyTorch、CUDA 與 WSL／Linux 環境。若要得出可用於服務部署的結論，需以實際模型與固定驗證資料檢查 FP16 數值品質，再以請求到達率、動態 batching 與端到端 p50／p99 latency 重測。與原生 Linux 或其他 GPU 的結果分開報告。
+本測試是單機探索性 microbenchmark，結果依賴 GPU、PyTorch、CUDA 與 WSL／Linux 環境。若要得出可用於服務部署的結論，需以實際模型與固定驗證資料檢查 FP16 數值品質。與原生 Linux 或其他 GPU 的結果分開報告。
+
+## 11. 實驗 6：動態 batching 與請求負載
+
+### 11.1 實驗問題
+
+在固定 request arrival rate 下，等待少量請求組成 microbatch 是否能提高每秒完成請求數？吞吐改善是否值得增加的排隊延遲？
+
+### 11.2 執行方式
+
+`workload/serve.py` 是單 Pod 合成 ResNet inference HTTP service；`workload/loadgen.py` 以固定 offered rate 發送 POST 請求。先建置包含 server 的 GPU image，再執行：
+
+```bash
+sudo bash scripts/08-build-workload.sh
+REPEATS=3 REQUEST_RATES="100 400 800" DURATION=30 CONCURRENCY=128 MAX_BATCH=8 MAX_WAIT_MS=5 bash scripts/18-dynamic-batching.sh
+```
+
+腳本在 exclusive 模式比較 `max_batch=1, wait=0 ms` 和預設 `max_batch=8, wait=5 ms`，每個 offered rate 各跑三輪。若要改設定，可用 `REQUEST_RATES`、`MAX_BATCH`、`MAX_WAIT_MS`、`DURATION` 與 `CONCURRENCY` 環境變數。
+
+輸出在 `results/dynamic-batching-<時間>/`：`requests.csv`、整段實驗的 `gpu-samples.csv`、每次 server log、port-forward log 與 session log。`requests.csv` 記錄排定／完成／失敗／丟棄請求數、throughput、每筆請求 p50/p99 及實際平均 batch size。
+
+實驗結束時 `scripts/19-dynamic-batching-summary.py` 會自動依 offered rate 與 max batch 彙整重複輪次平均值，另存 `summary.md`。也可對既有資料手動產生摘要：
+
+```bash
+python3 scripts/19-dynamic-batching-summary.py \
+  --csv results/dynamic-batching-<時間>/requests.csv
+```
+
+### 11.3 判讀與限制
+
+- 同一 offered rate 對照 batch 1 與 batch 8，檢查完成 throughput 是否增加，並同時看 p50/p99、failed／dropped requests 與平均實際 batch size。
+- 這個服務使用隨機權重及合成 GPU 輸入；HTTP body 不含真實影像。它量到請求佇列、batch 等待及模型推論，不代表真實資料搬移、模型精度或 production serving 效能。
+- 只有一個服務 Pod，整卡 GPU samples 不能歸因到每筆 request。需在真實模型與資料管線下再驗證，並明確設定可接受的 latency SLA。
+- WSL2 可執行此對照；結果只代表該 WSL2／RTX 4050 環境，不與原生 Linux 或 RTX 4080 SUPER 的正式數據合併。
+
+### 11.4 WSL2 RTX 4050 初步結果
+
+`results/dynamic-batching-20261221-031823/requests.csv` 共 3 輪，固定 `max_batch=8`、`max_wait_ms=5`，與 `max_batch=1` 比較。下表為三輪算術平均：
+
+| Offered load | 設定 | 完成吞吐量 (req/s) | p50 (ms) | p99 (ms) | 平均 batch | 平均丟棄請求/輪 |
+|---:|---|---:|---:|---:|---:|---:|
+| 100 req/s | batch 1 | 100.00 | 7.9 | 10.4 | 1.00 | 0 |
+| 100 req/s | batch 8 | 100.00 | 13.8 | 18.4 | 1.01 | 0 |
+| 400 req/s | batch 1 | 26.88 | 5511.5 | 13470.2 | 1.00 | 11194 |
+| 400 req/s | batch 8 | 400.00 | 13.6 | 26.3 | 4.10 | 0 |
+| 800 req/s | batch 1 | 29.44 | 5062.5 | 10453.0 | 1.00 | 23118 |
+| 800 req/s | batch 8 | 35.60 | 4112.1 | 14504.6 | 6.94 | 22933 |
+
+初步觀察：100 req/s 時 batching 沒提高吞吐，並增加約 6 ms 的 p50 延遲；400 req/s 時 batch 8 完成所有已排定請求，而 batch 1 僅約 26.9 req/s 且有大量丟棄，顯示合批在此負載區間大幅改善服務承載能力；800 req/s 時 batch 8 僅小幅增加吞吐，兩種設定都丟棄大部分請求，表示已超出目前服務與負載產生器設定的可承載範圍。
+
+丟棄數是負載產生器因併發上限 128 已滿而未送出的排定請求，不是服務端 HTTP 錯誤。p50/p99 只根據完成請求計算；800 req/s 的延遲因此不能代表全部 offered load。這組數據支持「動態 batching 可在適當負載下提高吞吐，但低負載會增加延遲、極高負載仍會超載」的初步結論，尚不能證明 GPU utilization 已提高。GPU samples 是整卡取樣，且 workload 為合成輸入與隨機權重。
+
+下一步建議在 250–500 req/s 間增加負載點，並調整 `MAX_BATCH`、`MAX_WAIT_MS` 與 `CONCURRENCY`，記錄成功率、丟棄率和 latency SLA；併發上限應足以承載測試負載，避免把負載產生器的送出上限誤認為服務容量。

@@ -7,6 +7,8 @@
 | 路徑 | 用途 |
 |---|---|
 | `workload/bench.py` | 量測程式，每次執行輸出一列 CSV |
+| `workload/serve.py`、`workload/loadgen.py` | 單 Pod 動態 batching HTTP service 與 open-loop request load generator |
+| `scripts/19-dynamic-batching-summary.py` | 將請求量測 CSV 轉成可讀的 Markdown 摘要 |
 | `workload/Dockerfile` | 映像 `gpu-bench:0.1`，基底 `pytorch/pytorch:2.10.0-cuda12.8-cudnn9-runtime` |
 | `scripts/08-build-workload.sh` | 用 Docker 建映像並匯入 K3s |
 | `scripts/09-run-workload.sh` | 在目前的共享模式下同時跑 n 個 Pod，收集 CSV |
@@ -50,6 +52,8 @@
 | `peak_mem_mib` | PyTorch 配置的 GPU 記憶體峰值，不含 CUDA context |
 | `late_start` | 1 代表沒趕上共同起點 |
 | `precision` | `fp32` 為預設；inference 可用 `fp16` 啟用 CUDA autocast |
+| `cudnn_benchmark`、`compiled` | 0／1，分別記錄 cuDNN algorithm autotune 與 `torch.compile` 是否啟用 |
+| `max_abs_error`、`mean_abs_error`、`max_rel_error_pct`、`top1_match_pct` | FP16 inference 相對同一組 FP32 輸出的數值差與 top-1 類別一致率；FP32 留空 |
 
 ## 用法
 
