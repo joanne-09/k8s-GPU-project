@@ -1,0 +1,84 @@
+Throughput optimization results: /home/shlin/Desktop/k8s-GPU-project/results/exploratory-optimization-20261221-175843
+GPU: NVIDIA GeForce RTX 4080 SUPER, 16376 MiB
+Stages: all; repeats=3 batch=16 duration=30 warmup=20
+=== Batch-size Pod scaling (time-slicing) ===
+namespace/nvidia-device-plugin configured
+configmap/gpu-sharing-config unchanged
+node/gpu-host labeled
+label "nvidia.com/mps.capable" not found.
+node/gpu-host not labeled
+daemonset.apps/nvdp restarted
+Waiting for daemon set "nvdp" rollout to finish: 0 out of 1 new pods have been updated...
+Waiting for daemon set "nvdp" rollout to finish: 0 out of 1 new pods have been updated...
+Waiting for daemon set "nvdp" rollout to finish: 0 of 1 updated pods are available...
+daemon set "nvdp" successfully rolled out
+GPU allocation count PASS: 4. Run CUDA smoke test; this alone does not prove MPS execution.
+--- scaling: repeat=1 batch=16 pods=1 ---
+Started 1 Pod(s): time-slicing-resnet18-infer-b16-n1, measuring from 17:59:22 for 30s
+Appended 1 row(s) to /home/shlin/Desktop/k8s-GPU-project/results/exploratory-optimization-20261221-175843/batch16-pod-scaling.csv; raw logs in /home/shlin/Desktop/k8s-GPU-project/results/raw/20261221-175852-time-slicing-resnet18-infer-b16-n1
+--- scaling: repeat=1 batch=16 pods=2 ---
+Started 2 Pod(s): time-slicing-resnet18-infer-b16-n2, measuring from 18:00:24 for 30s
+Appended 2 row(s) to /home/shlin/Desktop/k8s-GPU-project/results/exploratory-optimization-20261221-175843/batch16-pod-scaling.csv; raw logs in /home/shlin/Desktop/k8s-GPU-project/results/raw/20261221-175954-time-slicing-resnet18-infer-b16-n2
+--- scaling: repeat=1 batch=16 pods=4 ---
+Started 4 Pod(s): time-slicing-resnet18-infer-b16-n4, measuring from 18:01:26 for 30s
+Appended 4 row(s) to /home/shlin/Desktop/k8s-GPU-project/results/exploratory-optimization-20261221-175843/batch16-pod-scaling.csv; raw logs in /home/shlin/Desktop/k8s-GPU-project/results/raw/20261221-180056-time-slicing-resnet18-infer-b16-n4
+--- scaling: repeat=2 batch=16 pods=1 ---
+Started 1 Pod(s): time-slicing-resnet18-infer-b16-n1, measuring from 18:02:29 for 30s
+Appended 1 row(s) to /home/shlin/Desktop/k8s-GPU-project/results/exploratory-optimization-20261221-175843/batch16-pod-scaling.csv; raw logs in /home/shlin/Desktop/k8s-GPU-project/results/raw/20261221-180159-time-slicing-resnet18-infer-b16-n1
+--- scaling: repeat=2 batch=16 pods=2 ---
+Started 2 Pod(s): time-slicing-resnet18-infer-b16-n2, measuring from 18:03:31 for 30s
+Appended 2 row(s) to /home/shlin/Desktop/k8s-GPU-project/results/exploratory-optimization-20261221-175843/batch16-pod-scaling.csv; raw logs in /home/shlin/Desktop/k8s-GPU-project/results/raw/20261221-180301-time-slicing-resnet18-infer-b16-n2
+--- scaling: repeat=2 batch=16 pods=4 ---
+Started 4 Pod(s): time-slicing-resnet18-infer-b16-n4, measuring from 18:04:34 for 30s
+Appended 4 row(s) to /home/shlin/Desktop/k8s-GPU-project/results/exploratory-optimization-20261221-175843/batch16-pod-scaling.csv; raw logs in /home/shlin/Desktop/k8s-GPU-project/results/raw/20261221-180404-time-slicing-resnet18-infer-b16-n4
+--- scaling: repeat=3 batch=16 pods=1 ---
+Started 1 Pod(s): time-slicing-resnet18-infer-b16-n1, measuring from 18:05:37 for 30s
+Appended 1 row(s) to /home/shlin/Desktop/k8s-GPU-project/results/exploratory-optimization-20261221-175843/batch16-pod-scaling.csv; raw logs in /home/shlin/Desktop/k8s-GPU-project/results/raw/20261221-180507-time-slicing-resnet18-infer-b16-n1
+--- scaling: repeat=3 batch=16 pods=2 ---
+Started 2 Pod(s): time-slicing-resnet18-infer-b16-n2, measuring from 18:06:40 for 30s
+Appended 2 row(s) to /home/shlin/Desktop/k8s-GPU-project/results/exploratory-optimization-20261221-175843/batch16-pod-scaling.csv; raw logs in /home/shlin/Desktop/k8s-GPU-project/results/raw/20261221-180610-time-slicing-resnet18-infer-b16-n2
+--- scaling: repeat=3 batch=16 pods=4 ---
+Started 4 Pod(s): time-slicing-resnet18-infer-b16-n4, measuring from 18:07:43 for 30s
+Appended 4 row(s) to /home/shlin/Desktop/k8s-GPU-project/results/exploratory-optimization-20261221-175843/batch16-pod-scaling.csv; raw logs in /home/shlin/Desktop/k8s-GPU-project/results/raw/20261221-180713-time-slicing-resnet18-infer-b16-n4
+=== FP32 vs FP16 autocast inference (exclusive, one Pod) ===
+namespace/nvidia-device-plugin configured
+configmap/gpu-sharing-config unchanged
+node/gpu-host labeled
+label "nvidia.com/mps.capable" not found.
+node/gpu-host not labeled
+daemonset.apps/nvdp restarted
+Waiting for daemon set "nvdp" rollout to finish: 0 out of 1 new pods have been updated...
+Waiting for daemon set "nvdp" rollout to finish: 0 out of 1 new pods have been updated...
+Waiting for daemon set "nvdp" rollout to finish: 0 of 1 updated pods are available...
+daemon set "nvdp" successfully rolled out
+GPU allocation count PASS: 1. Run CUDA smoke test; this alone does not prove MPS execution.
+--- precision: repeat=1 precision=fp32 batch=16 ---
+Started 1 Pod(s): exclusive-resnet18-infer-b16-n1, measuring from 18:09:02 for 30s
+Appended 1 row(s) to /home/shlin/Desktop/k8s-GPU-project/results/exploratory-optimization-20261221-175843/precision.csv; raw logs in /home/shlin/Desktop/k8s-GPU-project/results/raw/20261221-180832-exclusive-resnet18-infer-b16-n1
+--- precision: repeat=1 precision=fp16 batch=16 ---
+Started 1 Pod(s): exclusive-resnet18-infer-b16-n1, measuring from 18:10:04 for 30s
+Appended 1 row(s) to /home/shlin/Desktop/k8s-GPU-project/results/exploratory-optimization-20261221-175843/precision.csv; raw logs in /home/shlin/Desktop/k8s-GPU-project/results/raw/20261221-180934-exclusive-resnet18-infer-b16-n1
+--- precision: repeat=2 precision=fp16 batch=16 ---
+Started 1 Pod(s): exclusive-resnet18-infer-b16-n1, measuring from 18:11:06 for 30s
+Appended 1 row(s) to /home/shlin/Desktop/k8s-GPU-project/results/exploratory-optimization-20261221-175843/precision.csv; raw logs in /home/shlin/Desktop/k8s-GPU-project/results/raw/20261221-181036-exclusive-resnet18-infer-b16-n1
+--- precision: repeat=2 precision=fp32 batch=16 ---
+Started 1 Pod(s): exclusive-resnet18-infer-b16-n1, measuring from 18:12:08 for 30s
+Appended 1 row(s) to /home/shlin/Desktop/k8s-GPU-project/results/exploratory-optimization-20261221-175843/precision.csv; raw logs in /home/shlin/Desktop/k8s-GPU-project/results/raw/20261221-181138-exclusive-resnet18-infer-b16-n1
+--- precision: repeat=3 precision=fp32 batch=16 ---
+Started 1 Pod(s): exclusive-resnet18-infer-b16-n1, measuring from 18:13:10 for 30s
+Appended 1 row(s) to /home/shlin/Desktop/k8s-GPU-project/results/exploratory-optimization-20261221-175843/precision.csv; raw logs in /home/shlin/Desktop/k8s-GPU-project/results/raw/20261221-181240-exclusive-resnet18-infer-b16-n1
+--- precision: repeat=3 precision=fp16 batch=16 ---
+Started 1 Pod(s): exclusive-resnet18-infer-b16-n1, measuring from 18:14:13 for 30s
+Appended 1 row(s) to /home/shlin/Desktop/k8s-GPU-project/results/exploratory-optimization-20261221-175843/precision.csv; raw logs in /home/shlin/Desktop/k8s-GPU-project/results/raw/20261221-181343-exclusive-resnet18-infer-b16-n1
+Completed. Results and raw logs: /home/shlin/Desktop/k8s-GPU-project/results/exploratory-optimization-20261221-175843
+namespace/nvidia-device-plugin configured
+configmap/gpu-sharing-config unchanged
+node/gpu-host not labeled
+label "nvidia.com/mps.capable" not found.
+node/gpu-host not labeled
+daemonset.apps/nvdp restarted
+Waiting for daemon set "nvdp" rollout to finish: 0 out of 1 new pods have been updated...
+Waiting for daemon set "nvdp" rollout to finish: 0 out of 1 new pods have been updated...
+Waiting for daemon set "nvdp" rollout to finish: 0 of 1 updated pods are available...
+daemon set "nvdp" successfully rolled out
+GPU allocation count PASS: 1. Run CUDA smoke test; this alone does not prove MPS execution.
