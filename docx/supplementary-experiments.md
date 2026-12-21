@@ -332,12 +332,18 @@ PYTHON=/path/to/torch/python OPT_REPEATS=3 BATCH_SIZE=16 bash scripts/17-through
 
 ```bash
 sudo bash scripts/08-build-workload.sh
-REPEATS=3 REQUEST_RATES="100 400 800" DURATION=30 CONCURRENCY=128 MAX_BATCH=8 MAX_WAIT_MS=5 bash scripts/18-dynamic-batching.sh
+REPEATS=3 REQUEST_RATES="100 400 800" BATCH_SIZES="1 2 4 8" DURATION=30 CONCURRENCY=128 MAX_WAIT_MS=5 bash scripts/18-dynamic-batching.sh
 ```
 
-腳本在 exclusive 模式比較 `max_batch=1, wait=0 ms` 和預設 `max_batch=8, wait=5 ms`，每個 offered rate 各跑三輪。若要改設定，可用 `REQUEST_RATES`、`MAX_BATCH`、`MAX_WAIT_MS`、`DURATION` 與 `CONCURRENCY` 環境變數。
+預設會在 exclusive 模式比較 batch 1、2、4、8；batch 1 使用 0 ms 等待，其餘使用 `MAX_WAIT_MS`，每個 offered rate 各跑三輪。若要改設定，可用 `BATCH_SIZES`、`REQUEST_RATES`、`MAX_WAIT_MS`、`DURATION` 與 `CONCURRENCY` 環境變數。例如：
 
-輸出在 `results/dynamic-batching-<時間>/`：`requests.csv`、整段實驗的 `gpu-samples.csv`、每次 server log、port-forward log 與 session log。`requests.csv` 記錄排定／完成／失敗／丟棄請求數、throughput、每筆請求 p50/p99 及實際平均 batch size。
+```bash
+BATCH_SIZES="1 2 4 8" REQUEST_RATES="100 250 300 350 400 450" \
+  REPEATS=3 DURATION=30 CONCURRENCY=256 MAX_WAIT_MS=5 \
+  bash scripts/18-dynamic-batching.sh
+```
+
+輸出在 `results/dynamic-batching-<時間>/`：`requests.csv`、`summary.md`、每種 repeat／batch／offered-rate 條件獨立的 `gpu-r<repeat>-b<batch>-rate<rate>.csv`、GPU 取樣窗口時間、server log、port-forward log 與 session log。GPU sampler 在固定請求到達時間結束時停止，不會等候 loadgen 清空未完成請求，避免把尾端排隊清空時的閒置樣本併入 GPU 使用率平均值；仍有約一秒取樣解析度及窗口邊界誤差。`requests.csv` 記錄排定／完成／失敗／丟棄請求數、throughput、每筆請求 p50/p99 及實際平均 batch size；`summary.md` 將請求指標和每條件 GPU 平均／中位／峰值利用率、非零樣本比例及顯存摘要放在一起。
 
 實驗結束時 `scripts/19-dynamic-batching-summary.py` 會自動依 offered rate 與 max batch 彙整重複輪次平均值，另存 `summary.md`。也可對既有資料手動產生摘要：
 
@@ -370,4 +376,115 @@ python3 scripts/19-dynamic-batching-summary.py \
 
 丟棄數是負載產生器因併發上限 128 已滿而未送出的排定請求，不是服務端 HTTP 錯誤。p50/p99 只根據完成請求計算；800 req/s 的延遲因此不能代表全部 offered load。這組數據支持「動態 batching 可在適當負載下提高吞吐，但低負載會增加延遲、極高負載仍會超載」的初步結論，尚不能證明 GPU utilization 已提高。GPU samples 是整卡取樣，且 workload 為合成輸入與隨機權重。
 
-下一步建議在 250–500 req/s 間增加負載點，並調整 `MAX_BATCH`、`MAX_WAIT_MS` 與 `CONCURRENCY`，記錄成功率、丟棄率和 latency SLA；併發上限應足以承載測試負載，避免把負載產生器的送出上限誤認為服務容量。
+舊一輪只保存整場實驗的 GPU samples，無法按 batch 條件回推利用率。下一輪腳本已改為每個 batch／offered-rate 條件獨立取樣，建議在 250–500 req/s 間增加負載點，並調整 `MAX_BATCH`、`MAX_WAIT_MS` 與 `CONCURRENCY`，記錄成功率、丟棄率和 latency SLA；併發上限應足以承載測試負載，避免把負載產生器的送出上限誤認為服務容量。
+
+## 12. 實驗 7：Time-slicing Pod 級 GPU 指標可行性
+
+### 12.1 目的與量測邊界
+
+測試 DCGM Exporter 能否把共享 GPU 的 process 指標映射到 `gpu-bench-*` Pod。新版 DCGM Exporter 支援 time-sharing 的 per-process GPU utilization 與記憶體指標；GPU utilization ratio 不是 SM occupancy。`DCGM_FI_PROF_SM_ACTIVE` 只有在樣本本身帶有 workload Pod label 時，才可當成 Pod 級 SM 活躍度；沒有 Pod label 的值仍是整卡值。
+
+### 12.2 執行方式
+
+腳本以官方 Helm chart 安裝/更新 DCGM Exporter，開啟 `--kubernetes-virtual-gpus`，再切到 time-slicing，測 1、2、4 個 inference Pods，逐秒保存 exporter Prometheus 指標。需要 `helm`、可用的 k3s、已建置 `gpu-bench:0.1` image，以及可讀取的 Kubelet PodResources socket。
+
+```bash
+bash scripts/20-pod-gpu-metrics.sh
+```
+
+可調整實驗參數：
+
+```bash
+POD_COUNTS="1 2 4" DURATION=30 BATCH_SIZE=16 WARMUP=20 START_DELAY=30 \
+  bash scripts/20-pod-gpu-metrics.sh
+```
+
+輸出在 `results/pod-gpu-metrics-<時間>/`，包含每個 Pod 數量的 `pods-<n>.prom` 原始 metrics、benchmark CSV、Exporter log、port-forward log 及 session log。檢查指標是否帶 workload Pod 標籤：
+
+```bash
+grep -E 'DCGM_FI_DEV_GPU_UTIL_RATIO.*pod="gpu-bench-' results/pod-gpu-metrics-*/pods-*.prom
+grep -E 'DCGM_FI_PROF_SM_ACTIVE.*pod="gpu-bench-' results/pod-gpu-metrics-*/pods-*.prom
+```
+
+### 12.3 判讀與限制
+
+- `DCGM_FI_DEV_GPU_UTIL_RATIO` 若按 Pod 分開輸出，可作為 per-process GPU utilization 指標；記憶體可看 `DCGM_FI_DEV_FB_USED_BYTES`。先確認不同 Pod 的數值不是同一個整卡值被重複標記。
+- 要聲稱取得 Pod 級 SM 活躍度，必須看到帶 `pod="gpu-bench-N"` 標籤的 `DCGM_FI_PROF_SM_ACTIVE`。沒有 Pod 標籤的 SM_ACTIVE 只能說明整卡狀態。
+- GeForce 上 DCGM 有功能限制，WSL2 也可能無法提供 process visibility。若沒有 workload Pod label，腳本會警告並保留原始資料；這表示目前平台無法完成歸因，不能拿整卡數據代替 Pod 級結果。
+- 若 WSL2 無法歸因，較可靠的後續方式是在原生 Linux GPU 主機驗證；若研究問題要求 kernel 級 SM 活動，再用 CUPTI/Nsight 對每個 Pod 的 CUDA process 做 profiling，並記錄 profiler overhead。
+
+### 12.4 WSL2 RTX 4050 初步結果
+
+`results/pod-gpu-metrics-20261221-125605/`、`130536/` 與 `131126/` 中，DCGM Exporter 啟動，但沒有取得可靠的 workload Pod 指標。第一輪有 Pod labels、值為 0；後兩輪沒有 Pod-labeled samples。整卡 GPU utilization ratio 曾非零，因此不能把 Pod 級零值解讀成 Pod 沒有用 GPU。
+
+第三輪的 DaemonSet YAML 確認 `hostPID: true`，並把 hostPath `/var/lib/kubelet/pod-resources` 掛到 Exporter Pod；使用者也確認 `kubelet.sock` 存在。因此 PodResources socket 缺失與 hostPID 未設都已排除。Exporter log 仍出現 NVML `GetComputeRunningProcesses` 的 `slice bounds out of range` panic，以及 PID 到 Pod 映射警告；目前主要的 per-process 歸因阻礙是 exporter 的 NVML process-query 路徑在此環境失敗。
+
+Exporter 另明確回報 RTX 4050 所屬 GPU group 不支援 DCP profiling，並略過 profiling metrics；三輪都沒有 Pod-labeled `DCGM_FI_PROF_SM_ACTIVE`。所以目前無法用 DCGM 在此 RTX 4050/WSL2 環境取得 Pod 級 SM activity。後續若必須量 kernel 級 SM 活動，需改用 CUPTI/Nsight 並記錄 profiling overhead；若只要 process GPU utilization，也要先解決 exporter 的 NVML process-query panic，再驗證各 Pod 值是否非零且彼此可區分。
+
+## 13. 實驗 8：PyTorch Profiler/CUPTI Pod 級 CUDA kernel trace
+
+### 13.1 目的與量測定義
+
+在每個 benchmark Pod 自己的 PyTorch process 內啟用 `torch.profiler` CUDA activity，輸出 CUPTI-backed Chrome trace。每個 trace 按 Pod 分開，可量出 kernel event 數、kernel duration 分布，以及 `sum(kernel duration) / Pod profile wall time`。這個 `kernel-time ratio` 是 per-Pod kernel 活動 proxy，不是 SM active、SM occupancy 或整卡 GPU utilization；若多 stream kernel 重疊，ratio 也可能超過 100%。Profiler 本身會增加 overhead，因此數據作為探索性結果，需與未 profiling 的 `09-run-workload.sh` benchmark 對照。PyTorch Profiler 支援 CUDA activity 與 Chrome trace 匯出。[PyTorch Profiler](https://docs.pytorch.org/docs/stable/profiler.html)
+
+### 13.2 執行方式
+
+先把 profiler workload 加入 image 並匯入 k3s，接著在 time-slicing 下同步跑 1、2、4 Pods：
+
+```bash
+sudo bash scripts/08-build-workload.sh
+POD_COUNTS="1 2 4" REPEATS=3 DURATION=30 BATCH_SIZE=16 \
+  WARMUP_STEPS=10 START_DELAY=90 \
+  bash scripts/21-pod-kernel-profile.sh
+```
+
+輸出在 `results/pod-kernel-profile-<時間>/`：`pod-kernel-profile.csv` 是每個 Pod 每輪的摘要，`summary.md` 按併發 Pod 數彙整，`r*-n*-pod*.json` 保存每個 Pod 的數值，`*-pod*.log` 保存完成日誌。腳本從 Pod logs 擷取 `PROFILE_SUMMARY` JSON；完整 Chrome trace 在 Pod 內產生後即刪除，不需用 `kubectl cp` 連接已完成的 Pod。若 PyTorch/CUPTI 沒匯出 CUDA kernel events，Pod 會失敗並留下 log，不應把空 trace 解讀成 GPU 閒置。
+
+### 13.3 判讀與限制
+
+- 比較 Pod 數增加時每個 Pod 的 kernel-time ratio、kernel 次數與 kernel duration 分布，並同時查看 `summary.md` 與原先未 profiling 的 throughput/latency。
+- 這測得的是每個 Pod process 的 CUDA kernel trace，不會讀取 GPU SM hardware counters，所以不能直接回答每個 Pod 的 SM occupancy。此方法在目前 GeForce/WSL2 上是否能輸出 CUPTI CUDA kernel events，必須先以實際 trace 驗證。
+- 若要讀 SM hardware counters，Nsight Compute 可量 kernel counters，但會序列化受 profiling 的 kernel launches，並帶來額外 overhead；不應用這些受干擾的數值宣稱原本 time-slicing 的自然重疊行為。[Nsight Compute Profiling Guide](https://docs.nvidia.com/nsight-compute/ProfilingGuide/index.html)
+
+## 14. 實驗 9：未 profiling 的 Pod 擴展與整卡 GPU 取樣
+
+### 14.1 目的
+
+使用一般 benchmark 執行 ResNet-18 inference，不開 PyTorch Profiler，重複比較 time-slicing 下 1、2、4 Pods 的總 throughput、Pod latency 與整卡 GPU 使用率。此實驗用來判斷增加 Pod 是否增加實際處理量，以及這個 workload 下是否存在整卡 GPU 忙碌度低的現象。GPU 取樣是整卡資料，不會指認個別 Pod 或提供 SM occupancy。
+
+### 14.2 執行方式
+
+先建立 workload image，再執行新增的 `scripts/23-unprofiled-pod-scaling.sh`。腳本固定 batch size、warmup 和測量時間，輪替 1、2、4 Pods 的執行順序，以降低測試順序造成的時鐘、溫度和 GPU clock 影響。
+
+```bash
+sudo bash scripts/08-build-workload.sh
+bash scripts/23-unprofiled-pod-scaling.sh
+```
+
+可調整重複數、測量時間與 batch size：
+
+```bash
+POD_COUNTS="1 2 4" REPEATS=5 DURATION=30 BATCH_SIZE=16 \
+  WARMUP=20 START_DELAY=60 bash scripts/23-unprofiled-pod-scaling.sh
+```
+
+結果寫入 `results/unprofiled-pod-scaling-<時間>/`：`summary.md` 含各 Pod 數的平均 throughput、latency 與 GPU 取樣；各輪 CSV、log 和原始 GPU samples 也會一併保留。GPU 統計依 Pod 的 `started_at` 和 `finished_at` 裁切取樣窗口，不把預熱前的等待時間算入平均。
+
+### 14.3 WSL2 RTX 4050 實測結果
+
+`results/unprofiled-scaling-20261221-141421/` 為 5 輪未 profiling 測試，ResNet-18 inference、batch 16、time-slicing。總 throughput 是同一輪所有 Pod 的 throughput 相加；Pod p50 是各 Pod p50 平均；p99 取該輪最慢 Pod 的 p99。
+
+| 同時 Pods | 總 throughput 平均（images/s） | 總 throughput 範圍 | Pod p50 平均（ms） | 最慢 Pod p99 平均（ms） | 整卡 GPU 平均使用率 | GPU memory 平均（MiB） |
+|---:|---:|---:|---:|---:|---:|---:|
+| 1 | 1,622.5 | 1,608.1–1,633.1 | 9.73 | 10.27 | 98.36% | 319 |
+| 2 | 1,200.0 | 1,196.1–1,205.2 | 26.34 | 29.11 | 99.94% | 638 |
+| 4 | 1,196.3 | 1,193.9–1,199.4 | 52.75 | 57.92 | 100.00% | 1,275 |
+
+在這組設定下，1 Pod 的整卡 GPU 平均使用率已達 98.36%。增加到 2 Pods 時，總 throughput 比 1 Pod 低約 26%；4 Pods 的 throughput 仍與 2 Pods 接近，但 Pod latency 繼續上升。這代表目前 workload 已接近整卡忙碌，增加 time-slicing Pods 沒增加總完成量，反而增加延遲。結果不支持「此 workload 下 GPU 使用率低」，也不能單獨證明 Kubernetes 相對裸機或 Docker 有額外成本。
+
+### 14.4 與其他實驗的對照與限制
+
+- 結果和 `scripts/17-throughput-optimization.sh scaling` 既有的 batch 16 Pod 擴展測試趨勢相同：1 Pod 約 1,615 images/s、2 Pods 約 1,199 images/s、4 Pods 約 1,190 images/s。這次再以 5 輪測量重現，增加了對趨勢可重現性的信心。
+- 這與前次 PyTorch Profiler/CUPTI 看到 Pod 增加時 kernel 延遲變長的方向一致；本節不開 profiler，因此 throughput/latency 適合用來描述正常執行表現。
+- Dynamic batching 是網路請求服務工作負載，過去取得約 30–40% 整卡 GPU utilization；本節是持續送入推論的 benchmark，測得約 98–100%。兩者說明 GPU 使用率受請求模式與 workload 影響，不能混成同一條件比較。
+- 測得的 GPU utilization 是整卡 `nvidia-smi` 樣本，不是每 Pod 使用率、SM utilization 或 SM occupancy。對照裸機、Docker 與 Kubernetes 需用相同 workload、batch、precision 及重複次數另行實驗。

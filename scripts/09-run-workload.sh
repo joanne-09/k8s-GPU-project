@@ -20,6 +20,7 @@ WARMUP=${WARMUP:-20}
 START_DELAY=${START_DELAY:-30}
 HOG_MEM_MIB=${HOG_MEM_MIB:-0}
 OUT=${OUT:-$ROOT/results/bench.csv}
+RAW_ROOT=${RAW_ROOT:-$ROOT/results/raw}
 EBPF=${EBPF:-0}
 EBPF_SCOPE=${EBPF_SCOPE:-all}
 [[ $EBPF == 0 || $EBPF == 1 ]] || die 'EBPF must be 0 or 1.'
@@ -39,7 +40,7 @@ k create namespace gpu-lab --dry-run=client -o yaml | k apply -f - >/dev/null
 
 label="$mechanism-$workload-b$BATCH_SIZE-n$n"
 (( hog )) && label+='-hog'
-run="$ROOT/results/raw/$(date +%Y%m%d-%H%M%S)-$label"
+run="$RAW_ROOT/$(date +%Y%m%d-%H%M%S)-$label"
 mkdir -p "$run"
 start_at=$(( $(date +%s) + START_DELAY ))
 extra_json=$(python3 -c 'import json,sys; print(json.dumps(sys.argv[1:]))' "${extra[@]}")
