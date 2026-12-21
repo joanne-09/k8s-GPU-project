@@ -1,0 +1,3 @@
+probe_scope,pod_name,pod_index,cgroup_id,elapsed_s,sync_count,sync_avg_ns,sync_p50_ns,sync_p99_ns,sync_api_sum_ns,sync_nested_count,sync_total_ns,sync_wait_ratio,launch_count,launch_rate_per_s,alloc_count,alloc_success_count,alloc_requested_bytes,allocated_bytes,free_count
+sync,gpu-bench-1,1,125555,30.0,27010,562265.73,1048576,1048576,15186797363,0,15187361247,0.506245,,,,,,,
+sync,gpu-bench-2,2,125713,30.001,27029,583089.662,1048576,1048576,15760330467,0,15762085603,0.525385,,,,,,,

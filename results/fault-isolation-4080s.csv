@@ -1,0 +1,13 @@
+mechanism,repeat,pod,role,outcome,detail,fault_inside_neighbor_window,raw_dir
+mps,1,1,faulter,fault injected,err=an illegal memory access was encountered (cudaErrorIllegalAddress) at 2026-12-21T09:36:02.544Z,yes,results/fault-isolation/mps-r1
+mps,1,2,neighbor,error,iterations=18765 err=an illegal memory access was encountered (cudaErrorIllegalAddress) at 2026-12-21T09:36:02.545Z,yes,results/fault-isolation/mps-r1
+mps,2,1,faulter,fault injected,err=an illegal memory access was encountered (cudaErrorIllegalAddress) at 2026-12-21T09:37:01.940Z,yes,results/fault-isolation/mps-r2
+mps,2,2,neighbor,error,iterations=18712 err=an illegal memory access was encountered (cudaErrorIllegalAddress) at 2026-12-21T09:37:01.939Z,yes,results/fault-isolation/mps-r2
+mps,3,1,faulter,fault injected,err=an illegal memory access was encountered (cudaErrorIllegalAddress) at 2026-12-21T09:38:01.193Z,yes,results/fault-isolation/mps-r3
+mps,3,2,neighbor,error,iterations=18777 err=an illegal memory access was encountered (cudaErrorIllegalAddress) at 2026-12-21T09:38:01.193Z,yes,results/fault-isolation/mps-r3
+time-slicing,1,1,faulter,fault injected,err=an illegal memory access was encountered (cudaErrorIllegalAddress) at 2026-12-21T09:32:39.103Z,yes,results/fault-isolation/time-slicing-r1
+time-slicing,1,2,neighbor,completed,iterations=56219 until 2026-12-21T09:33:19.101Z,yes,results/fault-isolation/time-slicing-r1
+time-slicing,2,1,faulter,fault injected,err=an illegal memory access was encountered (cudaErrorIllegalAddress) at 2026-12-21T09:33:43.527Z,yes,results/fault-isolation/time-slicing-r2
+time-slicing,2,2,neighbor,completed,iterations=56216 until 2026-12-21T09:34:23.521Z,yes,results/fault-isolation/time-slicing-r2
+time-slicing,3,1,faulter,fault injected,err=an illegal memory access was encountered (cudaErrorIllegalAddress) at 2026-12-21T09:34:47.760Z,yes,results/fault-isolation/time-slicing-r3
+time-slicing,3,2,neighbor,completed,iterations=56232 until 2026-12-21T09:35:27.781Z,yes,results/fault-isolation/time-slicing-r3

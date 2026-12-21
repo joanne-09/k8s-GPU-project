@@ -1,0 +1,4 @@
+POD gpu-smoke-1
+FAULTER start 2026-12-21T09:34:27.748Z
+FAULTER normal-phase-done 2026-12-21T09:34:47.752Z iterations=1963
+FAULT injected 2026-12-21T09:34:47.760Z err=an illegal memory access was encountered (cudaErrorIllegalAddress)

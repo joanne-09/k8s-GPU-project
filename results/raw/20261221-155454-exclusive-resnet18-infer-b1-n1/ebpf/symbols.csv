@@ -1,0 +1,9 @@
+function,category,available,enabled
+cuCtxSynchronize,sync,1,1
+cuStreamSynchronize,sync,1,1
+cuEventSynchronize,sync,1,1
+cuLaunchKernel,launch,1,0
+cuLaunchKernel_ptsz,launch,1,0
+cuLaunchKernelEx,launch,1,0
+cuMemAlloc_v2,memory,1,0
+cuMemFree_v2,memory,1,0

@@ -1,0 +1,11 @@
+# torch 2.10.0+cu128, cuda 12.8, cudnn 91002, NVIDIA GeForce RTX 4080 SUPER, workload=hog
+Traceback (most recent call last):
+  File "/app/bench.py", line 176, in <module>
+    main()
+  File "/app/bench.py", line 113, in main
+    step, items = build_step(args, device)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/bench.py", line 70, in build_step
+    held = torch.empty(args.hog_mem_mib * 2**20, dtype=torch.uint8, device=device) if args.hog_mem_mib else None
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 14.65 GiB. GPU 0 has a total capacity of 15.57 GiB of which 3.79 GiB is free. Including non-PyTorch memory, this process has 210.00 MiB memory in use. Of the allocated memory 128.00 MiB is allocated by PyTorch, and 0 bytes is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)

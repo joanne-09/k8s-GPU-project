@@ -1,0 +1,57 @@
+[2026-12-21 09:35:41.853 Other    80] Startup
+[2026-12-21 09:35:41.853 Other    80] Connecting to control daemon on socket: /mps/nvidia.com/gpu/pipe/control
+[2026-12-21 09:35:41.853 Other    80] Initializing server process
+[2026-12-21 09:35:41.912 Server    80] Creating server context on device 0 (NVIDIA GeForce RTX 4080 SUPER)
+[2026-12-21 09:35:41.962 Server    80] Created anonymous shared memory region mps.shm.0.80
+[2026-12-21 09:35:41.962 Server    80] CUDA MPS Server for Linux/Unix. Binary version: 13000
+[2026-12-21 09:35:41.962 Server    80] Display Driver version: 580
+[2026-12-21 09:35:41.962 Server    80] Active Threads Percentage set to 25.0
+[2026-12-21 09:35:41.962 Server    80] Device pinned memory limit for device 0 set to 0xffe00000 bytes
+[2026-12-21 09:35:41.962 Server    80] Server Priority set to 0
+[2026-12-21 09:35:41.962 Server    80] Server has started
+[2026-12-21 09:35:41.962 Server    80] Received new client request for {PID: -2097152, Context ID: 1}
+[2026-12-21 09:35:41.962 Server    80] Client {PID: 0, Context ID: 0} connected
+[2026-12-21 09:35:41.962 Server    80] Creating worker thread for client {PID: 0, Context ID: 0}
+[2026-12-21 09:35:41.962 Server    80] Received new client request for {PID: 0, Context ID: 0}
+[2026-12-21 09:35:41.962 Server    80] Client {PID: 0, Context ID: 0} connected
+[2026-12-21 09:35:41.962 Server    80] Creating worker thread for client {PID: 0, Context ID: 0}
+[2026-12-21 09:35:41.978 Server    80] Server failed to recevie command with status 806, assuming client {PID: 0, Context ID: 0} exit
+[2026-12-21 09:35:41.978 Server    80] Client process 0 disconnected
+[2026-12-21 09:35:41.978 Server    80] Server failed to recevie command with status 806, assuming client {PID: 0, Context ID: 0} exit
+[2026-12-21 09:35:41.978 Server    80] Client process 0 disconnected
+[2026-12-21 09:35:42.443 Server    80] Received new client request for {PID: 0, Context ID: 0}
+[2026-12-21 09:35:42.443 Server    80] Client {PID: 0, Context ID: 0} connected
+[2026-12-21 09:35:42.443 Server    80] Creating worker thread for client {PID: 0, Context ID: 0}
+[2026-12-21 09:35:42.449 Server    80] Received new client request for {PID: 0, Context ID: 0}
+[2026-12-21 09:35:42.449 Server    80] Client {PID: 0, Context ID: 0} connected
+[2026-12-21 09:35:42.449 Server    80] Creating worker thread for client {PID: 0, Context ID: 0}
+[2026-12-21 09:35:42.469 Server    80] Received new client request for {PID: 0, Context ID: 0}
+[2026-12-21 09:35:42.469 Server    80] Client {PID: 0, Context ID: 1} connected
+[2026-12-21 09:35:42.469 Server    80] Creating worker thread for client {PID: 0, Context ID: 1}
+[2026-12-21 09:35:42.469 Server    80] Device NVIDIA GeForce RTX 4080 SUPER (uuid GPU-0561c663-dd8e-fb3a-1790-54307b15e3a7) is associated
+[2026-12-21 09:35:42.469 Server    80] Status of client {PID: 0, Context ID: 1} is ACTIVE
+[2026-12-21 09:35:42.487 Server    80] Received new client request for {PID: 0, Context ID: 1}
+[2026-12-21 09:35:42.487 Server    80] Client {PID: 0, Context ID: 1} connected
+[2026-12-21 09:35:42.487 Server    80] Creating worker thread for client {PID: 0, Context ID: 1}
+[2026-12-21 09:35:42.487 Server    80] Device NVIDIA GeForce RTX 4080 SUPER (uuid GPU-0561c663-dd8e-fb3a-1790-54307b15e3a7) is associated
+[2026-12-21 09:35:42.487 Server    80] Status of client {PID: 0, Context ID: 1} is ACTIVE
+[2026-12-21 09:36:02.539 Server    80] Client {PID: 0, Context: 1} encountered a fatal GPU error.
+[2026-12-21 09:36:02.539 Server    80] Server is handling a fatal GPU error.
+[2026-12-21 09:36:02.539 Server    80] Client {PID: 0, Context ID: 1} on device 0 to be torn down
+[2026-12-21 09:36:02.539 Server    80] Client {PID: 0, Context ID: 1} on device 0 to be torn down
+[2026-12-21 09:36:02.539 Server    80] All clients belonging to error trigging process 0 will be torn down
+[2026-12-21 09:36:02.539 Server    80] Client {PID: 0, Context ID: 1} on the error-trigging process 0 to be torn down
+[2026-12-21 09:36:02.539 Server    80] Client {PID: 0, Context ID: 1} on the error-trigging process 0 to be torn down
+[2026-12-21 09:36:02.539 Server    80] The following devices will be reset:
+[2026-12-21 09:36:02.539 Server    80] 0
+[2026-12-21 09:36:02.539 Server    80] The following client process have a sticky error set:
+[2026-12-21 09:36:02.539 Server    80] 0
+[2026-12-21 09:36:02.545 Server    80] Server failed to recevie command with status 806, assuming client {PID: 0, Context ID: 1} exit
+[2026-12-21 09:36:02.545 Server    80] Client {PID: 0, Context ID: 1} exiting. Number of active client contexts is 1.
+[2026-12-21 09:36:02.547 Server    80] Server failed to recevie command with status 806, assuming client {PID: 0, Context ID: 1} exit
+[2026-12-21 09:36:02.547 Server    80] Client {PID: 0, Context ID: 1} exiting. Number of active client contexts is 0.
+[2026-12-21 09:36:02.547 Server    80] Destroy server context on device 0 (NVIDIA GeForce RTX 4080 SUPER)
+[2026-12-21 09:36:02.559 Server    80] Server failed to recevie command with status 806, assuming client {PID: 0, Context ID: 0} exit
+[2026-12-21 09:36:02.565 Server    80] Server failed to recevie command with status 806, assuming client {PID: 0, Context ID: 0} exit
+[2026-12-21 09:36:02.603 Server    80] Client process 0 disconnected
+[2026-12-21 09:36:02.603 Server    80] Client process 0 disconnected
