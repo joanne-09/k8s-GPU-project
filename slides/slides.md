@@ -24,7 +24,7 @@ GPU Sharing in Kubernetes: Time-Slicing vs MPS, Observed with eBPF
 虛擬化技術與應用 Final Project · 2026 年 12 月 22 日
 
 <!--
-[E｜10 秒] 大家好，我們這組比較 Kubernetes 上讓多個 Pod 共用一張 GPU 的兩種機制，並自己寫了 eBPF 工具解釋結果。
+[E｜10 秒] 大家好，我們這組比較 Kubernetes 上讓多個 Pod 共用一張 GPU 的兩種機制，也自己寫了一個 eBPF 工具來看差異從哪裡來。
 -->
 
 ---
@@ -34,7 +34,7 @@ GPU Sharing in Kubernetes: Time-Slicing vs MPS, Observed with eBPF
 <Toc />
 
 <!--
-[E｜5 秒] 今天由五位組員依序報告，每部分由實際負責的人說明。
+[E｜5 秒] 我們五個人照分工輪流上台，各自講自己負責的部分。
 -->
 
 ---
@@ -46,7 +46,7 @@ part: Part 1
 # 動機與背景
 
 <!--
-[E｜3 秒] 開場後進入第一部分。
+[E｜3 秒] 先講動機。
 -->
 
 ---
@@ -60,7 +60,7 @@ part: Part 1
 
 Pod 申請 `nvidia.com/gpu: 1` 就獨占整張卡。batch 1 推論這類線上服務，單獨執行時只用到 GPU 的一部分算力。
 
-實測：我們的推論 HTTP 服務就算把請求合批、每秒處理 400 個請求，GPU 使用率最高也只有 33%。
+我們自己的推論 HTTP 服務，合批後每秒處理 400 個請求，GPU 使用率最高也只有 33%。
 
 </div>
 <div class="card">
@@ -76,21 +76,21 @@ Pod 申請 `nvidia.com/gpu: 1` 就獨占整張卡。batch 1 推論這類線上�
 
 <div class="takeaway">
 
-做法：在同一張 GPU 上設定 time-slicing 與 MPS，量效能與隔離性，再用自製 eBPF 工具解釋差異。
+我們在同一張 GPU 上分別開 time-slicing 和 MPS，量效能和隔離性，再用自己寫的 eBPF 工具看差異從哪來。
 
 </div>
 
 <div class="source">實測　RTX 4080 SUPER，單一 Pod ResNet-18 推論服務，每秒送 100–1,600 個請求；results/dynamic-batching-20261221-181450/</div>
 
 <!--
-[E｜35 秒] K8s 的 GPU 是整張分配的。小 batch 的推論用不滿一張卡，剩下的算力就浪費了。我們自己做了一個推論服務來測：把請求合批後，每秒能處理 400 個請求，但 GPU 使用率最高也只有 33%。所以我們想回答三個問題：共用能不能提高整張卡的吞吐量；代價是什麼；差異從哪裡來。後面的報告就依這三個問題展開。
+[E｜35 秒] K8s 的 GPU 是整張分配的。小 batch 的推論用不滿一張卡，剩下的算力就浪費了。我們自己做了一個推論服務來測：把請求合批後，每秒能處理 400 個請求，但 GPU 使用率最高也只有 33%。所以我們想回答三個問題：共用能不能提高整張卡的吞吐量、代價是什麼、差異從哪裡來。後面就照這三個問題講。
 
-（備用）被問到「第 12 頁說使用率不等於算力，為什麼這裡用使用率當證據」：使用率是有 kernel 在跑的時間比例，只會高估、不會低估 GPU 的使用。33% 代表至少三分之二的時間 GPU 完全沒有 kernel 在跑。
+（備用）被問到「第 12 頁說使用率看不出算力，為什麼這裡拿使用率當證據」：使用率算的是 GPU 上有 kernel 在跑的時間，kernel 再小也算，所以只會把 GPU 算得比實際忙。33% 表示至少三分之二的時間 GPU 上一個 kernel 都沒有。
 -->
 
 ---
 
-# GPU 虛擬化的選項：我們能比較哪些？
+# 在 GeForce 卡上能比較哪些 GPU 共享方式
 
 | 技術 | 怎麼分享 GPU | 本專題 |
 |---|---|---|
@@ -109,7 +109,7 @@ GeForce 卡加上原生 Linux 的 K8s，能用的是 NVIDIA device plugin 提供
 <div class="source">來源　NVIDIA MIG / vGPU 支援清單、k8s-device-plugin。對應課程：GPU virtualization、Container、Kubernetes、eBPF</div>
 
 <!--
-[E｜33 秒] 課堂上介紹過幾種 GPU 虛擬化。MIG 是硬體切分，但我們用的 GeForce 卡不支援。vGPU 是給 VM 用的，需要授權。第三方的 HAMi 我們沒有完成安裝驗證，所以沒有納入。因此我們比較 device plugin 提供的 time-slicing 和 MPS。接下來請 A 說明這兩種機制在 K8s 上怎麼設定。
+[E｜33 秒] 課堂上介紹過幾種 GPU 虛擬化。MIG 是硬體切分，但我們用的 GeForce 卡不支援。vGPU 是給 VM 用的，需要授權。HAMi 我們沒有完成安裝驗證，這次沒放進來。剩下能比的就是 device plugin 內建的 time-slicing 和 MPS。接下來請 A 講這兩種在 K8s 上怎麼設定。
 -->
 
 ---
@@ -126,7 +126,7 @@ part: Part 2
 
 ---
 
-# 同樣設 replicas = 4，兩種機制的意義不同
+# 同樣設 replicas = 4，兩種機制的意思不一樣
 
 <div class="cols">
 <div>
@@ -158,19 +158,19 @@ set_default_device_pinned_mem_limit 0 4094M
 
 <div class="takeaway">
 
-所以實驗比較的是「有上限的 MPS」與「沒有上限的 time-slicing」。我們加做 MPS r=2 對照組，區分機制本身與上限設定。
+所以我們比的其實是「有上限的 MPS」和「沒有上限的 time-slicing」。為了分開看機制和上限各自的影響，另外加做 MPS r=2。
 
 </div>
 
 <div class="source">RTX 4080 SUPER 環境驗收（12/17），cuda/memlimit.cu；results/acceptance-4080s/</div>
 
 <!--
-[A｜45 秒] device plugin 用同一個 replicas 參數設定兩種機制，但意義不同。time-slicing 的 replicas 只是讓 K8s 能排 4 個 Pod，不切算力也不限記憶體，一個 Pod 就能配置整張卡。MPS 的 daemon 會依 replicas 自動設定每個 client 的上限，r=4 就是 25% 的 active thread 和約 4 GiB 記憶體，而且只跑一個 Pod 也受限。這是我們建環境時最重要的發現，後面的實驗設計因此加了 r=2 的對照組。
+[A｜45 秒] device plugin 用同一個 replicas 參數設定兩種機制，但意思不一樣。time-slicing 的 replicas 只是讓 K8s 能排 4 個 Pod，不切算力也不限記憶體，一個 Pod 就能配置整張卡。MPS 的 daemon 會依 replicas 自動設定每個 client 的上限，r=4 就是 25% 的 active thread 和約 4 GiB 記憶體，而且只跑一個 Pod 也受限。這是建環境時才發現的，所以後面的實驗多加了 r=2 的對照組。
 -->
 
 ---
 
-# 環境建置：怎麼證明 Pod 真的在用 MPS？
+# 怎麼確認 Pod 真的在用 MPS
 
 <div class="cols">
 <div>
@@ -203,7 +203,7 @@ MPS 生效的三個證據：
 <div class="source">K3s v1.32.5、NVIDIA device plugin 0.17.1，照 README 與 scripts/01–07 可重建。GPU 為 RTX 4080 SUPER 16 GB（Driver 580.196.07）；results/acceptance-4080s/</div>
 
 <!--
-[A｜45 秒] 環境是單節點 K3s 加 NVIDIA device plugin，用腳本在四種模式間切換，四種都通過驗收。比較麻煩的是證明 MPS 真的生效：分到 slot、CUDA 能跑都不能證明。官方的 get_client_list 在容器裡永遠是空的，因為 client 在別的 PID namespace。我們改用三個證據：server log 的 ACTIVE client、Pod 內注入的 MPS 環境變數，以及 nvidia-smi 的 M+C 程序類型。正式數據在 4080 SUPER 上量。接下來請 B 說明 workload 與量測方法。
+[A｜45 秒] 環境是單節點 K3s 加 NVIDIA device plugin，用腳本在四種模式間切換，四種都通過驗收。比較麻煩的是確認 MPS 真的有生效：分到 slot、CUDA 能跑都不算數。官方的 get_client_list 在容器裡永遠是空的，因為 client 在別的 PID namespace。我們改用三個證據：server log 的 ACTIVE client、Pod 內注入的 MPS 環境變數，以及 nvidia-smi 的 M+C 程序類型。正式數據在 4080 SUPER 上量。接著換 B 講 workload 和量測方法。
 
 （備用）切換模式時新的 plugin 還沒註冊就開始檢查、兩個 DaemonSet 的 selector 相同等問題，都已在腳本中修正。
 -->
@@ -261,7 +261,7 @@ part: Part 3
 
 ---
 
-# Baseline：容器化成本很小
+# Baseline：放進容器和 K8s 幾乎不會變慢
 
 <img src="/figures/baseline.png" class="result-chart" alt="Bare metal, Docker and exclusive throughput relative to bare metal">
 
@@ -274,7 +274,7 @@ part: Part 3
 
 ---
 
-# 共用 GPU：只有 MPS 提高整體吞吐量
+# 共用 GPU 後，只有 MPS 的合計吞吐量變高
 
 <img src="/figures/scaling-main.png" class="result-chart" style="max-height: 214px" alt="Total inference throughput by number of concurrent pods for batch one and thirty-two">
 
@@ -283,11 +283,11 @@ part: Part 3
 | Time-slicing | −1.0% | −3.7% | −5.1% | −6.4% | −6.0% | 0.54 → 2.20 ms |
 | MPS r=4 | **+72.4%** | **+29.1%** | 未測 | **+7.7%** | **+6.2%** | 0.54 → 1.26 ms |
 
-<div class="result-note">使用率不等於算力：4 Pods 時兩種都約 98%，只有 MPS 多做事；b16 單一 Pod 已 98%，FP16 仍快 56%。</div>
+<div class="result-note">4 Pods 時兩種的 nvidia-smi 使用率都約 98%，但只有 MPS 跑得更多；b16 單一 Pod 已 98%，改 FP16 還快 56%。</div>
 <div class="source">前五欄為合計 throughput 變化，基準為同 workload 的 exclusive 1 Pod，3 次平均。b16、FP16 為補充實驗，FP16 只量速度。使用率為 nvidia-smi 整卡取樣。benchmark-summary.csv、results/exploratory-optimization-20261221-175843/、results/gpu-utilization-analysis/</div>
 
 <!--
-[B｜60 秒] 這是回答第一個問題的結果。batch 1 時，time-slicing 不論幾個 Pod，合計都和獨占一樣，只是大家平分；MPS 讓多個 Pod 的 kernel 同時執行，4 個 Pod 合計多了 72%。表格是 4 個 Pod 的整理：batch 越大，GPU 本來就越滿，MPS 的增益越小，batch 32 和訓練只多 6% 到 8%；time-slicing 全部略降，補測的 batch 16 也一樣少 5%。延遲方面，time-slicing 每個 Pod 的 p50 從 0.54 ms 變成 2.2 ms，大約 4 倍，因為要輪流；MPS 是 1.26 ms。另外，nvidia-smi 的使用率在 4 個 Pod 時兩種機制都接近 100%，但只有 MPS 多做了事。〔超時可刪〕batch 16 單一 Pod 時使用率也已經 98%，但改用 FP16 還能快 56%。所以這個指標只看有沒有 kernel 在跑，不代表算力用滿。不過 MPS 有上限，接下來請 C 說明上限設定和隔離性。
+[B｜60 秒] 這頁回答第一個問題。batch 1 時，time-slicing 不論幾個 Pod，合計都和獨占一樣，只是大家平分；MPS 讓多個 Pod 的 kernel 同時執行，4 個 Pod 合計多了 72%。表格整理 4 個 Pod 的結果：batch 越大，GPU 本來就越滿，MPS 多出來的就越少，batch 32 和訓練只多 6% 到 8%；time-slicing 全部略降，補測的 batch 16 也一樣少 5%。延遲的部分，time-slicing 每個 Pod 的 p50 從 0.54 ms 變成 2.2 ms，大約 4 倍，因為要輪流；MPS 是 1.26 ms。另外，nvidia-smi 的使用率在 4 個 Pod 時兩種機制都接近 100%，但只有 MPS 真的跑得更多。〔超時可刪〕batch 16 單一 Pod 時使用率也已經 98%，但改用 FP16 還能快 56%。所以這個指標只看有沒有 kernel 在跑，不代表算力用滿。不過 MPS 有上限，上限怎麼設、隔離性怎麼樣，交給 C。
 -->
 
 ---
@@ -329,7 +329,7 @@ part: Part 4
 
 ---
 
-# 算力隔離：hog 只拖慢 time-slicing 的鄰居
+# 算力 hog 只拖慢 time-slicing 的鄰居
 
 <img src="/figures/compute-isolation.png" class="result-chart" alt="Victim throughput and worst p99 latency when all Pods run inference or one Pod is a compute hog">
 
@@ -362,7 +362,7 @@ MPS 的記憶體上限保護了正常的 Pod，throughput 與單獨執行時（2
 <div class="source">記憶體與錯誤各 3 次。兩種模式的錯誤都留下 Xid 31；MPS server log 記錄 fatal GPU error，未重啟 daemon 即恢復。對照 NVIDIA MPS 文件〈When to Use MPS〉。results/memory-isolation-4080s.csv、results/fault-isolation-4080s.csv、cuda/fault.cu</div>
 
 <!--
-[C｜40 秒] 記憶體更明顯。time-slicing 下 hog 吃掉 15 GB，鄰居要 98 MB 時只剩不到 100 MB，直接 OOM。MPS 下是 hog 自己先 OOM，鄰居正常完成，速度和單獨跑一樣。三次結果都一樣。但 MPS 也有代價：我們讓一個 Pod 故意寫入非法位址。time-slicing 的鄰居照常跑完；MPS 的鄰居在 1 毫秒內收到同樣的 illegal memory access 錯誤，三次都是。這和 NVIDIA 文件一致：MPS 的 client 共用一個 server，一個 client 的致命錯誤會影響同一張 GPU 上的其他 client。MPS server 之後自己恢復，新的 Pod 可以正常執行。至於這些差異是怎麼來的，請 D 用 eBPF 說明。
+[C｜40 秒] 記憶體更明顯。time-slicing 下 hog 吃掉 15 GB，鄰居要 98 MB 時只剩不到 100 MB，直接 OOM。MPS 下是 hog 自己先 OOM，鄰居正常完成，速度和單獨跑一樣。三次結果都一樣。但 MPS 也有代價：我們讓一個 Pod 故意寫入非法位址。time-slicing 的鄰居照常跑完；MPS 的鄰居在 1 毫秒內收到同樣的 illegal memory access 錯誤，三次都是。NVIDIA 的文件也有寫：MPS 的 client 共用一個 server，一個 client 的致命錯誤會影響同一張 GPU 上的其他 client。MPS server 之後自己恢復，新的 Pod 可以正常執行。這些差異是怎麼來的，接下來 D 用 eBPF 來看。
 -->
 
 ---
@@ -379,7 +379,7 @@ part: Part 5
 
 ---
 
-# 自製 eBPF 工具：依 Pod 觀察 CUDA 呼叫
+# 我們寫的 eBPF 工具，依 Pod 記錄 CUDA 呼叫
 
 <div class="flow">
   <div>CUDA workload<br><small>Pod / cgroup</small></div><span>→</span>
@@ -416,14 +416,14 @@ part: Part 5
 <div class="source">Batch 1，Pod 平均。同步等待：sync-only，3 次平均 ± 樣本標準差（皆 ≤ 1 個百分點），results/ebpf-sync-summary-4080s.csv。Launch 數：all probes 單輪，results/ebpf-matrix-summary-4080s.csv</div>
 
 <!--
-[D｜40 秒] 這回答第三個問題。同步等待比例是 CPU 停在同步呼叫的時間占觀測時間的比例，這裡用只掛同步、幾乎沒有成本的模式跑了三次。獨占時只有 5%；time-slicing 從 1 個到 4 個 Pod 升到 75%，因為大家輪流用 GPU，每個 Pod 大部分時間在排隊。MPS 等待較少，合計 launch 數是 1.75 倍，和吞吐量的趨勢一致。限制是 eBPF 只看得到 CPU 端的 API，看不到 GPU 內部的時間片切換。
+[D｜40 秒] 這頁回答第三個問題。同步等待比例是 CPU 停在同步呼叫的時間占觀測時間的比例，這裡用只掛同步、幾乎沒有成本的模式跑了三次。獨占時只有 5%；time-slicing 從 1 個到 4 個 Pod 升到 75%，因為大家輪流用 GPU，每個 Pod 大部分時間在排隊。MPS 等待較少，合計 launch 數是 1.75 倍，跟吞吐量變高對得上。限制是 eBPF 只看得到 CPU 端的 API，看不到 GPU 內部的時間片切換。
 
 （備用）全部掛 probe 時的等待比例比較低（time-slicing 69.9%、MPS 48.0%、exclusive 0.3%），因為每次 launch 都多了 probe 成本，CPU 變慢，等 GPU 的時間就變少。所以同步等待改用 sync-only 量，launch 數只能用全部掛的那一輪。
 -->
 
 ---
 
-# 觀測成本：全部掛 −15.7%，只掛同步不到 1%
+# 全部掛 probe 慢 15.7%，只掛同步不到 1%
 
 <img src="/figures/ebpf-overhead.png" class="result-chart" alt="Throughput and p99 latency change under sync-only and all-probe tracing">
 
@@ -450,7 +450,7 @@ toc: 結論
 
 <div class="takeaway">
 
-小 batch、多 Pod 的推論選 MPS，replicas 設成實際同時執行的 Pod 數，並只讓可以一起失敗的 workload 共用一張卡。Time-slicing 設定簡單，單一 Pod 時能用整張卡，但要承擔延遲增加與 OOM 風險。
+小 batch、多 Pod 的推論選 MPS，replicas 設成實際同時執行的 Pod 數，並只讓可以一起失敗的 workload 共用一張卡。Time-slicing 設定簡單，單一 Pod 時能用整張卡，但 Pod 一多延遲就變高，記憶體也可能被鄰居吃光而 OOM。
 
 </div>
 
