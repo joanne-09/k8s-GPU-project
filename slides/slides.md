@@ -66,7 +66,7 @@ Pod 申請 `nvidia.com/gpu: 1` 就獨占整張卡。batch 1 推論這類線上�
 ### 三個問題
 
 1. 共用一張 GPU，整體 throughput 能提高嗎？
-2. 代價是什麼：延遲、互相干擾、OOM？
+2. 代價是什麼：延遲、互相干擾、OOM、錯誤擴散？
 3. 差異從哪裡來？能不能從每個 Pod 觀察到？
 
 </div>
@@ -274,10 +274,11 @@ part: Part 3
 | Time-slicing | −1.0% | −3.7% | −6.4% | −6.0% | 0.54 → 2.20 ms |
 | MPS r=4 | **+72.4%** | **+29.1%** | **+7.7%** | **+6.2%** | 0.54 → 1.26 ms |
 
-<div class="source">前四欄為合計 throughput 的變化；基準為同 workload 的 exclusive 1 Pod。3 次平均 ± 樣本標準差；benchmark-summary.csv</div>
+<div class="result-note">nvidia-smi 使用率：exclusive b1 86%；4 Pods 時 time-slicing 98%、MPS 99%，但只有 MPS 多做了事。</div>
+<div class="source">前四欄為合計 throughput 的變化；基準為同 workload 的 exclusive 1 Pod。3 次平均 ± 樣本標準差；benchmark-summary.csv。使用率為量測區間內的整卡取樣（有 kernel 在跑的時間比例）；results/gpu-utilization-analysis/</div>
 
 <!--
-[B｜45 秒] 這是回答第一個問題的結果。batch 1 時，time-slicing 不論幾個 Pod，合計都和獨占一樣，只是大家平分；MPS 讓多個 Pod 的 kernel 同時執行，4 個 Pod 合計多了 72%。表格是 4 個 Pod 的整理：batch 越大，GPU 本來就越滿，MPS 的增益越小，batch 32 和訓練只多 6% 到 8%；time-slicing 全部略降。延遲方面，time-slicing 每個 Pod 的 p50 從 0.54 ms 變成 2.2 ms，大約 4 倍，因為要輪流；MPS 是 1.26 ms。不過 MPS 有上限，接下來請 C 說明上限設定和隔離性。
+[B｜55 秒] 這是回答第一個問題的結果。batch 1 時，time-slicing 不論幾個 Pod，合計都和獨占一樣，只是大家平分；MPS 讓多個 Pod 的 kernel 同時執行，4 個 Pod 合計多了 72%。表格是 4 個 Pod 的整理：batch 越大，GPU 本來就越滿，MPS 的增益越小，batch 32 和訓練只多 6% 到 8%；time-slicing 全部略降。延遲方面，time-slicing 每個 Pod 的 p50 從 0.54 ms 變成 2.2 ms，大約 4 倍，因為要輪流；MPS 是 1.26 ms。另外，nvidia-smi 的使用率在 4 個 Pod 時兩種機制都接近 100%，但只有 MPS 多做了事：這個指標只看有沒有 kernel 在跑，不代表算力用滿。不過 MPS 有上限，接下來請 C 說明上限設定和隔離性。
 -->
 
 ---
@@ -332,28 +333,27 @@ part: Part 4
 
 ---
 
-# 記憶體與錯誤隔離
+# time-slicing 的鄰居 OOM，MPS 的鄰居跟著出錯
 
-記憶體：hog 嘗試佔用 15,000 MiB，另一個 Pod 執行推論 batch 32。錯誤：一個 Pod 故意存取非法記憶體。
+記憶體：hog 嘗試佔用 15,000 MiB，另一個 Pod 執行推論 batch 32。錯誤：一個 Pod 跑 20 秒後寫入 null 指標，另一個 Pod 持續執行小 kernel。
 
 | | Time-slicing | MPS r=4 |
 |---|---|---|
 | 記憶體 hog 本身 | 完成，持有 15,200 MiB 約 40 秒 | CUDA OOM（每 client 上限約 4 GiB） |
-| 記憶體 hog 的鄰居 | **CUDA OOM**，配置 98 MiB 時只剩 21 MiB | **正常完成**，2,438 images/s |
-| 3 次中鄰居 OOM 的次數 | <span class="todo">待補（實驗 3）</span> | <span class="todo">待補（實驗 3）</span> |
-| 發生致命錯誤的 Pod 的鄰居 | <span class="todo">待補（實驗 1）</span> | <span class="todo">待補（實驗 1）</span> |
+| 記憶體 hog 的鄰居 | **CUDA OOM**，配置 98 MiB 時只剩 21–88 MiB | **正常完成**，2,438–2,442 images/s |
+| 3 次中鄰居 OOM 的次數 | **3 / 3** | **0 / 3** |
+| 發生致命錯誤的 Pod 的鄰居 | **不受影響**，3 次都跑完 60 秒 | **跟著出錯**，3 次都在 1 ms 內收到 `illegal memory access` |
 
 <div class="takeaway">
 
-MPS 的記憶體上限保護了正常的 Pod；它的 throughput 與單獨執行時（2,439 images/s）相同。<span class="todo">（待補：加上錯誤隔離的結果）</span>
+MPS 的記憶體上限保護了正常的 Pod，throughput 與單獨執行時（2,439 images/s）相同。但 MPS 的 client 共用同一個 server，一個 Pod 的致命錯誤會讓鄰居一起失敗；time-slicing 的鄰居不受影響。
 
 </div>
 
-<div class="source">記憶體 <span class="todo">3 次（待補，目前 1 次）</span>；results/memory-isolation-4080s.csv、<span class="todo">results/fault-isolation-4080s.csv（待補）</span></div>
-<div class="source todo">待補：實驗結果出來後，把標題改成結論句</div>
+<div class="source">記憶體與錯誤各 3 次。兩種模式的錯誤都留下 Xid 31；MPS server log 記錄 fatal GPU error，未重啟 daemon 即恢復。results/memory-isolation-4080s.csv、results/fault-isolation-4080s.csv、cuda/fault.cu</div>
 
 <!--
-[C｜30 秒] 記憶體更明顯。time-slicing 下 hog 吃掉 15 GB，鄰居要 98 MB 時只剩 21 MB，直接 OOM。MPS 下是 hog 自己先 OOM，鄰居正常完成，速度和單獨跑一樣。這只跑了一次，是行為展示，不是故障率。（待補：實驗 3 的重複結果、實驗 1 的錯誤隔離結果，約加 10 秒）至於這些差異是怎麼來的，請 D 用 eBPF 說明。
+[C｜40 秒] 記憶體更明顯。time-slicing 下 hog 吃掉 15 GB，鄰居要 98 MB 時只剩不到 100 MB，直接 OOM。MPS 下是 hog 自己先 OOM，鄰居正常完成，速度和單獨跑一樣。三次結果都一樣。但 MPS 也有代價：我們讓一個 Pod 故意寫入非法位址。time-slicing 的鄰居照常跑完；MPS 的鄰居在 1 毫秒內收到同樣的 illegal memory access 錯誤，三次都是。這和 NVIDIA 文件一致：MPS 的 client 共用一個 server，一個 client 的致命錯誤會影響同一張 GPU 上的其他 client。MPS server 之後自己恢復，新的 Pod 可以正常執行。至於這些差異是怎麼來的，請 D 用 eBPF 說明。
 -->
 
 ---
@@ -403,12 +403,13 @@ part: Part 5
 
 <img src="/figures/ebpf-sync.png" class="result-chart" style="max-height: 280px" alt="Mean sync wait ratio and total launch rate for batch one inference with eBPF enabled">
 
-<div class="result-note">Batch 1、4 Pods：同步等待 time-slicing 69.9%、MPS r=4 48.0%（exclusive 0.3%）；MPS 的合計 launch 數是 1.75 倍。</div>
-<div class="source">Batch 1，all probes，單輪、Pod 平均；results/ebpf-matrix-summary-4080s.csv</div>
-<div class="source todo">待補（實驗 2）：同步等待改用 sync-only 3 輪平均 ± 標準差（results/ebpf-sync-summary-4080s.csv），重畫後更新上方數字與來源</div>
+<div class="result-note">Batch 1、4 Pods：同步等待 time-slicing 75.1%、MPS r=4 57.4%（exclusive 4.6%）；MPS 的合計 launch 數是 1.75 倍。</div>
+<div class="source">Batch 1，Pod 平均。同步等待：sync-only，3 次平均 ± 樣本標準差（皆 ≤ 1 個百分點），results/ebpf-sync-summary-4080s.csv。Launch 數：all probes 單輪，results/ebpf-matrix-summary-4080s.csv</div>
 
 <!--
-[D｜40 秒] 這回答第三個問題。同步等待比例是 CPU 停在同步呼叫的時間占觀測時間的比例。獨占時幾乎不用等；time-slicing 從 1 個到 4 個 Pod 升到 70%，因為大家輪流用 GPU，每個 Pod 大部分時間在排隊。MPS 等待較少，合計 launch 數是 1.75 倍，和吞吐量的趨勢一致。限制是 eBPF 只看得到 CPU 端的 API，看不到 GPU 內部的時間片切換。
+[D｜40 秒] 這回答第三個問題。同步等待比例是 CPU 停在同步呼叫的時間占觀測時間的比例，這裡用只掛同步、幾乎沒有成本的模式跑了三次。獨占時只有 5%；time-slicing 從 1 個到 4 個 Pod 升到 75%，因為大家輪流用 GPU，每個 Pod 大部分時間在排隊。MPS 等待較少，合計 launch 數是 1.75 倍，和吞吐量的趨勢一致。限制是 eBPF 只看得到 CPU 端的 API，看不到 GPU 內部的時間片切換。
+
+（備用）全部掛 probe 時的等待比例比較低（time-slicing 69.9%、MPS 48.0%、exclusive 0.3%），因為每次 launch 都多了 probe 成本，CPU 變慢，等 GPU 的時間就變少。所以同步等待改用 sync-only 量，launch 數只能用全部掛的那一輪。
 -->
 
 ---
@@ -421,7 +422,7 @@ part: Part 5
 <div class="source">3 次 paired overhead 平均 ± 樣本標準差；百分比相對同情境不掛 probe</div>
 
 <!--
-[D｜20 秒] 工具本身也有成本。每秒十幾萬次 launch 的 batch 1，全部掛會掉 15.7%；只掛同步不到 1%。所以效能數據都用不掛 probe 的那三輪，eBPF 另外跑一輪只用來解釋行為。（待更新：實驗 2 完成後改成「同步等待另外用 sync-only 跑三輪」）最後請 E 總結。
+[D｜20 秒] 工具本身也有成本。每秒十幾萬次 launch 的 batch 1，全部掛會掉 15.7%；只掛同步不到 1%。所以效能數據都用不掛 probe 的那三輪；上一頁的同步等待另外用只掛同步的模式跑三輪，只有 launch 數用全部掛的單輪。最後請 E 總結。
 -->
 
 ---
@@ -434,18 +435,18 @@ toc: 結論
 |---|---|---|
 | 共用能提高 throughput 嗎？ | 不能，只是平分（batch 1、4 Pods −1.0%） | 能，batch 1、4 Pods +72.4% |
 | 代價：延遲 | 每 Pod p50 約 ×4（4 Pods） | 每 Pod p50 約 ×2.3（4 Pods） |
-| 代價：隔離 | 鄰居被 hog 拖慢，記憶體被吃光時 OOM | 依 replicas 限制算力與記憶體 |
-| 代價：錯誤隔離 | <span class="todo">待補（實驗 1）</span> | <span class="todo">待補（實驗 1）</span> |
-| 差異從哪來（eBPF） | 4 Pods 同步等待 69.9% <span class="todo">（待更新：實驗 2）</span> | 同步等待 48.0%，launch 數 1.75 倍 <span class="todo">（待更新）</span> |
+| 代價：算力與記憶體隔離 | 鄰居被 hog 拖慢，記憶體被吃光時 OOM（3 / 3） | 依 replicas 限制算力與記憶體，鄰居 OOM 0 / 3 |
+| 代價：錯誤隔離 | 一個 Pod 出錯，鄰居照常完成（3 / 3） | 一個 Pod 出錯，鄰居跟著失敗（3 / 3） |
+| 差異從哪來（eBPF） | 4 Pods 同步等待 75.1% | 同步等待 57.4%，launch 數 1.75 倍 |
 
 <div class="takeaway">
 
-小 batch、多 Pod 的推論選 MPS，replicas 設成實際同時執行的 Pod 數。Time-slicing 設定簡單，單一 Pod 時能用整張卡，但要承擔延遲增加與 OOM 風險。
+小 batch、多 Pod 的推論選 MPS，replicas 設成實際同時執行的 Pod 數，並只讓可以一起失敗的 workload 共用一張卡。Time-slicing 設定簡單，單一 Pod 時能用整張卡，但要承擔延遲增加與 OOM 風險。
 
 </div>
 
-<div class="source">限制　單張 RTX 4080 SUPER、ResNet-18 GPU-only workload；<span class="todo">記憶體壓力與 eBPF 矩陣各只跑一次（補跑後刪除）</span>；eBPF 看不到 GPU 內部的時間片與 kernel 執行時間</div>
+<div class="source">限制　單張 RTX 4080 SUPER、ResNet-18 GPU-only workload；eBPF 的 launch 數只跑一輪；eBPF 看不到 GPU 內部的時間片與 kernel 執行時間</div>
 
 <!--
-[E｜45 秒] 回到開頭的三個問題。第一，只有 MPS 能把用不滿的算力拿來用，batch 1 多 72%；time-slicing 只是平分。第二，time-slicing 的代價是延遲隨 Pod 數增加，而且沒有隔離；MPS 的代價是上限要設對。（待補：錯誤隔離的結果）第三，eBPF 看到 time-slicing 的 Pod 七成時間在等 GPU。所以小 batch、多 Pod 的推論建議用 MPS，replicas 依實際 Pod 數設定。謝謝大家。
+[E｜50 秒] 回到開頭的三個問題。第一，只有 MPS 能把用不滿的算力拿來用，batch 1 多 72%；time-slicing 只是平分。第二，time-slicing 的代價是延遲隨 Pod 數增加，而且沒有算力和記憶體隔離；MPS 的代價是上限要設對，而且一個 Pod 發生致命錯誤，同一張卡上的鄰居會一起失敗，time-slicing 則不會。第三，eBPF 看到 time-slicing 4 個 Pod 時，每個 Pod 有 75% 的時間在等 GPU。所以小 batch、多 Pod 的推論建議用 MPS，replicas 依實際 Pod 數設定，並只讓可以一起失敗的 workload 共用一張卡。謝謝大家。
 -->

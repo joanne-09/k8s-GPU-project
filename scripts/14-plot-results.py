@@ -229,23 +229,27 @@ def build_isolation(summary, out):
     save(fig, out, "compute-isolation")
 
 
-def build_ebpf(path, out):
+def build_ebpf(path, sync_path, out):
+    # Sync wait: sync-only probes, 3 runs (mean ± SD). Launch rate needs all probes: single run.
+    sync_rows = read_csv(sync_path)
     rows = [row for row in read_csv(path) if row["wl"] == "infer" and row["hog"] == "0" and row["b"] == "1"]
     fig, axes = plt.subplots(1, 2, figsize=(10, 3.5))
-    for ax, metric, ylabel in zip(
-        axes, ("sync_wait_ratio", "launch_rate_total"),
-        ("Mean sync wait / elapsed (%)", "Total kernel launches/s"),
+    for mode in MODES:
+        plot_series(axes[0], sorted(
+            (int(row["n"]), 100 * float(row["sync_wait_ratio_mean"]), 100 * float(row["sync_wait_ratio_sd"]))
+            for row in sync_rows if row["mode"] == mode), mode)
+        plot_series(axes[1], sorted(
+            (int(row["n"]), float(row["launch_rate_total"]), None)
+            for row in rows if row["mode"] == mode), mode)
+    for ax, ylabel, title in zip(
+        axes, ("Mean sync wait / elapsed (%)", "Total kernel launches/s"),
+        ("Sync-only probes, 3 runs (mean ± SD)", "All probes, single run"),
     ):
-        for mode in MODES:
-            points = [(int(row["n"]), float(row[metric]) * (100 if metric == "sync_wait_ratio" else 1), None)
-                      for row in rows if row["mode"] == mode]
-            plot_series(ax, sorted(points), mode)
         ax.set(xlabel="Concurrent Pods", ylabel=ylabel, xticks=[1, 2, 4], ylim=(0, None))
+        ax.set_title(title, fontsize=11, fontweight="normal", color="#555555")
         ax.grid(axis="y")
-        if metric == "sync_wait_ratio":
-            ax.yaxis.set_major_formatter(PercentFormatter(xmax=100))
-        else:
-            ax.ticklabel_format(axis="y", style="plain")
+    axes[0].yaxis.set_major_formatter(PercentFormatter(xmax=100))
+    axes[1].ticklabel_format(axis="y", style="plain")
     handles, labels = axes[0].get_legend_handles_labels()
     fig.legend(handles, labels, ncol=4, frameon=False, loc="upper center", bbox_to_anchor=(0.5, 1.06))
     fig.tight_layout(w_pad=2.0)
@@ -284,6 +288,7 @@ def main():
         RESULTS / "bench-4080s-20261217.csv", RESULTS / "supp-4080s-20261218.csv",
     ])
     parser.add_argument("--ebpf-summary", type=Path, default=RESULTS / "ebpf-matrix-summary-4080s.csv")
+    parser.add_argument("--ebpf-sync", type=Path, default=RESULTS / "ebpf-sync-summary-4080s.csv")
     parser.add_argument("--overhead", type=Path,
                         default=RESULTS / "ebpf" / "20261218-140946-overhead" / "overhead.csv")
     parser.add_argument("--benchmark-only", action="store_true", help="Skip eBPF plots (e.g. for pilot data).")
@@ -301,7 +306,7 @@ def main():
     build_latency(summary, args.out, (1, 3), "latency-extra")
     build_isolation(summary, args.out)
     if not args.benchmark_only:
-        build_ebpf(args.ebpf_summary, args.out)
+        build_ebpf(args.ebpf_summary, args.ebpf_sync, args.out)
         build_overhead(args.overhead, args.out)
     print(f"Saved charts and benchmark-summary.csv in {args.out}")
 

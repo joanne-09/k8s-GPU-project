@@ -1,5 +1,13 @@
-mechanism,hog_mem_mib,pod,role,outcome,throughput,peak_mem_mib,detail
-time-slicing,15000,1,hog,completed,247.54,15200,held 15200 MiB for 40 s
-time-slicing,15000,2,victim resnet18-infer b32,CUDA OOM,,,only 21.25 MiB free when allocating 98 MiB in batch_norm
-mps,15000,1,hog,CUDA OOM,,,tried 14.65 GiB but only 3.79 GiB free under per-client cap
-mps,15000,2,victim resnet18-infer b32,completed,2438.38,268,same as mps 1 Pod alone (2439.4)
+mechanism,repeat,hog_mem_mib,pod,role,outcome,throughput,peak_mem_mib,detail
+time-slicing,1,15000,1,hog,completed,247.54,15200,held 15200 MiB for 40 s
+time-slicing,1,15000,2,victim resnet18-infer b32,CUDA OOM,,,only 21.25 MiB free when allocating 98 MiB in batch_norm
+mps,1,15000,1,hog,CUDA OOM,,,tried 14.65 GiB but only 3.79 GiB free under per-client cap
+mps,1,15000,2,victim resnet18-infer b32,completed,2438.38,268,same as mps 1 Pod alone (2439.4)
+time-slicing,2,15000,1,hog,completed,247.55,15200,held 15200 MiB for 40 s; results/raw/20261221-161840-time-slicing-resnet18-infer-b32-n2-hog
+time-slicing,2,15000,2,victim resnet18-infer b32,CUDA OOM,,,only 88.44 MiB free when allocating 98 MiB in conv2d; results/raw/20261221-161840-time-slicing-resnet18-infer-b32-n2-hog
+time-slicing,3,15000,1,hog,completed,248.09,15200,held 15200 MiB for 40 s; results/raw/20261221-162548-time-slicing-resnet18-infer-b32-n2-hog
+time-slicing,3,15000,2,victim resnet18-infer b32,CUDA OOM,,,only 88.44 MiB free when allocating 98 MiB in conv2d; results/raw/20261221-162548-time-slicing-resnet18-infer-b32-n2-hog
+mps,2,15000,1,hog,CUDA OOM,,,tried 14.65 GiB but only 3.79 GiB free under per-client cap; results/raw/20261221-163312-mps-resnet18-infer-b32-n2-hog
+mps,2,15000,2,victim resnet18-infer b32,completed,2441.5,268,results/raw/20261221-163312-mps-resnet18-infer-b32-n2-hog
+mps,3,15000,1,hog,CUDA OOM,,,tried 14.65 GiB but only 3.79 GiB free under per-client cap; results/raw/20261221-163913-mps-resnet18-infer-b32-n2-hog
+mps,3,15000,2,victim resnet18-infer b32,completed,2438.33,268,results/raw/20261221-163913-mps-resnet18-infer-b32-n2-hog
