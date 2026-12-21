@@ -1,0 +1,13 @@
+probe_scope,pod_name,pod_index,cgroup_id,function,count,sum_ns,avg_ns,p50_ns,p99_ns,outer_count,outer_sum_ns,nested_count,alloc_count,alloc_success_count,requested_bytes,allocated_bytes,free_count
+sync,gpu-bench-1,1,132349,cuCtxSynchronize,23676,17389869964,734493.578,1048576,1048576,23677,17390604471,0,0,0,0,0,0
+sync,gpu-bench-1,1,132349,cuEventSynchronize,0,0,,,,0,0,0,0,0,0,0,0
+sync,gpu-bench-1,1,132349,cuStreamSynchronize,0,0,,,,0,0,0,0,0,0,0,0
+sync,gpu-bench-2,2,132507,cuCtxSynchronize,23678,17265429719,729176.017,1048576,1048576,23679,17265429719,0,0,0,0,0,0
+sync,gpu-bench-2,2,132507,cuEventSynchronize,0,0,,,,0,0,0,0,0,0,0,0
+sync,gpu-bench-2,2,132507,cuStreamSynchronize,0,0,,,,0,0,0,0,0,0,0,0
+sync,gpu-bench-3,3,132665,cuCtxSynchronize,23292,16897248440,725452.878,1048576,1048576,23293,16897248440,0,0,0,0,0,0
+sync,gpu-bench-3,3,132665,cuEventSynchronize,0,0,,,,0,0,0,0,0,0,0,0
+sync,gpu-bench-3,3,132665,cuStreamSynchronize,0,0,,,,0,0,0,0,0,0,0,0
+sync,gpu-bench-4,4,132823,cuCtxSynchronize,23297,17289469575,742132.874,1048576,1048576,23299,17290209630,0,0,0,0,0,0
+sync,gpu-bench-4,4,132823,cuEventSynchronize,0,0,,,,0,0,0,0,0,0,0,0
+sync,gpu-bench-4,4,132823,cuStreamSynchronize,0,0,,,,0,0,0,0,0,0,0,0
