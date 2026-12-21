@@ -7,6 +7,8 @@ source "$(dirname "$0")/common.sh"
 workload=${1:-}
 [[ $workload =~ ^(resnet18-infer|resnet18-train)$ ]] || die 'Workload must be resnet18-infer or resnet18-train.'
 PYTHON=${PYTHON:-python3}
+DOCKER=${DOCKER:-docker}
+read -r -a docker_cmd <<< "$DOCKER"
 OUT=${OUT:-$ROOT/results/bench.csv}
 args=(--workload "$workload" --duration "${DURATION:-30}" --batch-size "${BATCH_SIZE:-32}" --warmup "${WARMUP:-20}")
 "$PYTHON" -c 'import torch, torchvision' 2>/dev/null || die "$PYTHON lacks torch/torchvision; set PYTHON."
@@ -28,5 +30,5 @@ append() {  # $1 = bench output; keeps the header consistent with bench.py
 }
 
 append "$("$PYTHON" "$ROOT/workload/bench.py" "${args[@]}" --mechanism baremetal)"
-docker image inspect "$WORKLOAD_IMAGE" >/dev/null 2>&1 || die 'Image missing in Docker; run scripts/08-build-workload.sh.'
-append "$(docker run --rm --gpus all "$WORKLOAD_IMAGE" "${args[@]}" --mechanism docker)"
+"${docker_cmd[@]}" image inspect "$WORKLOAD_IMAGE" >/dev/null 2>&1 || die 'Image missing or Docker unavailable; build the image and set DOCKER="sudo docker" if needed.'
+append "$("${docker_cmd[@]}" run --rm --gpus all "$WORKLOAD_IMAGE" "${args[@]}" --mechanism docker)"

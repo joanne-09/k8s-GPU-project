@@ -299,7 +299,8 @@ REPEATS=5 PRECISION_REPEATS=3 OPT_REPEATS=3 BATCH_SIZE=16 DURATION=30 WARMUP=20 
 REPEATS=5 BATCH_SIZE=16 bash scripts/17-throughput-optimization.sh scaling
 PRECISION_REPEATS=3 BATCH_SIZE=16 bash scripts/17-throughput-optimization.sh precision
 OPT_REPEATS=3 BATCH_SIZE=16 bash scripts/17-throughput-optimization.sh backend
-PYTHON=/path/to/torch/python OPT_REPEATS=3 BATCH_SIZE=16 bash scripts/17-throughput-optimization.sh layers
+DOCKER="sudo docker" PYTHON=/path/to/torch/python OPT_REPEATS=5 BATCH_SIZE=16 DURATION=30 WARMUP=20 START_DELAY=60 \
+  bash scripts/17-throughput-optimization.sh layers
 ```
 
 `all` 會先在 time-slicing 下以 batch 16 測 1／2／4 Pods（預設五輪），再以 exclusive 單 Pod 交錯測 FP32／FP16（預設三輪），並比較 cuDNN autotune 與 `torch.compile` 的 2×2 組合，最後跑 bare-metal／Docker／Kubernetes 對照。backend 與跨層對照預設各三輪。WSL2 可執行 scaling、precision 與 backend；`layers` 需要主機 Python 有 torch／torchvision，Docker 能用 GPU。腳本不啟用 MPS。
@@ -488,3 +489,16 @@ POD_COUNTS="1 2 4" REPEATS=5 DURATION=30 BATCH_SIZE=16 \
 - 這與前次 PyTorch Profiler/CUPTI 看到 Pod 增加時 kernel 延遲變長的方向一致；本節不開 profiler，因此 throughput/latency 適合用來描述正常執行表現。
 - Dynamic batching 是網路請求服務工作負載，過去取得約 30–40% 整卡 GPU utilization；本節是持續送入推論的 benchmark，測得約 98–100%。兩者說明 GPU 使用率受請求模式與 workload 影響，不能混成同一條件比較。
 - 測得的 GPU utilization 是整卡 `nvidia-smi` 樣本，不是每 Pod 使用率、SM utilization 或 SM occupancy。對照裸機、Docker 與 Kubernetes 需用相同 workload、batch、precision 及重複次數另行實驗。
+
+### 14.5 裸機／Docker／Kubernetes 對照
+
+Pod scaling 腳本只比較 Kubernetes 內的 Pod 數量，不包含裸機或 Docker。專案已有的 `scripts/17-throughput-optimization.sh layers` 會用相同 `workload/bench.py`、batch、precision、warmup 和測量時間，交錯量裸機 Python、Docker container 和 Kubernetes exclusive 單 Pod。下列執行需要可用的 CUDA 主機 Python，以及支援 `--gpus all` 的 Docker runtime：
+
+```bash
+DOCKER="sudo docker" \
+PYTHON="$HOME/miniconda3/envs/k8s_exp/bin/python" \
+OPT_REPEATS=5 BATCH_SIZE=16 DURATION=30 WARMUP=20 START_DELAY=60 \
+  bash scripts/17-throughput-optimization.sh layers
+```
+
+`PYTHON` 請指向你的 Conda environment 中已安裝 torch/torchvision 的 Python。`DOCKER="sudo docker"` 可用於目前需要 sudo 才能連線 Docker socket 的 WSL 環境。輸出在 `results/exploratory-optimization-<時間>/execution-layers.csv`；三個執行層的每輪 throughput、p50/p99 都保留在 CSV。目前尚無這組 WSL2 裸機／Docker／Kubernetes 實測結果，完成後才能估計 container/Kubernetes overhead；且這是單 Pod exclusive 基準，不代表 time-slicing 多 Pod 的對照。
